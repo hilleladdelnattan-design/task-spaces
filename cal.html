@@ -458,6 +458,7 @@ html.locked,html.locked body{overscroll-behavior:none}
 'use strict';
 /* תרגום לאנגלית. המפתח הוא הטקסט בעברית כפי שהוא מופיע בקוד. טקסט שהמשתמש כתב (משימות, פרטים, יעדים, סוגים) לעולם לא עובר תרגום */
 const EN={
+'העתק למשימות הכלליות':'Copy to general tasks','נוצר עותק פתוח במשימות הכלליות. המשימה שבוצעה נשארה ביום שלה.':'An open copy was added to general tasks. The completed task stays on its day.',
 'תזכורות: הוספה וביטול בהקשה':'Reminders: tap to add or cancel','בתפריט ⋮ ← "הוסף תזכורת": הקשה מוסיפה תזכורת, והקשה נוספת מבטלת אותה. השינוי נשמר ב"שמירה", ובמשימה חוזרת בוחרים אם להחיל אותו רק על המופע הזה, על המופע הזה והבאים או על כל הסדרה.':'In the ⋮ menu → “Add reminder”: tap a reminder to add it, and tap again to cancel it. Changes are saved with “Save”, and for a recurring task you choose whether to apply them to this occurrence only, this and following occurrences, or the whole series.',
 'בזמן המשימה':'At task time','התראות לא הופעלו באף מכשיר':'notifications are not on for any device','כדי לקבל תזכורות כהתראה, הפעל התראות בהגדרות ⚙️ ← התראות.':'To get reminders as notifications, turn on notifications in Settings ⚙️ → Notifications.','הוסף תזכורת':'Add reminder','תזכורת אפשר להוסיף למשימה ששובצה ליום. משימה כללית נשארת כללית; כדי לקבל תזכורת, שבץ אותה ליום ואז הוסף תזכורת.':'Reminders can be added to a task that is scheduled on a day. A general task stays general; to get a reminder, schedule it on a day and then add a reminder.','למשימה בלי שעה אפשר להוסיף תזכורת בשעה מסוימת ביום המשימה.':'For a task without a time you can add a reminder at a specific time on the task’s day.','הקש על תזכורת כדי להוסיף אותה, והקש שוב כדי לבטל אותה.':'Tap a reminder to add it, and tap again to cancel it.','תזכורות פעילות:':'Active reminders:','אין תזכורות פעילות':'No active reminders','כבר יש תזכורת לאותו מועד':'There is already a reminder at that time','התזכורות עודכנו':'Reminders updated','על מה להחיל את השינוי בתזכורות?':'Apply the reminder change to?','רק המופע הזה':'Only this occurrence','המופע הזה והבאים':'This and following occurrences','כל הסדרה':'The whole series','חזור':'Back',
 'המשימה לא נמצאה. ייתכן שנמחקה.':'The task was not found. It may have been deleted.','נודניק':'Snooze','עדיין פתוחה. להזכיר שוב בעוד:':'Still open. Remind me again in:','מותאם':'Custom','להזכיר שוב בעוד (שעות:דקות)':'Remind again in (hours:minutes)','אין מכשירים עם התראות פעילות.':'No devices have notifications turned on.','תזכורת נוספת ב־{t}':'Another reminder at {t}',
@@ -989,10 +990,19 @@ function moveTask(id,nd){
   updTask(t.id,{movedTo:nd,movedToId:nid});
 }
 /* הפיכת משימה עם תאריך למשימה כללית: מוחקים רק תאריך ושעה. שם, פרטים, תזכורות וקישור ליעד נשמרים.
-   לא חלה על משימה חוזרת. אם זו משימה שהועברה מיום שהוחמץ, הקישור להיסטוריה מתנתק והמקור חוזר להיות "הוחמצה" */
+   לא חלה על משימה חוזרת. אם זו משימה שהועברה מיום שהוחמץ, הקישור להיסטוריה מתנתק והמקור חוזר להיות "הוחמצה".
+   משימה שכבר בוצעה (החלטת הלל 18/11): לא זזה. היא נשארת ביום שבו בוצעה בלי שום שינוי (סימון, doneAt, תתי־משימות, ספירה ביעד),
+   ונוצרת משימה כללית חדשה ופתוחה באותו מבנה של createGeneral. לעותק אין קישור למקור (בלי movedFrom/movedTo), כדי שמחיקה או
+   השלמה שלו לא ישפיעו על המקור. תתי־המשימות מועתקות כפתוחות ועם מזהים חדשים. הקישור ליעד נשמר, כמו בהפיכה רגילה */
 const canGeneral=t=>!!t&&!t.general&&!t.seriesId&&!t.movedTo;
+function copyToGeneral(t){
+  dbSet('cal_tasks',newId(),{title:t.title,details:t.details||'',time:'',endTime:'',date:'',general:true,done:false,reminders:t.reminders||[],createdAt:Date.now(),genAt:todayIL(),exp:'',...(t.goalId?{goalId:t.goalId,goalSub:t.goalSub||''}:{}),...(t.subs&&t.subs.length?{subs:t.subs.map(x=>({id:newId(),t:x.t,done:false,on:''}))}:{})});
+}
+/* ההודעה אחרי toGeneral: r הוא מה שהיא החזירה (true = הפכה לכללית, 'copy' = נוצר עותק) */
+const genMsg=(t,r)=>r==='copy'?_('נוצר עותק פתוח במשימות הכלליות. המשימה שבוצעה נשארה ביום שלה.'):_('המשימה הפכה למשימה כללית')+(t.goalId?('. '+_('משימה כללית לא נספרת ביעד עד ששובצה ליום.')):'');
 function toGeneral(id){
   const t=T(id);if(!canGeneral(t))return false;
+  if(t.done){copyToGeneral(t);return 'copy'}
   if(t.movedFromId&&T(t.movedFromId))updTask(t.movedFromId,{movedTo:'',movedToId:''});
   updTask(id,{general:true,date:'',time:'',endTime:'',movedFrom:'',movedFromId:'',genAt:todayIL(),exp:''});
   return true;
@@ -1170,7 +1180,7 @@ function openPop(id,btn){
   const r=btn.getBoundingClientRect();
   S.pop={id,sy:window.scrollY};
   const root=$('#popRoot');
-  root.innerHTML='<div class="pop" role="menu" id="popBox">'+(t.movedTo?'':('<button type="button" role="menuitem" data-act="pop-edit">✏️ '+_('עריכה')+'</button><button type="button" role="menuitem" data-act="pop-rem">🔔 '+_('הוסף תזכורת')+'</button>'))+(!t.general&&!t.movedTo&&!t.done&&t.date<todayIL()?('<button type="button" role="menuitem" data-act="pop-today">⬅️ '+_('להיום')+'</button>'):'')+(!t.general&&!t.movedTo&&!t.done&&t.date!==addDays(todayIL(),1)?('<button type="button" role="menuitem" data-act="pop-tmr">⬅️ '+_('למחר')+'</button>'):'')+(!t.general&&!t.movedTo?('<button type="button" role="menuitem" data-act="pop-move">↔️ '+_('העברה')+'</button>'):'')+(t.details?('<button type="button" role="menuitem" data-act="pop-view">📝 '+_('פרטים')+'</button>'):'')+(canGeneral(t)?('<button type="button" role="menuitem" data-act="pop-gen">📌 '+_('הפוך למשימה כללית')+'</button>'):'')+('<button type="button" role="menuitem" class="rd" data-act="pop-del">🗑️ '+_('מחיקה')+'</button></div>');
+  root.innerHTML='<div class="pop" role="menu" id="popBox">'+(t.movedTo?'':('<button type="button" role="menuitem" data-act="pop-edit">✏️ '+_('עריכה')+'</button><button type="button" role="menuitem" data-act="pop-rem">🔔 '+_('הוסף תזכורת')+'</button>'))+(!t.general&&!t.movedTo&&!t.done&&t.date<todayIL()?('<button type="button" role="menuitem" data-act="pop-today">⬅️ '+_('להיום')+'</button>'):'')+(!t.general&&!t.movedTo&&!t.done&&t.date!==addDays(todayIL(),1)?('<button type="button" role="menuitem" data-act="pop-tmr">⬅️ '+_('למחר')+'</button>'):'')+(!t.general&&!t.movedTo?('<button type="button" role="menuitem" data-act="pop-move">↔️ '+_('העברה')+'</button>'):'')+(t.details?('<button type="button" role="menuitem" data-act="pop-view">📝 '+_('פרטים')+'</button>'):'')+(canGeneral(t)?('<button type="button" role="menuitem" data-act="pop-gen">📌 '+(t.done?_('העתק למשימות הכלליות'):_('הפוך למשימה כללית'))+'</button>'):'')+('<button type="button" role="menuitem" class="rd" data-act="pop-del">🗑️ '+_('מחיקה')+'</button></div>');
   const box=$('#popBox'),w=box.offsetWidth,hh=box.offsetHeight;
   let left=Math.min(Math.max(8,r.left),innerWidth-w-8),top=r.bottom+2;
   if(top+hh>innerHeight-8)top=Math.max(8,r.top-hh-2);
@@ -1343,7 +1353,7 @@ function applyDrop(t,prop){
   let patch=null;
   if(prop.k==='gen'){
     if(prop.bad){toast(_('משימה חוזרת לא הופכת למשימה כללית.'));return}
-    if(toGeneral(t.id))toast(_('המשימה הפכה למשימה כללית')+(t.goalId?('. '+_('משימה כללית לא נספרת ביעד עד ששובצה ליום.')):''));
+    const r=toGeneral(t.id);if(r)toast(genMsg(t,r));
     return;
   }
   if(prop.k==='cell'){
@@ -1472,7 +1482,11 @@ document.addEventListener('click',e=>{
   if(a==='pop-edit'||a==='pop-del'||a==='pop-view'||a==='pop-gen'){
     const pid=S.pop&&S.pop.id;closePop();const t=T(pid);if(!t)return;
     if(a==='pop-view'){modal({type:'view',id:t.id});return}
-    if(a==='pop-gen'){if(toGeneral(t.id)){render();toast(_('המשימה הפכה למשימה כללית')+(t.goalId?('. '+_('משימה כללית לא נספרת ביעד עד ששובצה ליום.')):''))}return}
+    if(a==='pop-gen'){
+      /* עותק של משימה שבוצעה יוצר מסמך חדש, ולכן מוצע "בטל". הפיכה רגילה נשארת כמו שהייתה */
+      if(t.done){withUndo(_('נוצר עותק פתוח במשימות הכלליות. המשימה שבוצעה נשארה ביום שלה.'),()=>{const r=toGeneral(t.id);if(r)toast(genMsg(t,r))});render()}
+      else{const r=toGeneral(t.id);if(r){render();toast(genMsg(t,r))}}
+      return}
     if(a==='pop-edit'){if(t.seriesId)modal({type:'scope',id:t.id,op:'edit'});else editFormOf(t,'one')}
     else{if(t.seriesId)modal({type:'scope',id:t.id,op:'delete'});else modal({type:'confirm',id:t.id})}
     return}
