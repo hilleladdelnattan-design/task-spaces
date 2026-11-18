@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#4a55d0">
+<meta name="theme-color" content="#FAF7F2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -14,28 +14,39 @@
 <title>לוח משימות</title>
 <script>(function(){try{var p=JSON.parse(localStorage.getItem('cal.prefs')||'{}'),d=document.documentElement;if(p.theme==='light'||p.theme==='dark')d.setAttribute('data-theme',p.theme);if(p.lang==='en'){d.lang='en';d.dir='ltr'}}catch(e){}})()</script>
 <style>
-:root{--bg:#f7f8fc;--surface:#fff;--ink:#1b1d2a;--muted:#6f748a;--line:#e8eaf3;--accent:#4a55d0;--accent-soft:#eceefe;--tint:#f2f3fa;--green:#16a34a;--green-soft:#e7f7ed;--red:#e03131;--redtxt:#c4524d;--red-soft:#fdeeee;--shadow:0 10px 40px rgba(20,24,60,.22);--r:16px;--half:48px}
+/* ===== טוקנים (עיצוב מחדש, שלב 1). הכחול --accent זמני עד בחירת המיתוג (שלב 9) =====
+   צבע: רקע חם ונייטרלי, צבע פעולה אחד, וצבעי מצב (ירוק = בוצעה, כתום = חלקית, אדום = הוחמצה). --on-accent / --on-red = הטקסט שעליהם.
+   כל צבע מוגדר גם בערכה הכהה (פעמיים: בחירה ידנית, ולפי המכשיר כשהערכה אוטומטית) */
+:root{--bg:#FAF7F2;--surface:#FFFFFF;--surface-2:#FFFDF9;--ink:#1F1D1A;--muted:#6B655C;--faint:#8A8378;--line:#E4DED4;--tint:#F3EEE6;--accent:#2F4BA8;--accent-soft:#EAEEF9;--on-accent:#FFFFFF;--green:#237A43;--green-soft:#E6F2EA;--red:#C93C3C;--redtxt:#B23A3A;--red-soft:#FBEAEA;--on-red:#FFFFFF;--orange:#A85A0C;--orange-soft:#FDF0E3;--holc:#A2570E;--holbg:#FDF4E6;--hl:rgba(47,75,168,.5);--scrim:rgba(31,29,26,.45);--shadow:0 10px 40px rgba(40,32,20,.18);--shadow-sm:0 2px 10px rgba(40,32,20,.08);
+/* טיפוגרפיה: סולם אחד. מסכים שעוד לא עוצבו מחדש עדיין משתמשים בגדלים הישנים */
+--font:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--fs-xs:12px;--fs-sm:13px;--fs-md:15px;--fs-base:16px;--fs-lg:18px;--fs-xl:22px;--fs-2xl:28px;--fw-reg:400;--fw-med:500;--fw-bold:700;
+/* ריווח ופינות */
+--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--r-sm:8px;--r-md:12px;--r-lg:16px;--r:16px;--r-pill:999px;
+/* תנועה (כלל התנועה ב-CLAUDE.md): ריחוף ולחיצה 120ms, מתג וכפתור 150ms, כרטיס 240ms, חלון 300ms, יציאה קצרה מכניסה */
+--m-fast:120ms;--m-ctl:150ms;--m-card:240ms;--m-sheet:300ms;--m-exit:200ms;--ease:cubic-bezier(.2,0,0,1);--ease-out:cubic-bezier(.05,.7,.1,1);--ease-in:cubic-bezier(.3,0,1,1);
+/* מבנה: --nav-b = הגובה שהניווט התחתון תופס (טלפון), --nav-s = רוחב פס הצד (מחשב) */
+--half:48px;--nav-h:58px;--side-w:208px;--nav-b:0px;--nav-s:0px}
 :root[data-theme="light"]{color-scheme:light}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#12131a;--surface:#1b1d28;--ink:#eceef7;--muted:#9aa0b8;--line:#2a2d3c;--accent:#8a94ff;--accent-soft:#262a4a;--tint:#232536;--green:#3ddc84;--green-soft:#17301f;--red:#ff5c5c;--redtxt:#ee8a86;--red-soft:#3a2024;--shadow:0 10px 40px rgba(0,0,0,.6)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]){color-scheme:dark;--bg:#12131a;--surface:#1b1d28;--ink:#eceef7;--muted:#9aa0b8;--line:#2a2d3c;--accent:#8a94ff;--accent-soft:#262a4a;--tint:#232536;--green:#3ddc84;--green-soft:#17301f;--red:#ff5c5c;--redtxt:#ee8a86;--red-soft:#3a2024;--shadow:0 10px 40px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#161412;--surface:#211E1B;--surface-2:#1B1917;--ink:#F2EEE8;--muted:#ABA398;--faint:#8F877C;--line:#37322C;--tint:#2A2622;--accent:#9DB2F5;--accent-soft:#27325A;--on-accent:#131A33;--green:#62CC8E;--green-soft:#1B3326;--red:#EF6F6F;--redtxt:#F29A94;--red-soft:#3B2222;--on-red:#2A0E0E;--orange:#EBA455;--orange-soft:#3A2A14;--holc:#F0B66B;--holbg:#2B2317;--hl:rgba(157,178,245,.55);--scrim:rgba(0,0,0,.55);--shadow:0 10px 40px rgba(0,0,0,.6);--shadow-sm:0 2px 10px rgba(0,0,0,.35)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]){color-scheme:dark;--bg:#161412;--surface:#211E1B;--surface-2:#1B1917;--ink:#F2EEE8;--muted:#ABA398;--faint:#8F877C;--line:#37322C;--tint:#2A2622;--accent:#9DB2F5;--accent-soft:#27325A;--on-accent:#131A33;--green:#62CC8E;--green-soft:#1B3326;--red:#EF6F6F;--redtxt:#F29A94;--red-soft:#3B2222;--on-red:#2A0E0E;--orange:#EBA455;--orange-soft:#3A2A14;--holc:#F0B66B;--holbg:#2B2317;--hl:rgba(157,178,245,.55);--scrim:rgba(0,0,0,.55);--shadow:0 10px 40px rgba(0,0,0,.6);--shadow-sm:0 2px 10px rgba(0,0,0,.35)}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--font);-webkit-tap-highlight-color:transparent}
 body{overflow-x:hidden;overscroll-behavior-y:none}
 button,input{font:inherit;color:inherit;touch-action:manipulation}
 input{font-size:16px}
 button{cursor:pointer}
 body.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
-.wrap{max-width:760px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
+.wrap{max-width:760px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(28px + max(env(safe-area-inset-bottom),var(--nav-b))) calc(12px + env(safe-area-inset-left))}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .arr{width:44px;height:44px;border:none;background:none;font-size:24px;line-height:1;color:var(--muted);border-radius:12px;flex:none}
 .arr:active{background:var(--tint)}
 .tlink{border:none;background:none;color:var(--accent);font-weight:600;padding:10px 6px;height:44px}
-.pbtn{height:44px;padding:0 18px;border-radius:999px;border:none;background:var(--accent);color:#fff;font-weight:600}
+.pbtn{height:44px;padding:0 18px;border-radius:999px;border:none;background:var(--accent);color:var(--on-accent);font-weight:600}
 .pbtn.sm{height:40px;padding:0 14px;font-size:15px}
 .gbtn{height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
 .gbtn.sm{height:40px;padding:0 14px;font-size:15px}
-.dbtn{height:44px;padding:0 18px;border-radius:999px;border:none;background:var(--red);color:#fff;font-weight:600}
+.dbtn{height:44px;padding:0 18px;border-radius:999px;border:none;background:var(--red);color:var(--on-red);font-weight:600}
 .mtop{display:flex;align-items:center}
 .mtitle{flex:1;text-align:center;font-size:20px;font-weight:700;margin:0}
 .mbar{display:flex;align-items:center;justify-content:space-between;margin:0 0 4px}
@@ -51,7 +62,7 @@ body.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 @media(prefers-reduced-motion:reduce){.cell{transition:none}}
 .gsec.over,.ngen.over{background:var(--accent-soft);outline:2px dashed var(--accent);outline-offset:-2px}
 .cell .n{font-size:12px;color:var(--muted);padding:0 3px;min-width:22px;height:22px;line-height:22px;align-self:flex-start;text-align:center}
-.cell.today .n{background:var(--accent);color:#fff;font-weight:800;border-radius:999px}
+.cell.today .n{background:var(--accent);color:var(--on-accent);font-weight:800;border-radius:999px}
 .cell .t{font-size:10.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px}
 .cell .t.bad{color:var(--redtxt)}
 .cell .t.ok{color:var(--green);font-weight:600}
@@ -86,7 +97,7 @@ body.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .gline.hr .st{font-weight:700;color:var(--ink);opacity:.8}
 .lane{position:absolute;top:0;bottom:0;inset-inline-start:52px;inset-inline-end:0}
 .dind{position:absolute;right:0;left:0;background:var(--accent-soft);outline:2px dashed var(--accent);outline-offset:-2px;border-radius:10px;pointer-events:none;z-index:4;display:flex;align-items:flex-start;justify-content:center;padding-top:3px;font-size:13px;font-weight:700;color:var(--accent)}
-.nt{position:sticky;bottom:0;margin-top:14px;background:var(--surface);border-top:2px solid var(--line);border-radius:16px 16px 0 0;padding:8px 10px calc(10px + env(safe-area-inset-bottom));max-height:40vh;overflow:auto;box-shadow:0 -6px 20px rgba(20,24,60,.08);z-index:6}
+.nt{position:sticky;bottom:var(--nav-b);margin-top:14px;background:var(--surface);border-top:2px solid var(--line);border-radius:16px 16px 0 0;padding:8px 10px calc(10px + env(safe-area-inset-bottom));max-height:40vh;overflow:auto;box-shadow:0 -6px 20px rgba(20,24,60,.08);z-index:6}
 .nt.full{position:relative;max-height:none;overflow:visible}
 .ntn.over{background:var(--accent-soft);outline:2px dashed var(--accent);outline-offset:-2px;border-radius:10px}
 .nth{font-size:13px;color:var(--muted);font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:8px}
@@ -198,7 +209,7 @@ body.offline .wrap{padding-top:calc(34px + env(safe-area-inset-top))}
 .subadd{display:flex;gap:8px}
 .sin{flex:1;min-width:0;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 /* חלונות */
-.mback{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100%);background:rgba(10,12,30,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.mback{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100%);background:var(--scrim);display:flex;align-items:flex-end;justify-content:center;z-index:50}
 .mback.pk{z-index:70}
 @media(min-width:640px){.mback{align-items:center}}
 .sheet{background:var(--surface);width:100%;max-width:460px;max-height:94%;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:var(--shadow)}
@@ -216,7 +227,7 @@ body.offline .wrap{padding-top:calc(34px + env(safe-area-inset-top))}
 .clr{width:44px;height:44px;border:none;background:none;color:var(--muted);font-size:16px}
 .seg{display:flex;flex-wrap:wrap;gap:6px;flex:1}
 .seg button,.wk button{min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
-.seg button[aria-pressed=true],.wk button[aria-pressed=true],.mdg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.seg button[aria-pressed=true],.wk button[aria-pressed=true],.mdg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
 .rsub{margin-top:8px}
 .rsub h3{margin:6px 0 2px;font-size:15px}
 .rsub .mn{color:var(--muted);font-size:13px;margin-bottom:4px}
@@ -247,7 +258,7 @@ body.offline .wrap{padding-top:calc(34px + env(safe-area-inset-top))}
 .pkgrid button{height:40px;border:none;background:none;border-radius:999px;font-size:15px;padding:0}
 .pkgrid button:disabled{opacity:.3;cursor:default}
 .pkgrid button.cur{outline:1.5px solid var(--accent);outline-offset:-2px}
-.pkgrid button.on{background:var(--accent);color:#fff;font-weight:700}
+.pkgrid button.on{background:var(--accent);color:var(--on-accent);font-weight:700}
 .pkfoot{display:flex;align-items:center;gap:8px;margin-top:10px}
 .pkfoot input{flex:1;min-width:0;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 10px;font-size:16px}
 .tpd{direction:ltr;text-align:center;font-size:44px;font-weight:700;letter-spacing:2px;margin:4px 0 6px}
@@ -259,7 +270,7 @@ body.offline .wrap{padding-top:calc(34px + env(safe-area-inset-top))}
 .pop button{display:block;width:100%;text-align:start;border:none;background:none;height:44px;padding:0 12px;border-radius:10px;font-size:16px}
 .pop button:active{background:var(--tint)}
 .pop .rd{color:var(--redtxt)}
-#toast{pointer-events:none;position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:90;display:none;max-width:90vw}
+#toast{pointer-events:none;position:fixed;bottom:calc(20px + max(env(safe-area-inset-bottom),var(--nav-b)));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:90;display:none;max-width:90vw}
 .loginbox{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:100;padding:16px}
 .loginbox[hidden]{display:none}
 .lcard{background:var(--surface);border-radius:20px;padding:28px 24px;max-width:380px;width:100%;text-align:center;display:flex;flex-direction:column;gap:14px;box-shadow:var(--shadow)}
@@ -284,11 +295,11 @@ body.offline .wrap{padding-top:calc(34px + env(safe-area-inset-top))}
 .grid.xpg .cell:not(.xp) .n{align-self:center}
 @media(prefers-reduced-motion:no-preference){.grid,.dow{transition:grid-template-columns .18s ease}}
 /* מצב העברה */
-.withmv{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
-.mvbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:2px solid var(--accent);padding:10px calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));box-shadow:0 -6px 20px rgba(20,24,60,.18)}
+.withmv{padding-bottom:calc(120px + max(env(safe-area-inset-bottom),var(--nav-b)))}
+.mvbar{position:fixed;left:0;right:0;inset-inline-start:var(--nav-s);bottom:var(--nav-b);z-index:40;background:var(--surface);border-top:2px solid var(--accent);padding:10px calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));box-shadow:0 -6px 20px rgba(20,24,60,.18)}
 .mvl{font-size:13.5px;color:var(--muted);margin-bottom:6px}
 .mvrow{display:flex;align-items:center;gap:8px}
-.mvchip{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:grab}
+.mvchip{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:grab}
 .cell.mvok{outline:2px dashed var(--accent);outline-offset:-2px;background:var(--accent-soft)}
 .cell.mvno{opacity:.4}
 .cell.mvown{outline:2px solid var(--muted);outline-offset:-2px}
@@ -321,14 +332,14 @@ body.offline .wrap{padding-top:calc(34px + env(safe-area-inset-top))}
 .sec:not(.open) .secb{display:none}
 .secadd{margin:6px 0}
 /* הגדרות */
-.sset{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.sset{padding-bottom:calc(40px + max(env(safe-area-inset-bottom),var(--nav-b)))}
 .sgrp{background:var(--surface);border-radius:16px;padding:10px 14px 14px;margin-top:12px}
 .sgrp h2{margin:0 0 8px;font-size:15px;color:var(--muted)}
 .srow{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;padding:4px 0}
 .srow .sl{color:var(--muted)}
 .srow .sv{font-weight:600;word-break:break-all}
 .sgrp .seg button{flex:1;min-width:90px}
-.sgrp .seg button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.sgrp .seg button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
 .dbtn.wide,.gbtn.wide{width:100%}
 .sgrp .gbtn.wide+.gbtn.wide{margin-top:8px}
 .nver{margin:10px 0 4px;font-size:14px}
@@ -337,28 +348,25 @@ body.offline .wrap{padding-top:calc(34px + env(safe-area-inset-top))}
 .nitem div{display:flex;flex-direction:column;gap:2px;min-width:0}
 .nitem span:not(.nic){color:var(--muted);font-size:13.5px}
 /* חידוש (כרטיס קטן, לא חוסם) */
-#newsRoot{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;display:flex;justify-content:center;pointer-events:none;padding:0 12px}
+#newsRoot{position:fixed;left:0;right:0;bottom:calc(14px + max(env(safe-area-inset-bottom),var(--nav-b)));z-index:45;display:flex;justify-content:center;pointer-events:none;padding:0 12px}
 .newscard{pointer-events:auto;max-width:420px;width:100%;background:var(--surface);border:1px solid var(--accent);border-radius:18px;box-shadow:var(--shadow);padding:10px 12px;display:flex;align-items:center;gap:10px;animation:newsin .35s ease both}
 .newscard .nic{flex:none;width:36px;height:36px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:19px}
 .newscard .ntx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:13px}
 .newscard .ntx span{color:var(--muted)}
-.nbtn{flex:none;height:40px;padding:0 16px;border-radius:999px;border:none;background:var(--accent);color:#fff;font-weight:700}
+.nbtn{flex:none;height:40px;padding:0 16px;border-radius:999px;border:none;background:var(--accent);color:var(--on-accent);font-weight:700}
 @keyframes newsin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.newscard{animation:none}}
 /* ===== גרסה 0.6 ===== */
-#undo{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));z-index:92;align-items:center;gap:14px;background:var(--ink);color:var(--bg);padding:6px 6px 6px 16px;border-radius:14px;box-shadow:var(--shadow);max-width:92vw;font-size:14.5px;pointer-events:none}
+#undo{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + max(env(safe-area-inset-bottom),var(--nav-b)));z-index:92;align-items:center;gap:14px;background:var(--ink);color:var(--bg);padding:6px 6px 6px 16px;border-radius:14px;box-shadow:var(--shadow);max-width:92vw;font-size:14.5px;pointer-events:none}
 :root[dir=rtl] #undo{padding:6px 16px 6px 6px}
 #undo span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#undo button{pointer-events:auto;flex:none;height:40px;padding:0 16px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-weight:700}
-.withmv ~ #undo,body:has(.mvbar) #undo{bottom:calc(120px + env(safe-area-inset-bottom))}
+#undo button{pointer-events:auto;flex:none;height:40px;padding:0 16px;border-radius:10px;border:none;background:var(--accent);color:var(--on-accent);font-weight:700}
+.withmv ~ #undo,body:has(.mvbar) #undo{bottom:calc(120px + max(env(safe-area-inset-bottom),var(--nav-b)))}
 #updRoot{position:fixed;top:calc(8px + env(safe-area-inset-top));left:0;right:0;z-index:93;display:flex;justify-content:center;pointer-events:none;padding:0 12px}
-.updbar{pointer-events:auto;border:none;background:var(--accent);color:#fff;font-weight:700;border-radius:999px;padding:10px 18px;box-shadow:var(--shadow);font-size:14.5px;max-width:100%}
+.updbar{pointer-events:auto;border:none;background:var(--accent);color:var(--on-accent);font-weight:700;border-radius:999px;padding:10px 18px;box-shadow:var(--shadow);font-size:14.5px;max-width:100%}
 .errbox{display:flex;flex-direction:column;align-items:center;gap:14px;padding:60px 16px}
 .errbox p{margin:0;color:var(--ink);max-width:320px}
 /* ===== גרסה 0.7 ===== */
-:root{--holc:#b45309;--holbg:#fff7ed}
-:root[data-theme="dark"]{--holc:#f5b467;--holbg:#2a2117}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]){--holc:#f5b467;--holbg:#2a2117}}
 .cell .nrow{display:flex;flex-wrap:wrap;align-items:center;column-gap:3px;min-width:0}
 .cell .hdn{font-size:9.5px;color:var(--muted);opacity:.85;white-space:nowrap}
 /* שם החג צמוד למספר ולתאריך העברי כשיש מקום (מחשב); בתא צר (טלפון) הוא יורד לשורה קטנה מתחת */
@@ -392,9 +400,6 @@ body.offline .wrap{padding-top:calc(34px + env(safe-area-inset-top))}
 .crow small{color:var(--muted);font-size:12.5px}
 .crow .seg{flex:none}
 /* ===== גרסה 0.7: תתי־משימות, תפוגה, השלמה, נעילת גלילה ===== */
-:root{--orange:#c2620a;--orange-soft:#fff1e0}
-:root[data-theme="dark"]{--orange:#f5a54a;--orange-soft:#33240f}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]){--orange:#f5a54a;--orange-soft:#33240f}}
 .tk.part .chk i{border-color:var(--orange);color:var(--orange);background:var(--orange-soft)}
 .tk.part .tt{color:var(--orange);font-weight:600}
 .cell .t.part{color:var(--orange);font-weight:600}
@@ -420,15 +425,12 @@ body.offline .wrap{padding-top:calc(34px + env(safe-area-inset-top))}
 html.locked,html.locked body{overscroll-behavior:none}
 .sheet,.psheet{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 /* ===== גרסה 2.0: התראות וסוכן המשימות ===== */
-:root{--hl:rgba(74,85,208,.55)}
-:root[data-theme="dark"]{--hl:rgba(138,148,255,.6)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]){--hl:rgba(138,148,255,.6)}}
 /* הדגשת משימה שנפתחה מהתראה: זוהר שמהבהב כ-3 שניות ונעלם בהדרגה */
 .tk.hl{animation:hlPulse 3s ease-in-out both;z-index:3}
 @keyframes hlPulse{0%{box-shadow:0 0 0 0 var(--hl)}12%,40%,68%{box-shadow:0 0 0 4px var(--hl),0 0 18px 4px var(--hl)}26%,54%{box-shadow:0 0 0 2px var(--hl),0 0 6px 1px var(--hl)}100%{box-shadow:0 0 0 0 transparent}}
 @media(prefers-reduced-motion:reduce){.tk.hl{animation:none;box-shadow:0 0 0 3px var(--hl)}}
 /* נודניק אחרי תזכורת מאוחרת */
-#snzRoot{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));z-index:46;display:flex;justify-content:center;pointer-events:none;padding:0 12px}
+#snzRoot{position:fixed;left:0;right:0;bottom:calc(14px + max(env(safe-area-inset-bottom),var(--nav-b)));z-index:46;display:flex;justify-content:center;pointer-events:none;padding:0 12px}
 .snzcard{pointer-events:auto;max-width:440px;width:100%;background:var(--surface);border:1px solid var(--accent);border-radius:18px;box-shadow:var(--shadow);padding:10px 12px;display:flex;flex-direction:column;gap:6px;animation:newsin .35s ease both}
 .snzh{display:flex;align-items:center;gap:8px}
 .snzh b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -447,9 +449,67 @@ html.locked,html.locked body{overscroll-behavior:none}
 .agsub .seg{margin:6px 0}
 .agrow{display:flex;gap:8px;align-items:center;margin:6px 0}
 .agrow .fl{flex:none;color:var(--muted)}
+/* ===== עיצוב מחדש, שלב 1: אייקונים, מיקוד, תגובת כפתורים וניווט ראשי ===== */
+.ic{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.24em}
+/* מיקוד במקלדת: טבעת אחת בצבע הפעולה, בלי אנימציה */
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input:focus-visible,textarea:focus-visible{outline-offset:0}
+/* תגובה לריחוף וללחיצה (ריחוף רק בעכבר) */
+.pbtn,.gbtn,.dbtn,.nbtn,.tlink,.arr,.gear,.xbtn,.kebab,.fbtn,.pop button{transition:background-color var(--m-fast) var(--ease),border-color var(--m-fast) var(--ease),color var(--m-fast) var(--ease),transform var(--m-fast) var(--ease)}
+.pbtn:active,.gbtn:active,.dbtn:active,.nbtn:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){
+.pbtn:hover,.nbtn:hover{background:color-mix(in srgb,var(--accent) 86%,var(--ink))}
+.dbtn:hover{background:color-mix(in srgb,var(--red) 86%,var(--ink))}
+.gbtn:hover,.fbtn:hover{background:var(--tint);border-color:var(--faint)}
+.arr:hover,.gear:hover,.xbtn:hover,.kebab:hover,.pop button:hover{background:var(--tint)}
+.tlink:hover{text-decoration:underline}
+}
+.gear{color:var(--muted);display:grid;place-items:center}
+.tlink.bk{display:inline-flex;align-items:center;gap:6px}
+.dtop{gap:8px}
+.dtop .pbtn{margin-inline-start:auto}
+.vh1{margin:0;font-size:var(--fs-xl);font-weight:var(--fw-bold);flex:1}
+/* ניווט ראשי: שלושה אזורים (חודש, היום, יעדים). בטלפון סרגל תחתון קבוע; במחשב פס צד עם הגדרות */
+#nav{position:fixed;z-index:30;display:flex;background:var(--surface-2)}
+.ni{display:flex;align-items:center;justify-content:center;border:none;background:none;color:var(--muted);font-weight:var(--fw-med);padding:0;transition:color var(--m-ctl) var(--ease),background-color var(--m-ctl) var(--ease)}
+.ni .nic{display:grid;place-items:center;width:56px;height:30px;border-radius:var(--r-pill);transition:background-color var(--m-ctl) var(--ease),transform var(--m-fast) var(--ease)}
+.ni .ic{width:22px;height:22px}
+.ni[aria-current=page]{color:var(--accent);font-weight:600}
+.ni[aria-current=page] .nic{background:var(--accent-soft)}
+.ni:active .nic{transform:scale(.92)}
+@media(max-width:899px){
+:root{--nav-b:calc(var(--nav-h) + env(safe-area-inset-bottom))}
+#nav{left:0;right:0;bottom:0;height:var(--nav-b);padding:0 calc(8px + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(8px + env(safe-area-inset-left));border-top:1px solid var(--line);justify-content:space-around}
+#nav .nbrand,#nav .nsp,#nav .nset{display:none}
+.ni{flex:1;max-width:150px;flex-direction:column;gap:2px;font-size:var(--fs-xs)}
+.nt{padding-bottom:10px}
+}
+.nt.full{bottom:auto}
+@media(min-width:900px){
+:root{--nav-s:var(--side-w)}
+#nav{top:0;bottom:0;inset-inline-start:0;width:var(--side-w);flex-direction:column;gap:2px;padding:calc(18px + env(safe-area-inset-top)) 12px 16px;border-inline-end:1px solid var(--line)}
+.nbrand{font-size:17px;font-weight:var(--fw-bold);padding:4px 10px 18px}
+.nsp{flex:1}
+.ni{justify-content:flex-start;gap:8px;height:44px;padding:0 6px;border-radius:var(--r-md);font-size:var(--fs-md)}
+.ni .nic{width:34px;height:34px}
+.ni[aria-current=page] .nic{background:none}
+.ni[aria-current=page]{background:var(--accent-soft)}
+#app{margin-inline-start:var(--side-w)}
+.gear.hdr{display:none}
+}
+@media(min-width:900px) and (hover:hover) and (pointer:fine){.ni:not([aria-current=page]):hover{background:var(--tint);color:var(--ink)}}
+/* מעבר בין מסכים: כניסה קצרה ועדינה, רק כשהמסך מתחלף */
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#app.vin>.wrap{animation:viewIn var(--m-card) var(--ease-out)}
+@media(prefers-reduced-motion:reduce){
+.pbtn,.gbtn,.dbtn,.nbtn,.tlink,.arr,.gear,.xbtn,.kebab,.fbtn,.pop button,.ni,.ni .nic{transition:none}
+.pbtn:active,.gbtn:active,.dbtn:active,.nbtn:active,.ni:active .nic{transform:none}
+#app.vin>.wrap{animation:none}
+}
 </style></head><body>
 <div id="net" role="status">אין חיבור · השינויים נשמרים במכשיר וישלחו כשהחיבור יחזור</div>
 <div id="app"><div class="loading">טוען…</div></div>
+<nav id="nav" aria-label="ניווט ראשי"></nav>
 <div id="modalRoot"></div><div id="pickRoot"></div><div id="popRoot"></div>
 <div id="newsRoot"></div><div id="snzRoot"></div><div id="toast" role="status"></div><div id="undo" role="status"></div><div id="updRoot"></div>
 <div class="loginbox" id="login" hidden><div class="lcard"><h1 id="lgT">לוח משימות</h1><p id="lgP">כדי לראות את המשימות שלך, היכנס עם חשבון Google.</p><button class="pbtn" id="loginBtn" type="button">כניסה עם Google</button><p id="loginErr" role="alert"></p></div></div>
@@ -458,6 +518,7 @@ html.locked,html.locked body{overscroll-behavior:none}
 'use strict';
 /* תרגום לאנגלית. המפתח הוא הטקסט בעברית כפי שהוא מופיע בקוד. טקסט שהמשתמש כתב (משימות, פרטים, יעדים, סוגים) לעולם לא עובר תרגום */
 const EN={
+'ניווט ראשי':'Main navigation','חודש':'Month','חזרה¦back':'Back','פתח יעד כדי לתכנן פעילות: הקש על שבב לבחירת תאריך.':'Open a goal to plan an activity: tap a chip to choose a date.',
 'העתק למשימות הכלליות':'Copy to general tasks','נוצר עותק פתוח במשימות הכלליות. המשימה שבוצעה נשארה ביום שלה.':'An open copy was added to general tasks. The completed task stays on its day.',
 'תזכורות: הוספה וביטול בהקשה':'Reminders: tap to add or cancel','בתפריט ⋮ ← "הוסף תזכורת": הקשה מוסיפה תזכורת, והקשה נוספת מבטלת אותה. השינוי נשמר ב"שמירה", ובמשימה חוזרת בוחרים אם להחיל אותו רק על המופע הזה, על המופע הזה והבאים או על כל הסדרה.':'In the ⋮ menu → “Add reminder”: tap a reminder to add it, and tap again to cancel it. Changes are saved with “Save”, and for a recurring task you choose whether to apply them to this occurrence only, this and following occurrences, or the whole series.',
 'בזמן המשימה':'At task time','התראות לא הופעלו באף מכשיר':'notifications are not on for any device','כדי לקבל תזכורות כהתראה, הפעל התראות בהגדרות ⚙️ ← התראות.':'To get reminders as notifications, turn on notifications in Settings ⚙️ → Notifications.','הוסף תזכורת':'Add reminder','תזכורת אפשר להוסיף למשימה ששובצה ליום. משימה כללית נשארת כללית; כדי לקבל תזכורת, שבץ אותה ליום ואז הוסף תזכורת.':'Reminders can be added to a task that is scheduled on a day. A general task stays general; to get a reminder, schedule it on a day and then add a reminder.','למשימה בלי שעה אפשר להוסיף תזכורת בשעה מסוימת ביום המשימה.':'For a task without a time you can add a reminder at a specific time on the task’s day.','הקש על תזכורת כדי להוסיף אותה, והקש שוב כדי לבטל אותה.':'Tap a reminder to add it, and tap again to cancel it.','תזכורות פעילות:':'Active reminders:','אין תזכורות פעילות':'No active reminders','כבר יש תזכורת לאותו מועד':'There is already a reminder at that time','התזכורות עודכנו':'Reminders updated','על מה להחיל את השינוי בתזכורות?':'Apply the reminder change to?','רק המופע הזה':'Only this occurrence','המופע הזה והבאים':'This and following occurrences','כל הסדרה':'The whole series','חזור':'Back',
@@ -621,7 +682,7 @@ let MONTHS=MONTHS_HE,DOWN=DOWN_HE,DOWS=DOWS_HE;
 function themeColor(){
   const mt=document.querySelector('meta[name="theme-color"]');if(!mt)return;
   const dark=PREFS.theme==='dark'||(PREFS.theme==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
-  mt.setAttribute('content',dark?'#12131a':'#4a55d0');
+  mt.setAttribute('content',dark?'#161412':'#FAF7F2');
 }
 function applyPrefs(){
   const d=document.documentElement;
@@ -749,11 +810,39 @@ function doUndo(){
     if(b){const data={...b};delete data.id;dbSet(c,id,data);if(i>=0)arr[i]=b;else arr.push(b)}
     else{dbDel(c,id);if(i>=0)arr.splice(i,1)}
   });
-  if(S.view==='goal'&&!gById(S.goalId))backToMonth();else render();
+  if(S.view==='goal'&&!gById(S.goalId))goBack();else render();
   toast(_('הפעולה בוטלה'));
 }
 function updTask(id,p){const t=T(id);if(t)Object.assign(t,p);dbUpd('cal_tasks',id,p)}
 function updSeries(id,p){const s=S.series.find(x=>x.id===id);if(s)Object.assign(s,p);dbUpd('cal_series',id,p)}
+
+/* ===== אייקונים: SVG מוטמע בקובץ (קו, רשת 24), בלי קבצים חיצוניים. ic('שם') מחזיר את הסימון; הצבע לפי הטקסט שמסביב =====
+   בשלב 1 הם משמשים בניווט ובכותרות. שאר המסכים עוברים מאימוג'י לאייקונים בשלבים הבאים */
+const IC={
+  month:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17h.01M12 17h.01"/>',
+  day:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><rect x="7.5" y="13" width="4" height="4" rx="1"/>',
+  goals:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/>',
+  settings:'<circle cx="12" cy="12" r="2.8"/><circle cx="12" cy="12" r="6.6"/><circle cx="12" cy="12" r="8.9" stroke-width="2.6" stroke-linecap="butt" stroke-dasharray="2.6 4.39" transform="rotate(-8.4 12 12)"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  chevD:'<path d="M6 9l6 6 6-6"/>',
+  chevR:'<path d="M9 6l6 6-6 6"/>',
+  chevL:'<path d="M15 6l-6 6 6 6"/>',
+  arrowR:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  arrowL:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  more:'<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="2.6"/>',
+  bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 20.5a2.2 2.2 0 0 0 4 0"/>',
+  pin:'<path d="M9 4h6l-1 6 3 3.5H7l3-3.5zM12 13.5V20"/>',
+  repeat:'<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>',
+  trash:'<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'
+};
+const ic=(n,c)=>'<svg class="ic'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+(IC[n]||'')+'</svg>';
+/* כפתור הגדרות בכותרת (בטלפון; במחשב ההגדרות בפס הצד), וכפתור חזרה למסך הקודם */
+const gearBtn=()=>'<button type="button" class="gear hdr" data-act="settings" aria-label="'+_('הגדרות')+'">'+ic('settings')+'</button>';
+const backBtn=()=>'<button type="button" class="tlink bk" data-act="back">'+ic(LANG==='en'?'arrowL':'arrowR')+_('חזרה¦back')+'</button>';
 
 /* ===== תצוגה: משימה אחת ===== */
 function taskHtml(t,today,o){
@@ -823,7 +912,7 @@ function renderMonth(){
   let cols='';
   if(xd){const c=dowOf(xd);cols=' style="grid-template-columns:'+Array.from({length:7},(_,i)=>i===c?'minmax(0,3.4fr)':'minmax(0,.7fr)').join(' ')+'"'}
   const mvbar=mvT?('<div class="mvbar" id="mvbar" role="status"><div class="mvl">'+(S.moving.complete?_('גרור את המשימה ליום שבו היא בוצעה (או הקש על היום):'):_('גרור את המשימה לתאריך חדש (או הקש על תאריך):'))+'</div><div class="mvrow"><div class="mvchip" data-mv="1">')+esc(mvT.title)+('</div><button type="button" class="gbtn sm" data-act="mv-cancel">'+_('ביטול')+'</button></div></div>'):'';
-  return '<div class="wrap'+(mvT?' withmv':'')+('"><div class="mtop"><button type="button" class="arr" data-act="prev" aria-label="'+_('חודש קודם')+'">')+ARR_PREV()+'</button><h1 class="mtitle">'+MONTHS[m-1]+' '+y+(PREFS.hmonth?'<small class="hmon">'+hebMonthRange(S.month)+'</small>':'')+('</h1><button type="button" class="arr" data-act="next" aria-label="'+_('חודש הבא')+'">')+ARR_NEXT()+('</button></div><div class="mbar"><button type="button" class="tlink" data-act="today">'+_('היום')+'</button><button type="button" class="gear" data-act="settings" aria-label="'+_('הגדרות')+'">⚙️</button></div><div class="cal"><div class="dow"')+cols+' aria-hidden="true">'+DOWS.map(x=>'<div>'+x+'</div>').join('')+'</div><div class="grid'+(xd?' xpg':'')+'"'+cols+'>'+cells+'</div></div>'+panel+goalsHtml()+gen+('<div class="foot"><div class="ver">'+_('גרסה')+' ')+VERSION+'</div></div>'+mvbar+'</div>';
+  return '<div class="wrap'+(mvT?' withmv':'')+('"><div class="mtop"><button type="button" class="arr" data-act="prev" aria-label="'+_('חודש קודם')+'">')+ARR_PREV()+'</button><h1 class="mtitle">'+MONTHS[m-1]+' '+y+(PREFS.hmonth?'<small class="hmon">'+hebMonthRange(S.month)+'</small>':'')+('</h1><button type="button" class="arr" data-act="next" aria-label="'+_('חודש הבא')+'">')+ARR_NEXT()+('</button></div><div class="mbar"><button type="button" class="tlink" data-act="today">'+_('היום')+'</button>'+gearBtn()+'</div><div class="cal"><div class="dow"')+cols+' aria-hidden="true">'+DOWS.map(x=>'<div>'+x+'</div>').join('')+'</div><div class="grid'+(xd?' xpg':'')+'"'+cols+'>'+cells+'</div></div>'+panel+goalsHtml()+gen+('<div class="foot"><div class="ver">'+_('גרסה')+' ')+VERSION+'</div></div>'+mvbar+'</div>';
 }
 const ARR_PREV=()=>LANG==='en'?'←':'→';
 const ARR_NEXT=()=>LANG==='en'?'→':'←';
@@ -872,19 +961,32 @@ function renderDay(){
   S.tl={lo,occ,exp:null};
   const blocks=layoutDay(timed).map(x=>taskHtml(x.t,today,{blk:{s:x.s,e:x.e,top:yOfMin(x.s)+1,h:yOfMin(x.e)-yOfMin(x.s)-2,r:x.col*100/x.cols,w:100/x.cols,narrow:x.cols>=2}})).join('');
   const nt=('<div class="nt'+(S.dayUI.gen&&S.dayUI.goals?' full':'')+'" id="nt"><div class="ntn" id="ntn" data-drop="none"><div class="nth"><span>'+_('ללא שעה')+'</span></div>')+(untimed.length?'<div class="ns">'+untimed.map(t=>taskHtml(t,today)).join('')+'</div>':('<div class="none">'+_('אין משימות בלי שעה')+'</div>'))+'</div>'+dayGeneralHtml(today)+dayGoalsHtml()+'</div>';
-  return ('<div class="wrap"><div class="dtop"><button type="button" class="tlink" data-act="back">📅 '+_('חזרה ללוח')+'</button><button type="button" class="pbtn sm" data-act="add">＋ '+_('הוסף משימה')+'</button></div><div class="dnav"><button type="button" class="arr" data-act="dprev" aria-label="'+_('יום קודם')+'"><span class="ltr">')+(LANG==='en'?'‹':'›')+'</span></button><div class="dtitle"><small>'+DOWN[dowOf(d)]+'</small><h1>'+esc(dayName(d))+(d===today?('<span class="tag">'+_('היום')+'</span>'):'')+'</h1>'+hebDayLine(d)+('</div><button type="button" class="arr" data-act="dnext" aria-label="'+_('יום הבא')+'"><span class="ltr">')+(LANG==='en'?'›':'‹')+'</span></button></div><div class="dsum">'+summary(list)+'</div>'+(d===today?yesterdayBtn():'')+'<div class="tl" id="tl" style="height:'+yOfMin(1440)+'px"><div id="glines">'+linesHtml()+'</div><div class="lane" id="lane">'+blocks+'</div></div>'+nt+'</div>';
+  return ('<div class="wrap"><div class="dtop">'+gearBtn()+'<button type="button" class="pbtn sm" data-act="add">＋ '+_('הוסף משימה')+'</button></div><div class="dnav"><button type="button" class="arr" data-act="dprev" aria-label="'+_('יום קודם')+'"><span class="ltr">')+(LANG==='en'?'‹':'›')+'</span></button><div class="dtitle"><small>'+DOWN[dowOf(d)]+'</small><h1>'+esc(dayName(d))+(d===today?('<span class="tag">'+_('היום')+'</span>'):'')+'</h1>'+hebDayLine(d)+('</div><button type="button" class="arr" data-act="dnext" aria-label="'+_('יום הבא')+'"><span class="ltr">')+(LANG==='en'?'›':'‹')+'</span></button></div><div class="dsum">'+summary(list)+'</div>'+(d===today?yesterdayBtn():'')+'<div class="tl" id="tl" style="height:'+yOfMin(1440)+'px"><div id="glines">'+linesHtml()+'</div><div class="lane" id="lane">'+blocks+'</div></div>'+nt+'</div>';
 }
 
 const errBox=m=>'<div class="loading errbox"><p>'+esc(m)+'</p><button type="button" class="pbtn" data-act="reload">'+_('רענון')+'</button><div class="ver">'+_('גרסה')+' '+VERSION+'</div></div>';
+/* הניווט הראשי נבנה פעם אחת לכל שפה; במעבר בין מסכים מתעדכן רק הסימון של המסך הפעיל (כדי שהמעבר שלו יונפש) */
+let navLang='';
+function renderNav(){
+  const el=$('#nav');if(!el)return;
+  if(navLang!==LANG){
+    const it=(v,i,l,c)=>'<button type="button" class="ni'+(c?' '+c:'')+'" data-act="nav" data-v="'+v+'"><span class="nic">'+ic(i)+'</span><span class="nl">'+l+'</span></button>';
+    el.innerHTML='<div class="nbrand">'+_('לוח משימות')+'</div>'+it('month','month',_('חודש'))+it('day','day',_('היום'))+it('goals','goals',_('יעדים'))+'<span class="nsp"></span>'+it('settings','settings',_('הגדרות'),'nset');
+    el.setAttribute('aria-label',_('ניווט ראשי'));navLang=LANG;
+  }
+  const cur=S.view==='goal'?'goals':S.view;
+  el.querySelectorAll('.ni').forEach(b=>{if(b.dataset.v===cur)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+}
 function render(){
   if(S.dragging){S.pending=true;return}
+  renderNav();
   S.noAutoUntil=performance.now()+700;
   const root=$('#app');
   if(S.loadErr){root.innerHTML=errBox(_('אין גישה למסד הנתונים. נסה לרענן או להתחבר מחדש.'));return}
   if(!S.loaded.t||!S.loaded.s){root.innerHTML=('<div class="loading">'+_('טוען…')+'</div>');return}
   const y=window.scrollY;
   /* שגיאה בהצגה: מסך ברור עם כפתור רענון, במקום מסך ריק או תקוע */
-  try{root.innerHTML=S.view==='day'?renderDay():S.view==='goal'?renderGoal():S.view==='settings'?renderSettings():renderMonth()}
+  try{root.innerHTML=S.view==='day'?renderDay():S.view==='goal'?renderGoal():S.view==='goals'?renderGoals():S.view==='settings'?renderSettings():renderMonth()}
   catch(e){console.error('render',e);root.innerHTML=errBox(_('משהו השתבש בהצגת המסך. הנתונים שלך לא נפגעו.'));return}
   if(S.autoScroll&&S.view==='day'){S.autoScroll=false;scrollToRelevant()}else if(S.autoScroll){S.autoScroll=false;window.scrollTo(0,0)}else window.scrollTo(0,y);
   if(S.hl)hlApply(false);
@@ -900,22 +1002,48 @@ function scrollToRelevant(){
 }
 
 /* ===== ניווט ===== */
+/* כתובות: בלי hash = מסך הבית (היום הנוכחי). #d=תאריך = יום. #m = חודש. #goals = יעדים. #g=מזהה = יעד. #s = הגדרות. #n=… = פתיחה מהתראה */
 function route(){
   if(notifTake()){route();notifRun();return}
-  const m=/^#d=(\d{4}-\d{2}-\d{2})$/.exec(location.hash),gm=/^#g=([A-Za-z0-9_-]+)$/.exec(location.hash);
-  const pv=S.view+'|'+S.sel;S.expand='';
-  if(location.hash==='#s'){if(S.view!=='settings')S.autoScroll=true;S.view='settings'}
+  const h=location.hash,m=/^#d=(\d{4}-\d{2}-\d{2})$/.exec(h),gm=/^#g=([A-Za-z0-9_-]+)$/.exec(h);
+  const pv=S.view+'|'+S.sel,pview=S.view;S.expand='';
+  if(h==='#s'){if(S.view!=='settings')S.autoScroll=true;S.view='settings'}
   else if(gm){if(S.view!=='goal')S.autoScroll=true;S.view='goal';S.goalId=gm[1]}
-  else if(m&&isDate(m[1])){if(S.view!=='day'){S.autoScroll=true;S.dayAt=performance.now()}S.view='day';S.sel=m[1];S.month=m[1].slice(0,7)}
-  else S.view='month';
+  else if(h==='#goals'){if(S.view!=='goals')S.autoScroll=true;S.view='goals'}
+  else if(h==='#m'){if(S.view!=='month')S.autoScroll=true;S.view='month'}
+  else{
+    const d=m&&isDate(m[1])?m[1]:todayIL();
+    if(S.view!=='day'){S.autoScroll=true;S.dayAt=performance.now()}
+    S.view='day';S.sel=d;S.month=d.slice(0,7);
+  }
   if(S.view==='day'&&pv!=='day|'+S.sel)S.dayUI={gen:false,goals:false,manual:false};
   render();
+  viewAnim(pview);
 }
+/* מעבר עדין כשהמסך מתחלף (לא בכל ציור מחדש, ולא במצב העברה, שבו יש פס קבוע בתחתית) */
+let vinT=0;
+function viewAnim(prev){
+  if(prev===S.view||!S.loaded.t||!S.loaded.s||S.moving)return;
+  const a=$('#app');a.classList.remove('vin');void a.offsetWidth;a.classList.add('vin');
+  clearTimeout(vinT);vinT=setTimeout(()=>a.classList.remove('vin'),320);
+}
+/* לחיצה בניווט הראשי. האזורים מחליפים זה את זה (בלי לצבור היסטוריה); "היום" תמיד מביא ליום הנוכחי */
+function navTo(v){
+  S.moving=null;
+  if(v==='settings'){if(S.view!=='settings')openSettings();return}
+  S.autoScroll=true;
+  history.replaceState(null,'',location.pathname+location.search+(v==='month'?'#m':v==='goals'?'#goals':''));
+  route();
+}
+const goHome=()=>{S.autoScroll=true;history.replaceState(null,'',location.pathname+location.search);route()};
+/* המסך החודשי, בשביל פעולות שמתבצעות עליו (מצב העברה ובחירת יום השלמה) */
+const showMonth=()=>{history.replaceState(null,'',location.pathname+location.search+'#m');route()};
 function openDay(d){S.sel=d;S.month=d.slice(0,7);S.autoScroll=true;history.pushState({v:'day'},'','#d='+d);route()}
-function stepDay(k){const d=addDays(S.sel,k);history.replaceState({v:'day'},'','#d='+d);S.autoScroll=true;route()}
+function stepDay(k){const d=addDays(S.sel,k);history.replaceState(history.state,'','#d='+d);S.autoScroll=true;route()}
 function openSettings(){S.autoScroll=true;history.pushState({v:'settings'},'','#s');route()}
 function openGoal(id){S.autoScroll=true;history.pushState({v:'goal'},'','#g='+id);route()}
-function backToMonth(){if(history.state&&(history.state.v==='day'||history.state.v==='goal'||history.state.v==='settings'))history.back();else{history.replaceState(null,'',location.pathname+location.search);route()}}
+/* חזרה שלב אחד: מסך שנפתח מתוך האפליקציה (יום מהחודש, יעד, הגדרות) חוזר למסך שממנו נפתח; אחרת למסך הבית */
+function goBack(){if(history.state&&history.state.v)history.back();else goHome()}
 function shiftMonth(k){const mk=addMonths(S.month+'-01',k).slice(0,7);S.month=mk;const t=todayIL();S.sel=t.slice(0,7)===mk?t:mk+'-01';render()}
 /* לחיצה על יום בלוח: בחירה וסיכום. לחיצה כפולה (או הקשה כפולה במגע) פותחת את מסך היום */
 function dayClick(d){
@@ -1195,7 +1323,7 @@ function closePop(){S.pop=null;$('#popRoot').innerHTML=''}
 const DR={imm:false,hv:null,on:false,mode:null,kind:'move',id:null,chip:null,sx:0,sy:0,x:0,y:0,timer:0,ghost:null,raf:0,zone:0,zoneT:0,prop:null,p0:0,fromTl:false,endT:-1e9};
 /* מקורות גרירה: משימה (כרטיס), פריט משימה בתוך תא בלוח החודשי, ידית שינוי שעה, או "שבב" של פעילות ליעד */
 function dragSrc(e){
-  const t=e.target;if(!t.closest||S.view==='goal')return null;
+  const t=e.target;if(!t.closest||S.view==='goal'||S.view==='goals')return null;
   const hd=t.closest('.hd');
   if(hd){const tk=hd.closest('.tk');return tk&&tk.dataset.id?{id:tk.dataset.id,kind:hd.dataset.h==='t'?'rt':'rb'}:null}
   const mvc=t.closest('.mvchip');
@@ -1282,7 +1410,7 @@ function dragStart(x,y){
   dragMove(x,y);
   const loop=()=>{
     if(!DR.on)return;
-    const nt=$('#nt'),boxTop=nt?nt.getBoundingClientRect().top:innerHeight;
+    const nt=$('#nt'),nv=$('#nav'),boxTop=nt?nt.getBoundingClientRect().top:innerHeight-(nv&&innerWidth<900?nv.offsetHeight:0);
     let sp=0,zone=0;
     if(DR.y<90){zone=-1;sp=-Math.ceil((90-DR.y)/90*16)}
     else if(DR.y>boxTop-70&&DR.y<boxTop){zone=1;sp=Math.ceil((DR.y-(boxTop-70))/70*16)}
@@ -1466,6 +1594,7 @@ document.addEventListener('click',e=>{
   if(a==='snz-x'){S.snz=null;renderSnz();return}
   if(a==='reload'){location.reload();return}
   if(a==='settings'){openSettings();return}
+  if(a==='nav'){navTo(el.dataset.v);return}
   if(settingsClick(a,el,id,e))return;
   if(a==='more'){const d=el.dataset.d;S.expand=S.expand===d?'':d;render();return}
   if(a==='mv-cancel'){S.moving=null;render();return}
@@ -1476,7 +1605,7 @@ document.addEventListener('click',e=>{
   if(a==='pop-move'){
     const pid=S.pop&&S.pop.id;closePop();const t=T(pid);if(!t||t.general||t.movedTo)return;
     S.moving={id:t.id};S.month=t.date.slice(0,7);S.sel=t.date;S.expand='';S.autoScroll=true;
-    if(S.view!=='month')backToMonth();else render();
+    if(S.view!=='month')showMonth();else render();
     return}
   if(a==='pop-rem'){const t=T(S.pop&&S.pop.id);closePop();if(!t)return;const l=remList(t);modal({type:'remadd',id:t.id,orig:l.map(r=>({...r})),rem:l.map(r=>({...r})),ask:false});return}
   if(a==='pop-edit'||a==='pop-del'||a==='pop-view'||a==='pop-gen'){
@@ -1498,7 +1627,7 @@ document.addEventListener('click',e=>{
   if(a==='today'){const t=todayIL();S.month=t.slice(0,7);S.sel=t;render();return}
   if(a==='day'){if(S.moving){moveCommit(el.dataset.d);return}S.expand='';dayClick(el.dataset.d);return}
   if(a==='open-day'){openDay(S.sel);return}
-  if(a==='back'){backToMonth();return}
+  if(a==='back'){goBack();return}
   if(a==='dprev'){stepDay(-1);return}
   if(a==='dnext'){stepDay(1);return}
   if(a==='add'){openQuick({date:S.sel});return}
@@ -1645,7 +1774,7 @@ function moveCommit(d){
   if(d===t.date){toast(_('זה היום של המשימה.'));return}
   withUndo(_('המשימה הועברה'),()=>applyDrop(t,{k:'cell',d}));S.moving=null;render();
 }
-function tick(){const t=todayIL();if(t!==S.lastToday){S.lastToday=t;render()}checkSeries();pushJobsSchedule()}
+function tick(){const t=todayIL();if(t!==S.lastToday){S.lastToday=t;/* במסך הבית היום מתחלף בחצות */if(S.view==='day'&&!location.hash&&!S.modal&&!S.pick){S.sel=t;S.month=t.slice(0,7)}render()}checkSeries();pushJobsSchedule()}
 setInterval(tick,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 /* מקלדת במכשיר: החלונות מתכווצים לשטח שנשאר מעל המקלדת */
@@ -1713,7 +1842,7 @@ function deleteGoal(id){
   S.tasks.filter(t=>t.goalId===id).forEach(t=>updTask(t.id,{goalId:'',goalSub:''}));
   S.glog.filter(l=>l.goalId===id).forEach(l=>delGoalLog(l.id));
   S.goals=S.goals.filter(g=>g.id!==id);S.gOpen.delete(id);dbDel('cal_goals',id);
-  if(S.view==='goal'&&S.goalId===id)backToMonth();else render();
+  if(S.view==='goal'&&S.goalId===id)goBack();else render();
   toast(_('היעד נמחק. המשימות שלו נשארו ביומן.'));
 }
 function updGoal(id,p){const g=gById(id);if(g)Object.assign(g,p);dbUpd('cal_goals',id,p)}
@@ -1761,19 +1890,23 @@ function goalRowHtml(g,ctx){
   }
   return h+'</div>';
 }
-function goalsHtml(){
+/* ctx: 'month' = החלק שבמסך החודש (עם גרירת שבב ליום בלוח); 'goals' = מסך היעדים, שבו הכותרת והכפתור בראש המסך ואין לוח לגרור אליו */
+function goalsHtml(ctx){
   try{
-    const act=gActive(),off=gInactive();
-    let h=('<div class="gsec goals" id="goals"><div class="gh"><b>🎯 '+_('יעדים')+'</b><button type="button" class="gbtn sm" data-act="g-new">＋ '+_('יעד חדש')+'</button></div>');
+    const act=gActive(),off=gInactive(),own=ctx==='goals';
+    let h='<div class="gsec goals" id="goals">'+(own?'':('<div class="gh"><b>🎯 '+_('יעדים')+'</b><button type="button" class="gbtn sm" data-act="g-new">＋ '+_('יעד חדש')+'</button></div>'));
     if(!act.length)h+=('<div class="none">'+_('אין יעדים עדיין. יעד הוא למשל «4 אימונים בשבוע».')+'</div>');
     h+=act.map(g=>goalRowHtml(g,'month')).join('');
-    if(act.length)h+=('<div class="note">'+_('פתח יעד כדי לתכנן פעילות: גרור שבב ליום בלוח, או הקש עליו לבחירת תאריך.')+'</div>');
+    if(act.length)h+='<div class="note">'+(own?_('פתח יעד כדי לתכנן פעילות: הקש על שבב לבחירת תאריך.'):_('פתח יעד כדי לתכנן פעילות: גרור שבב ליום בלוח, או הקש עליו לבחירת תאריך.'))+'</div>';
     if(off.length){
       h+='<button type="button" class="tlink" data-act="g-arch-toggle">'+(S.showArch?_('הסתר'):_('הצג'))+(' '+_('יעדים שאינם פעילים')+' (')+off.length+')</button>';
       if(S.showArch)h+=off.map(g=>goalRowHtml(g,'month')).join('');
     }
     return h+'</div>';
   }catch(e){console.error('goals',e);return ''}
+}
+function renderGoals(){
+  return '<div class="wrap gls"><div class="dtop"><h1 class="vh1">'+_('יעדים')+'</h1><button type="button" class="pbtn sm" data-act="g-new">＋ '+_('יעד חדש')+'</button>'+gearBtn()+'</div>'+(S.loaded.g?goalsHtml('goals'):('<div class="loading">'+_('טוען…')+'</div>'))+'</div>';
 }
 /* מסך יום: שני החלקים התחתונים (משימות כלליות ויעדים) נפתחים וסוגרים בכותרת, בנפרד */
 const secOpen=k=>!!S.dayUI[k];
@@ -1840,13 +1973,13 @@ function entriesLine(g,st){
   return items.slice(0,14).map(x=>dm(x.d)+(x.s&&subName(g,x.s)?' '+esc(subName(g,x.s)):'')).join(' · ');
 }
 function renderGoal(){
-  const back=('<div class="dtop"><button type="button" class="tlink" data-act="back">📅 '+_('חזרה ללוח')+'</button></div>');
+  const back='<div class="dtop">'+backBtn()+'</div>';
   if(!S.loaded.g)return '<div class="wrap">'+back+('<div class="loading">'+_('טוען…')+'</div></div>');
   const g=gById(S.goalId);
   if(!g)return '<div class="wrap">'+back+('<div class="loading">'+_('היעד לא נמצא.')+'</div></div>');
   try{
     const today=todayIL(),ps=pStart(g.period,today),st=goalStats(g,ps,today);
-    let h=('<div class="wrap gscr"><div class="dtop"><button type="button" class="tlink" data-act="back">📅 '+_('חזרה ללוח')+'</button><button type="button" class="gbtn sm" data-act="g-edit" data-id="')+g.id+('">✏️ '+_('עריכה')+'</button></div>');
+    let h=('<div class="wrap gscr"><div class="dtop">'+backBtn()+'<button type="button" class="gbtn sm" data-act="g-edit" data-id="')+g.id+('">✏️ '+_('עריכה')+'</button></div>');
     h+='<h1 class="gtitle">🎯 '+esc(g.title)+'</h1><div class="gsub">'+_('יעד {p}',{p:perName(g.period)})+' · '+esc(String(st.target))+' '+perUnit(g.period)+'</div>';
     if(g.desc)h+='<div class="gdesc">'+esc(g.desc)+'</div>';
     h+='<div class="gcur"><div class="gcl">'+esc(pLabel(g.period,ps))+(' · '+_('התקופה הנוכחית')+'</div><div class="gbar big')+(st.done>=st.target?' full':'')+'"><i style="width:'+pct(st)+'%"></i></div><div class="gbig">'+doneText(st)+'</div><div class="gplan">'+plannedText(st.planned)+(' '+_('בלוח')+'</div>')+(st.done>=st.target?('<div class="gok">✓ '+_('היעד הושג בתקופה הזו')+'</div>'):'')+'</div>';
@@ -2283,7 +2416,7 @@ function subsClick(a,el,id,e){
     /* בחירת היום בלוח החודשי הרגיל: הקשה על יום או גרירת המשימה אליו */
     const t=m&&T(m.id);closeModal();if(!t)return true;
     S.moving={id:t.id,complete:true};S.month=(m.d||todayIL()).slice(0,7);S.expand='';
-    if(S.view!=='month')backToMonth();else render();
+    if(S.view!=='month')showMonth();else render();
     return true;
   }
   if(a==='gc-ok'){const x=m;closeModal();if(x)completeGeneral(x.id,x.d);return true}
@@ -2340,7 +2473,9 @@ function doBack(){
   if(S.pop){closePop();return}
   if(S.moving){S.moving=null;render();return}
   if(S.expand){S.expand='';render();return}
-  if(S.view!=='month'){backToMonth();return}
+  /* מסך שנפתח מתוך האפליקציה ← המסך הקודם; אזור אחר או יום אחר ← מסך הבית; במסך הבית ← כלום */
+  if(history.state&&history.state.v){history.back();return}
+  if(location.hash)goHome();
 }
 /* ===== מניעת זום מקרי =====
    טלפון: צביטה בשתי אצבעות (ב-viewport יש user-scalable=no, אבל Safari באייפון מתעלם ממנו, לכן גם gesture ושתי אצבעות).
@@ -2419,7 +2554,7 @@ function renderSettings(){
   const ser=[...new Set(NEWS.map(i=>i.series))].reverse();
   const news=ser.map(s=>'<h3 class="nver">'+_('גרסה')+' '+esc(s)+'</h3>'+NEWS.filter(i=>i.series===s).map(i=>'<div class="nitem"><span class="nic" aria-hidden="true">'+i.ic+'</span><div><b>'+esc(_(i.t))+'</b><span>'+esc(_(i.x))+'</span></div></div>').join('')).join('');
   void n;
-  return '<div class="wrap sset"><div class="dtop"><button type="button" class="tlink" data-act="back">'+_('📅 חזרה ללוח')+'</button></div><h1 class="gtitle">⚙️ '+_('הגדרות')+'</h1>'
+  return '<div class="wrap sset"><div class="dtop">'+backBtn()+'</div><h1 class="gtitle">⚙️ '+_('הגדרות')+'</h1>'
    +'<section class="sgrp" aria-labelledby="sg1"><h2 id="sg1">'+_('חשבון')+'</h2>'+acc+'</section>'
    +'<section class="sgrp" aria-labelledby="sg2"><h2 id="sg2">'+_('מראה')+'</h2>'+seg('set-theme',PREFS.theme,[['light','☀️ '+_('בהיר')],['dark','🌙 '+_('כהה')],['auto','🖥️ '+_('אוטומטי')]])+'</section>'
    +'<section class="sgrp" aria-labelledby="sg3"><h2 id="sg3">'+_('שפה')+'</h2>'+seg('set-lang',PREFS.lang,[['he','עברית 🇮🇱'],['en','English 🇬🇧']])+'</section>'
