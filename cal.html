@@ -2010,7 +2010,10 @@ function dayGoalsHtml(){
    רק על גלילה של המשתמש, עם היסטרזיס ועם השהיה, ובלי רינדור מחדש (כדי שלא יהיו קפיצות). פתיחה ידנית מבטלת את האוטומט עד שמחליפים יום */
 function applyDayUI(){
   [['gen','#gen'],['goals','#dgoals']].forEach(([k,sel])=>{
-    const e=$(sel);if(!e)return;e.classList.toggle('open',secOpen(k));
+    const e=$(sel);if(!e)return;
+    /* פתיחה וסגירה תמיד מונפשות (גם האוטומטיות בגלילה; החלטת הלל 14/12) */
+    if(e.classList.contains('open')!==!!secOpen(k)){e.classList.add('anim');clearTimeout(e._at);e._at=setTimeout(()=>e.classList.remove('anim'),400)}
+    e.classList.toggle('open',secOpen(k));
     const b=e.querySelector('.sechb');if(b)b.setAttribute('aria-expanded',secOpen(k));
   });
   /* כששני החלקים פתוחים, התיבה התחתונה מוצגת במלואה (בלי הגבלת הגובה) והדף עצמו נגלל */
@@ -2218,7 +2221,7 @@ function goalClick(a,el,id,e){
   if(a==='g-arch-toggle'){S.showArch=!S.showArch;render();return true}
   if(a==='g-menu'){if(S.pop&&S.pop.goal&&S.pop.id===id){closePop();return true}openGoalPop(id,el);return true}
   if(a==='g-tog'){if(S.gOpen.has(id))S.gOpen.delete(id);else S.gOpen.add(id);render();return true}
-  if(a==='sec-tog'){const k=el.dataset.k;S.dayUI[k]=!S.dayUI[k];S.dayUI.manual=true;const sec=el.closest('.sec');if(sec){sec.classList.add('anim');clearTimeout(sec._at);sec._at=setTimeout(()=>sec.classList.remove('anim'),400)}applyDayUI();return true}
+  if(a==='sec-tog'){const k=el.dataset.k;S.dayUI[k]=!S.dayUI[k];S.dayUI.manual=true;applyDayUI();return true}
   if(a==='g-past-yes'){const x=m;closeModal();if(x&&gById(x.gid)){withUndo(_('הפעילות נוספה'),()=>{planGoalTask(x.gid,x.sub,x.d,x.time,true);toast(_('נוספה פעילות שבוצעה ל־')+dayName(x.d))});render()}return true}
   if(a==='g-del'){closePop();if(gById(id))modal({type:'gkill',id});return true}
   if(a==='g-del-yes'){const gid=m&&m.id;closeModal();if(gid)withUndo(_('היעד נמחק'),()=>deleteGoal(gid));return true}
