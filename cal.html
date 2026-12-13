@@ -11,15 +11,24 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<title>לוח משימות</title>
+<title>לוח משימות: יומן משימות חינם בעברית, עם תזכורות</title>
+<meta name="description" content="יומן משימות חינמי בעברית: לוח חודשי ויומי, משימות חוזרות, יעדים ותזכורות בטלפון ובמחשב. עובד גם בלי אינטרנט ומסתנכרן בין מכשירים.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="לוח משימות">
+<meta property="og:title" content="לוח משימות: יומן משימות חינם בעברית">
+<meta property="og:description" content="לוח חודשי ויומי, משימות חוזרות, יעדים ותזכורות. חינם, בעברית, בטלפון ובמחשב.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"לוח משימות","alternateName":"יומן משימות","applicationCategory":"ProductivityApplication","operatingSystem":"Web, Android, iOS, Windows, macOS","inLanguage":["he","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"},"description":"יומן משימות חינמי בעברית עם לוח חודשי ויומי, משימות חוזרות, יעדים ותזכורות."}</script>
 <script>(function(){try{var p=JSON.parse(localStorage.getItem('cal.prefs')||'{}'),d=document.documentElement;if(p.theme==='light'||p.theme==='dark')d.setAttribute('data-theme',p.theme);if(p.lang==='en'){d.lang='en';d.dir='ltr'}}catch(e){}})()</script>
 <style>
+@font-face{font-family:"Heebo";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/heebo-hebrew.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Heebo";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/heebo-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* ===== טוקנים (עיצוב מחדש, שלב 1). הכחול --accent זמני עד בחירת המיתוג (שלב 9) =====
    צבע: רקע חם ונייטרלי, צבע פעולה אחד, וצבעי מצב (ירוק = בוצעה, כתום = חלקית, אדום = הוחמצה). --on-accent / --on-red = הטקסט שעליהם.
    כל צבע מוגדר גם בערכה הכהה (פעמיים: בחירה ידנית, ולפי המכשיר כשהערכה אוטומטית) */
 :root{--bg:#FAF7F2;--surface:#FFFFFF;--surface-2:#FFFDF9;--ink:#1F1D1A;--muted:#6B655C;--faint:#8A8378;--line:#E4DED4;--tint:#F3EEE6;--accent:#2F4BA8;--accent-soft:#EAEEF9;--on-accent:#FFFFFF;--green:#237A43;--green-soft:#E6F2EA;--red:#C93C3C;--redtxt:#B23A3A;--red-soft:#FBEAEA;--on-red:#FFFFFF;--orange:#A85A0C;--orange-soft:#FDF0E3;--holc:#A2570E;--holbg:#FDF4E6;--hl:rgba(47,75,168,.5);--scrim:rgba(31,29,26,.45);--shadow:0 10px 40px rgba(40,32,20,.18);--shadow-sm:0 2px 10px rgba(40,32,20,.08);
 /* טיפוגרפיה: סולם אחד. מסכים שעוד לא עוצבו מחדש עדיין משתמשים בגדלים הישנים */
---font:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--fs-xs:12px;--fs-sm:13px;--fs-md:15px;--fs-base:16px;--fs-lg:18px;--fs-xl:22px;--fs-2xl:28px;--fw-reg:400;--fw-med:500;--fw-bold:700;
+--font:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--fs-xs:12px;--fs-sm:13px;--fs-md:15px;--fs-base:16px;--fs-lg:18px;--fs-xl:22px;--fs-2xl:28px;--fw-reg:400;--fw-med:500;--fw-bold:700;
 /* ריווח ופינות */
 --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--r-sm:8px;--r-md:12px;--r-lg:16px;--r:16px;--r-pill:999px;
 /* תנועה (כלל התנועה ב-CLAUDE.md): ריחוף ולחיצה 120ms, מתג וכפתור 150ms, כרטיס 240ms, חלון 300ms, יציאה קצרה מכניסה */
@@ -83,34 +92,49 @@ body.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 /* מסך יום */
 .dtop{display:flex;align-items:center;justify-content:space-between}
 .dnav{display:flex;align-items:center;margin-top:2px}
-.dtitle{flex:1;text-align:center}
-.dtitle h1{margin:0;font-size:22px}
-.dtitle small{display:block;color:var(--muted);font-size:13px}
-.tag{font-size:12px;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:1px 8px;margin-inline-start:6px;font-weight:600;vertical-align:middle}
-.dsum{text-align:center;color:var(--muted);margin:2px 0 10px;font-size:14px}
+.dtitle{flex:1;min-width:0;text-align:center}
+.dtitle h1{margin:0;font-size:var(--fs-xl);font-weight:var(--fw-bold)}
+.dtitle small{display:block;color:var(--muted);font-size:var(--fs-sm)}
+.dpick{font:inherit;color:inherit;background:none;border:none;border-radius:var(--r-sm);padding:2px 8px;min-height:44px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;transition:background var(--m-fast) var(--ease)}
+.dpick .ic{width:18px;height:18px;color:var(--muted)}
+@media(hover:hover){.dpick:hover{background:var(--tint)}}
+.dnav .arr{display:grid;place-items:center;color:var(--ink)}
+.dnav .arr .ic{width:22px;height:22px}
+.dprog{display:flex;align-items:center;gap:10px;margin:6px 0 12px}
+.pbar{flex:1;height:8px;border-radius:var(--r-pill);background:var(--tint);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--accent);border-radius:inherit;transform-origin:right;transition:transform var(--m-card) var(--ease)}
+:root[dir=ltr] .pbar i{transform-origin:left}
+.pbar.full i{background:var(--green)}
+.pc{flex:none;color:var(--muted);font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
+.dprog.empty{justify-content:center}
+.dtoday{margin-inline-start:auto}
+.tag{font-size:var(--fs-xs);color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:1px 8px;margin-inline-start:6px;font-weight:600;vertical-align:middle}
+.dsum{text-align:center;color:var(--muted);margin:2px 0 10px;font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
 .tl{position:relative;margin-bottom:84px}
 .gline{position:absolute;right:0;left:0;height:0;border-top:1px solid var(--line)}
 .gline.half{border-top-style:dashed}
-.gline .st{position:absolute;right:0;top:3px;width:46px;font-size:12px;color:var(--muted);direction:ltr;text-align:right;unicode-bidi:isolate}
+.nowl{position:absolute;inset-inline-start:48px;inset-inline-end:0;height:0;border-top:2px solid var(--red);z-index:3;pointer-events:none}
+.nowl::before{content:"";position:absolute;inset-inline-start:-5px;top:-6px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.gline .st{position:absolute;right:0;top:3px;width:46px;font-size:var(--fs-xs);font-variant-numeric:tabular-nums;color:var(--muted);direction:ltr;text-align:right;unicode-bidi:isolate}
 :root[dir=ltr] .gline .st{right:auto;left:0;text-align:left}
 .gline.half .st{opacity:.55}
 .gline.hr .st{font-weight:700;color:var(--ink);opacity:.8}
 .lane{position:absolute;top:0;bottom:0;inset-inline-start:52px;inset-inline-end:0}
 .dind{position:absolute;right:0;left:0;background:var(--accent-soft);outline:2px dashed var(--accent);outline-offset:-2px;border-radius:10px;pointer-events:none;z-index:4;display:flex;align-items:flex-start;justify-content:center;padding-top:3px;font-size:13px;font-weight:700;color:var(--accent)}
-.nt{position:sticky;bottom:var(--nav-b);margin-top:14px;background:var(--surface);border-top:2px solid var(--line);border-radius:16px 16px 0 0;padding:8px 10px calc(10px + env(safe-area-inset-bottom));max-height:40vh;overflow:auto;box-shadow:0 -6px 20px rgba(20,24,60,.08);z-index:6}
+.nt{position:sticky;bottom:var(--nav-b);margin-top:14px;background:var(--surface);border-top:2px solid var(--line);border-radius:var(--r-lg) var(--r-lg) 0 0;padding:8px 10px calc(10px + env(safe-area-inset-bottom));max-height:40vh;overflow:auto;box-shadow:0 -6px 20px rgba(20,24,60,.08);z-index:6}
 .nt.full{position:relative;max-height:none;overflow:visible}
 .ntn.over{background:var(--accent-soft);outline:2px dashed var(--accent);outline-offset:-2px;border-radius:10px}
-.nth{font-size:13px;color:var(--muted);font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.nth{font-size:var(--fs-sm);color:var(--muted);font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:8px}
 .nth span{flex:1}
 .nt .none{color:var(--muted);font-size:13px;padding:2px 0}
 .nt .ns{display:flex;flex-direction:column;gap:3px}
 .ngen{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
-.tk{display:flex;align-items:flex-start;gap:2px;border-radius:12px;background:var(--tint);position:relative}
+.tk{display:flex;align-items:flex-start;gap:2px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line);position:relative}
 .tk.lifted,.cell .t.lifted{outline:2px dashed var(--muted);outline-offset:-2px;background:transparent!important;box-shadow:none!important;border-color:transparent!important}
 .tk.lifted>*,.cell .t.lifted{visibility:hidden}
 .cell .t.lifted{visibility:visible;color:transparent!important}
 .tk.blk{position:absolute;z-index:auto;overflow:visible;border-inline-start:3px solid var(--accent)}
-.tk.blk.done{border-inline-start-color:var(--green)}
+.tk.blk.done{border-inline-start-color:var(--faint)}
 .tk.blk.missed{border-inline-start-color:var(--red)}
 .tk.blk .tkbody{padding:6px 0 4px;max-height:100%;overflow:hidden}
 .tk.blk.one .tt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -120,18 +144,22 @@ body.dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .tk.blk.narrow .chk{width:34px}
 .tk.blk.narrow .chk i{width:20px;height:20px;border-radius:6px;font-size:13px}
 .tk.blk.narrow .tkbody{padding:4px 2px 3px 0}
-.tk.blk.narrow .tt,.tk.blk.narrow.one .tt{font-size:13px;line-height:1.25;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tk.blk.narrow .tt,.tk.blk.narrow.one .tt{font-size:var(--fs-sm);line-height:1.25;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .chk{width:44px;height:44px;flex:none;display:grid;place-items:center;background:none;border:none;padding:0}
-.chk i{width:24px;height:24px;border-radius:8px;border:2px solid var(--muted);display:grid;place-items:center;font-style:normal;font-size:16px;line-height:1;font-weight:900}
-.tk.done .chk i{border-color:var(--green);color:var(--green);background:var(--green-soft)}
+.chk i{width:24px;height:24px;border-radius:var(--r-sm);border:2px solid var(--muted);display:grid;place-items:center;font-style:normal;font-size:16px;line-height:1;font-weight:900;transition:transform var(--m-fast) var(--ease)}
+.chk:active i{transform:scale(.9)}
+.tk.done .chk i{border-color:var(--faint);color:var(--faint);background:var(--tint)}
 .tk.missed .chk i{border-color:var(--red);color:var(--red);background:var(--red-soft)}
 .tkbody{flex:1;min-width:0;padding:10px 0 8px;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:grab}
-.tt{font-size:16px;word-break:break-word}
-.tk.done .tt{color:var(--green);font-weight:600}
-.tk.missed .tt{color:var(--redtxt)}
-.meta{font-size:12.5px;color:var(--muted);margin-top:1px;line-height:1.3}
+.tt{font-size:var(--fs-base);word-break:break-word}
+.tk.done .tt{color:var(--faint);text-decoration:line-through;text-decoration-thickness:1px}
+.tk.mvd .tt{color:var(--faint)}
+.mpill{display:inline-flex;align-items:center;gap:4px;color:var(--redtxt);background:var(--red-soft);border-radius:var(--r-pill);padding:0 8px;font-weight:600}
+.mpill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+.tk.missed .tt{color:var(--ink)}
+.meta{font-size:var(--fs-xs);color:var(--muted);margin-top:1px;line-height:1.3;font-variant-numeric:tabular-nums}
 .meta.bad{color:var(--redtxt)}
-.mvlink{border:none;background:none;color:var(--redtxt);text-decoration:underline;padding:6px 0 2px;font-size:13.5px}
+.mvlink{border:none;background:none;color:var(--redtxt);text-decoration:underline;padding:6px 0 2px;font-size:var(--fs-sm)}
 .kebab{width:36px;height:44px;flex:none;border:none;background:none;font-size:20px;color:var(--muted);opacity:.7;padding:0}
 .hd{position:absolute;width:60px;height:28px;display:grid;place-items:center;touch-action:none;cursor:ns-resize;z-index:5;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .hd.t{top:-16px;inset-inline-start:22%}
@@ -329,7 +357,13 @@ body.offline .wrap{padding-top:calc(34px + env(safe-area-inset-top))}
 .sechb{flex:1;min-height:44px;display:flex;align-items:center;gap:8px;border:none;background:none;padding:0 4px;text-align:start;font-size:15px}
 .sect{font-weight:700}
 .secn{color:var(--muted);font-size:13px;flex:1}
-.sec:not(.open) .secb{display:none}
+.secb{display:grid;grid-template-rows:1fr}
+.secin{min-width:0;min-height:0}
+.sec:not(.open) .secb{grid-template-rows:0fr;visibility:hidden}
+.sec:not(.open) .secin,.sec.anim .secin{overflow:hidden}
+.sec.anim .secb{transition:grid-template-rows var(--m-card) var(--ease),visibility 0s linear var(--m-card)}
+.sec.anim.open .secb{transition:grid-template-rows var(--m-card) var(--ease)}
+.sec .sechb .garr{transition:transform var(--m-card) var(--ease)}
 .secadd{margin:6px 0}
 /* הגדרות */
 .sset{padding-bottom:calc(40px + max(env(safe-area-inset-bottom),var(--nav-b)))}
@@ -501,10 +535,22 @@ input:focus-visible,textarea:focus-visible{outline-offset:0}
 /* מעבר בין מסכים: כניסה קצרה ועדינה, רק כשהמסך מתחלף */
 @keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #app.vin>.wrap{animation:viewIn var(--m-card) var(--ease-out)}
+@keyframes chkPop{0%{transform:scale(.82)}60%{transform:scale(1.06)}100%{transform:none}}
+@keyframes ttDone{from{color:var(--ink)}}
+.tk.pop .chk i{animation:chkPop var(--m-card) var(--ease-out)}
+.tk.pop .tt{animation:ttDone var(--m-card) var(--ease)}
+@keyframes dayIn{from{opacity:0;transform:translateX(var(--dx))}to{opacity:1;transform:none}}
+#app.dnx>.wrap{--dx:-14px;animation:dayIn var(--m-card) var(--ease-out)}
+#app.dpv>.wrap{--dx:14px;animation:dayIn var(--m-card) var(--ease-out)}
+:root[dir=ltr] #app.dnx>.wrap{--dx:14px}
+:root[dir=ltr] #app.dpv>.wrap{--dx:-14px}
 @media(prefers-reduced-motion:reduce){
 .pbtn,.gbtn,.dbtn,.nbtn,.tlink,.arr,.gear,.xbtn,.kebab,.fbtn,.pop button,.ni,.ni .nic{transition:none}
 .pbtn:active,.gbtn:active,.dbtn:active,.nbtn:active,.ni:active .nic{transform:none}
 #app.vin>.wrap{animation:none}
+#app.dnx>.wrap,#app.dpv>.wrap,.tk.pop .chk i,.tk.pop .tt{animation:none}
+.pbar i,.chk i,.dpick,.sec.anim .secb,.sec .sechb .garr{transition:none}
+.chk:active i{transform:none}
 }
 </style></head><body>
 <div id="net" role="status">אין חיבור · השינויים נשמרים במכשיר וישלחו כשהחיבור יחזור</div>
@@ -561,7 +607,7 @@ const EN={
 'פרטים (לא חובה)':'Details (optional)','פרטים':'Details','תאריך':'Date','בחר תאריך':'Choose a date','עד שעה':'Until',
 'השינוי יחול על היום הזה ועל כל הימים הבאים.':'The change applies to this day and all following days.',
 'שמירה':'Save','עריכת משימה כללית':'Edit general task','עריכה · מהיום והלאה':'Edit · from today onward','עריכת משימה':'Edit task','פרטי המשימה':'Task details','עריכה':'Edit',
-'בחירת תאריך':'Choose date','או כתוב:':'or type:','הקלדת תאריך':'Type a date','אישור':'OK','בחירת שעה':'Choose time','שעות':'Hours','דקות':'Minutes','הקלדת שעה':'Type a time',
+'בחירת תאריך':'Choose date','הוחמצה':'Missed','חזרה להיום':'Back to today','התקדמות היום':'Today\'s progress','{d} מתוך {n} בוצעו':'{d} of {n} done','או כתוב:':'or type:','הקלדת תאריך':'Type a date','אישור':'OK','בחירת שעה':'Choose time','שעות':'Hours','דקות':'Minutes','הקלדת שעה':'Type a time',
 'העברה':'Move','הפוך למשימה כללית':'Make a general task',
 'אי אפשר לתכנן פעילות ליום שעבר.':'You cannot plan an activity for a past day.','הפעילות תוכננה ל־':'Activity planned for ','בשעה':'at',
 'אי אפשר להוסיף משימה ליום שעבר.':'You cannot add a task to a past day.',
@@ -837,7 +883,10 @@ const IC={
   repeat:'<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/>',
   edit:'<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>',
   trash:'<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5"/>',
-  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  chevR:'<path d="M9 5.5l6.5 6.5L9 18.5"/>',
+  chevL:'<path d="M15 5.5L8.5 12l6.5 6.5"/>',
+  chevD:'<path d="M6.5 9.5l5.5 5.5 5.5-5.5"/>'
 };
 const ic=(n,c)=>'<svg class="ic'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+(IC[n]||'')+'</svg>';
 /* כפתור הגדרות בכותרת (בטלפון; במחשב ההגדרות בפס הצד), וכפתור חזרה למסך הקודם */
@@ -848,13 +897,14 @@ const backBtn=()=>'<button type="button" class="tlink bk" data-act="back">'+ic(L
 function taskHtml(t,today,o){
   o=o||{};
   const st=status(t,today),pr=subProg(t),part=isPartial(t),fail=genFailed(t,today);
-  const cls=part?'part':fail?'missed':st==='moved'?'missed':st;
+  const cls=part?'part':fail?'missed':st==='moved'?'missed mvd':st;
   const glyph=st==='done'?'✓':part?'◐':(st==='missed'||st==='moved'||fail)?'✕':'';
   const meta=[];
   if(t.time){
     if(endMin(t)!==null)meta.push('<span class="ltr">'+esc(t.time)+'–'+esc(t.endTime)+'</span>');
     else if(o.blk&&toMin(t.time)%30)meta.push('<span class="ltr">'+esc(t.time)+'</span>');
   }
+  if(st==='missed'&&!part)meta.unshift('<span class="mpill">'+_('הוחמצה')+'</span>');
   if(t.seriesId)meta.push('🔁');
   if(pr.n)meta.push('<span class="subp">☑ <span class="ltr">'+pr.d+'/'+pr.n+'</span></span>');
   if(t.general&&!t.done&&t.exp){const ex=expAt(t);meta.push(fail?'<span class="badt">'+_('נכשלה · פג תוקף ב־{d}',{d:dm(ex)})+'</span>':'⏳ '+_('עד {d}',{d:dm(ex)}))}
@@ -871,7 +921,7 @@ function taskHtml(t,today,o){
   const style=o.blk?' data-s="'+o.blk.s+'" data-e="'+o.blk.e+'" style="top:'+o.blk.top+'px;height:'+o.blk.h+'px;inset-inline-start:'+o.blk.r+'%;width:calc('+o.blk.w+'% - 3px)"':'';
   const bcls=o.blk?' blk'+(o.blk.h<=HALF+1?' one':'')+(o.blk.narrow?' narrow':''):'';
   const hd=o.blk&&!dis?'<i class="hd t" data-h="t" aria-hidden="true"></i><i class="hd b" data-h="b" aria-hidden="true"></i>':'';
-  return '<div class="tk '+cls+bcls+'" data-id="'+t.id+'"'+(dis?' data-nodrag="1"':'')+style+'><button type="button" class="chk" data-act="tog" data-id="'+t.id+'" role="checkbox" aria-checked="'+(st==='done')+('" aria-label="'+_('סימון')+' ')+esc(t.title)+'"'+(dis?' disabled':'')+'><i>'+glyph+'</i></button><div class="tkbody"'+(nar?' data-act="menu" data-id="'+t.id+'"':pr.n?' data-act="subs" data-id="'+t.id+'"':'')+'><div class="tt">'+esc(t.title)+'</div>'+m+mv+'</div>'+(nar?'':'<button type="button" class="kebab" data-act="menu" data-id="'+t.id+('" aria-label="'+_('תפריט משימה')+'">⋮</button>'))+hd+'</div>';
+  return '<div class="tk '+cls+bcls+'" data-id="'+esc(t.id)+'"'+(dis?' data-nodrag="1"':'')+style+'><button type="button" class="chk" data-act="tog" data-id="'+esc(t.id)+'" role="checkbox" aria-checked="'+(st==='done')+('" aria-label="'+_('סימון')+' ')+esc(t.title)+'"'+(dis?' disabled':'')+'><i>'+glyph+'</i></button><div class="tkbody"'+(nar?' data-act="menu" data-id="'+esc(t.id)+'"':pr.n?' data-act="subs" data-id="'+esc(t.id)+'"':'')+'><div class="tt">'+esc(t.title)+'</div>'+m+mv+'</div>'+(nar?'':'<button type="button" class="kebab" data-act="menu" data-id="'+t.id+('" aria-label="'+_('תפריט משימה')+'">⋮</button>'))+hd+'</div>';
 }
 
 /* ===== תצוגה: סיכומים ===== */
@@ -899,7 +949,7 @@ function renderMonth(){
     let items='';
     /* כל המשימות מצוירות תמיד. מה שמעבר למקום בתא מוסתר ב-CSS ונחשף בלחיצה על "עוד" (כך אפשר לכווץ בלי לצייר מחדש, גם באמצע גרירה) */
     const shown=list.length>MV?MV-1:list.length;
-    for(let i=0;i<list.length;i++){const t=list[i],st=status(t,today);items+='<div class="t '+(isPartial(t)?'part':st==='missed'||st==='moved'?'bad':st==='done'?'ok':'')+(i>=shown?' ovf':'')+'"'+(st==='moved'?'':' data-tid="'+t.id+'"')+'>'+esc(t.title)+'</div>'}
+    for(let i=0;i<list.length;i++){const t=list[i],st=status(t,today);items+='<div class="t '+(isPartial(t)?'part':st==='missed'||st==='moved'?'bad':st==='done'?'ok':'')+(i>=shown?' ovf':'')+'"'+(st==='moved'?'':' data-tid="'+esc(t.id)+'"')+'>'+esc(t.title)+'</div>'}
     /* "עוד" מופיע בכל יום שיש בו לפחות משימה אחת (גם כשאין משימות מוסתרות) */
     if(list.length)items+='<span class="more" data-act="more" data-d="'+ds+'" role="button" aria-label="'+_('כל המשימות של היום')+'" aria-expanded="'+(xd===ds)+'"><span class="mc ltr">'+(list.length>shown?'+'+(list.length-shown)+' ':'')+'⤢</span><span class="ml">⌃</span></span>';
     const mvc=mvT?(S.moving.complete?(ds>today?' mvno':' mvok'):ds<today?' mvno':ds===mvT.date?' mvown':' mvok'):'';
@@ -950,6 +1000,23 @@ function applyScale(){
   tl.style.height=yOfMin(1440)+'px';
   $('#glines').innerHTML=linesHtml();
   tl.querySelectorAll('.blk').forEach(b=>{const s=+b.dataset.s,e=+b.dataset.e;b.style.top=(yOfMin(s)+1)+'px';b.style.height=(yOfMin(e)-yOfMin(s)-2)+'px'});
+  nowLine();
+}
+/* פס ההתקדמות של היום (בוצעו מתוך הכל, כמו summary: מקור שהועבר לא נספר, חלקית לא נחשבת בוצעה).
+   מתחיל מהערך הקודם של אותו יום, ו-progAnim() מנפיש אותו לערך החדש אחרי הציור */
+function dayProg(list,d){
+  const c=list.filter(t=>!t.movedTo),n=c.length,dn=c.filter(t=>t.done).length;
+  if(!n){S.prog=null;return '<div class="dprog empty"><span class="pc">'+_('אין משימות')+'</span></div>'}
+  const p=dn/n,from=S.prog&&S.prog.d===d?S.prog.p:p;S.prog={d,p};
+  return '<div class="dprog"><div class="pbar'+(dn===n?' full':'')+'" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+dn+'" aria-label="'+_('התקדמות היום')+'"><i style="transform:scaleX('+from+')" data-p="'+p+'"></i></div><span class="pc">'+_('{d} מתוך {n} בוצעו',{d:'<span class="ltr">'+dn+'</span>',n:'<span class="ltr">'+n+'</span>'})+'</span></div>';
+}
+function progAnim(){const i=document.querySelector('.pbar i[data-p]');if(!i)return;void i.offsetWidth;i.style.transform='scaleX('+i.dataset.p+')'}
+/* קו "עכשיו": רק ביום הנוכחי, לפי שעון ישראל. מתעדכן בכל tick ובכל שינוי קנה מידה */
+function nowLine(){
+  const el=$('#nowl');if(!el)return;
+  const n=ilParts(),m=n.h*60+n.m;
+  if(S.sel!==n.date||!S.tl||m<S.tl.lo){el.style.display='none';return}
+  el.style.display='';el.style.top=yOfMin(m)+'px';
 }
 function renderDay(){
   const today=todayIL(),d=S.sel;
@@ -961,7 +1028,7 @@ function renderDay(){
   S.tl={lo,occ,exp:null};
   const blocks=layoutDay(timed).map(x=>taskHtml(x.t,today,{blk:{s:x.s,e:x.e,top:yOfMin(x.s)+1,h:yOfMin(x.e)-yOfMin(x.s)-2,r:x.col*100/x.cols,w:100/x.cols,narrow:x.cols>=2}})).join('');
   const nt=('<div class="nt'+(S.dayUI.gen&&S.dayUI.goals?' full':'')+'" id="nt"><div class="ntn" id="ntn" data-drop="none"><div class="nth"><span>'+_('ללא שעה')+'</span></div>')+(untimed.length?'<div class="ns">'+untimed.map(t=>taskHtml(t,today)).join('')+'</div>':('<div class="none">'+_('אין משימות בלי שעה')+'</div>'))+'</div>'+dayGeneralHtml(today)+dayGoalsHtml()+'</div>';
-  return ('<div class="wrap"><div class="dtop">'+gearBtn()+'<button type="button" class="pbtn sm" data-act="add">＋ '+_('הוסף משימה')+'</button></div><div class="dnav"><button type="button" class="arr" data-act="dprev" aria-label="'+_('יום קודם')+'"><span class="ltr">')+(LANG==='en'?'‹':'›')+'</span></button><div class="dtitle"><small>'+DOWN[dowOf(d)]+'</small><h1>'+esc(dayName(d))+(d===today?('<span class="tag">'+_('היום')+'</span>'):'')+'</h1>'+hebDayLine(d)+('</div><button type="button" class="arr" data-act="dnext" aria-label="'+_('יום הבא')+'"><span class="ltr">')+(LANG==='en'?'›':'‹')+'</span></button></div><div class="dsum">'+summary(list)+'</div>'+(d===today?yesterdayBtn():'')+'<div class="tl" id="tl" style="height:'+yOfMin(1440)+'px"><div id="glines">'+linesHtml()+'</div><div class="lane" id="lane">'+blocks+'</div></div>'+nt+'</div>';
+  return ('<div class="wrap"><div class="dtop">'+gearBtn()+(d!==today?('<button type="button" class="tlink dtoday" data-act="dtoday">'+_('חזרה להיום')+'</button>'):'')+'<button type="button" class="pbtn sm" data-act="add">＋ '+_('הוסף משימה')+'</button></div><div class="dnav"><button type="button" class="arr" data-act="dprev" aria-label="'+_('יום קודם')+'">')+ic(LANG==='en'?'chevL':'chevR')+'</button><div class="dtitle"><small>'+DOWN[dowOf(d)]+'</small><h1><button type="button" class="dpick" data-act="dpick" aria-label="'+_('בחירת תאריך')+'">'+esc(dayName(d))+ic('chevD')+'</button>'+(d===today?('<span class="tag">'+_('היום')+'</span>'):'')+'</h1>'+hebDayLine(d)+('</div><button type="button" class="arr" data-act="dnext" aria-label="'+_('יום הבא')+'">')+ic(LANG==='en'?'chevR':'chevL')+'</button></div>'+dayProg(list,d)+(d===today?yesterdayBtn():'')+'<div class="tl" id="tl" style="height:'+yOfMin(1440)+'px"><div id="glines">'+linesHtml()+'</div>'+(d===today?'<div class="nowl" id="nowl" aria-hidden="true"></div>':'')+'<div class="lane" id="lane">'+blocks+'</div></div>'+nt+'</div>';
 }
 
 const errBox=m=>'<div class="loading errbox"><p>'+esc(m)+'</p><button type="button" class="pbtn" data-act="reload">'+_('רענון')+'</button><div class="ver">'+_('גרסה')+' '+VERSION+'</div></div>';
@@ -990,7 +1057,14 @@ function render(){
   catch(e){console.error('render',e);root.innerHTML=errBox(_('משהו השתבש בהצגת המסך. הנתונים שלך לא נפגעו.'));return}
   if(S.autoScroll&&S.view==='day'){S.autoScroll=false;scrollToRelevant()}else if(S.autoScroll){S.autoScroll=false;window.scrollTo(0,0)}else window.scrollTo(0,y);
   if(S.hl)hlApply(false);
+  if(S.view==='day'){progAnim();nowLine();popDone()}
   renderSnz();
+}
+/* משוב קטן כשמסמנים משימה כבוצעה (רק על המשימה שסומנה עכשיו) */
+function popDone(){
+  const id=S.justDone;S.justDone=null;if(!id)return;
+  const el=document.querySelector('.tk[data-id="'+cssId(id)+'"]');if(!el)return;
+  el.classList.add('pop');setTimeout(()=>el.classList.remove('pop'),400);
 }
 function scrollToRelevant(){
   const first=S.tasks.filter(t=>!t.general&&t.date===S.sel&&t.time).sort(cmpT)[0];
@@ -1006,7 +1080,7 @@ function scrollToRelevant(){
 function route(){
   if(notifTake()){route();notifRun();return}
   const h=location.hash,m=/^#d=(\d{4}-\d{2}-\d{2})$/.exec(h),gm=/^#g=([A-Za-z0-9_-]+)$/.exec(h);
-  const pv=S.view+'|'+S.sel,pview=S.view;S.expand='';
+  const pv=S.view+'|'+S.sel,pview=S.view,psel=S.sel;S.expand='';
   if(h==='#s'){if(S.view!=='settings')S.autoScroll=true;S.view='settings'}
   else if(gm){if(S.view!=='goal')S.autoScroll=true;S.view='goal';S.goalId=gm[1]}
   else if(h==='#goals'){if(S.view!=='goals')S.autoScroll=true;S.view='goals'}
@@ -1019,6 +1093,13 @@ function route(){
   if(S.view==='day'&&pv!=='day|'+S.sel)S.dayUI={gen:false,goals:false,manual:false};
   render();
   viewAnim(pview);
+  if(pview==='day'&&S.view==='day'&&psel&&psel!==S.sel)dayAnim(S.sel>psel?1:-1);
+}
+let dayT=0;
+function dayAnim(k){
+  if(!S.loaded.t||!S.loaded.s||S.moving)return;
+  const a=$('#app');a.classList.remove('dnx','dpv','vin');void a.offsetWidth;a.classList.add(k>0?'dnx':'dpv');
+  clearTimeout(dayT);dayT=setTimeout(()=>a.classList.remove('dnx','dpv'),320);
 }
 /* מעבר עדין כשהמסך מתחלף (לא בכל ציור מחדש, ולא במצב העברה, שבו יש פס קבוע בתחתית) */
 let vinT=0;
@@ -1219,14 +1300,14 @@ function renderModal(){
     }else if(!m.choose){
       h=sheet(_('להמשיך משימות חוזרות?'),'<p class="note">'+_('{n} משימות חוזרות נגמרות בקרוב:',{n:list.length})+'</p><ul class="clist">'+list.map(sr=>'<li><b>'+esc(sr.title)+'</b> · '+esc(endOf(sr))+'</li>').join('')+'</ul><div class="opts"><button type="button" data-act="cont-yes">'+_('המשך את כולן')+'</button><button type="button" data-act="cont-choose">'+_('בחר אילו')+'</button><button type="button" data-act="cont-later">'+_('שאל אותי אחר כך')+'</button></div>');
     }else{
-      h=sheet(_('בחר אילו להמשיך'),list.map(sr=>{const k=m.keep[sr.id]!==false;return '<div class="crow"><span><b>'+esc(sr.title)+'</b><small>'+esc(endOf(sr))+'</small></span><div class="seg"><button type="button" data-act="cont-set" data-sid="'+sr.id+'" data-v="1" aria-pressed="'+k+'">'+_('להמשיך')+'</button><button type="button" data-act="cont-set" data-sid="'+sr.id+'" data-v="0" aria-pressed="'+!k+'">'+_('לסיים')+'</button></div></div>'}).join('')+'<div class="mfoot"><button type="button" class="gbtn" data-act="cont-later">'+_('שאל אותי אחר כך')+'</button><button type="button" class="pbtn" data-act="cont-apply">'+_('אישור')+'</button></div>');
+      h=sheet(_('בחר אילו להמשיך'),list.map(sr=>{const k=m.keep[sr.id]!==false;return '<div class="crow"><span><b>'+esc(sr.title)+'</b><small>'+esc(endOf(sr))+'</small></span><div class="seg"><button type="button" data-act="cont-set" data-sid="'+esc(sr.id)+'" data-v="1" aria-pressed="'+k+'">'+_('להמשיך')+'</button><button type="button" data-act="cont-set" data-sid="'+esc(sr.id)+'" data-v="0" aria-pressed="'+!k+'">'+_('לסיים')+'</button></div></div>'}).join('')+'<div class="mfoot"><button type="button" class="gbtn" data-act="cont-later">'+_('שאל אותי אחר כך')+'</button><button type="button" class="pbtn" data-act="cont-apply">'+_('אישור')+'</button></div>');
     }
   }else if(m.type==='slot'){
     /* הקשה על שעה ריקה בציר */
     const t0=fromMin(m.min),today=todayIL();
     const unt=S.tasks.filter(t=>!t.general&&t.date===S.sel&&!t.time&&!t.done&&!t.movedTo).sort(cmpT);
     const gen=S.tasks.filter(t=>t.general&&!t.done).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
-    const row=t=>'<button type="button" class="slr" data-act="slot-pick" data-id="'+t.id+'"><i aria-hidden="true">○</i><span>'+esc(t.title)+'</span></button>';
+    const row=t=>'<button type="button" class="slr" data-act="slot-pick" data-id="'+esc(t.id)+'"><i aria-hidden="true">○</i><span>'+esc(t.title)+'</span></button>';
     let b='<div class="opts"><button type="button" data-act="slot-new">＋ '+_('משימה חדשה ב־{t}',{t:'<span class="ltr">'+t0+'</span>'})+'</button></div>';
     if(unt.length)b+='<h3 class="slh">'+_('ללא שעה')+'</h3>'+unt.map(row).join('');
     if(gen.length)b+='<h3 class="slh">'+_('משימות כלליות')+'</h3>'+(S.sel<today?'<p class="note">'+_('אי אפשר להוסיף משימה ליום שעבר.')+'</p>':gen.map(row).join(''));
@@ -1399,12 +1480,12 @@ function dragStart(x,y){
   const t=dragTask();if(!t){DR.mode=null;return}
   collapseExpand();
   DR.on=true;S.dragging=true;document.body.classList.add('dragging');
-  const src=DR.chip?null:document.querySelector('.tk[data-id="'+DR.id+'"]');
+  const src=DR.chip?null:document.querySelector('.tk[data-id="'+cssId(DR.id)+'"]');
   DR.fromTl=!!(src&&src.classList.contains('blk'));
   DR.p0=S.view==='day'?minAt(DR.sy):0;
   DR.prop=null;
   /* המקום שממנו גוררים נשאר מסומן במסגרת מקווקוות ריקה, והמשימה עצמה לא מוצגת שם בזמן הגרירה */
-  if(DR.kind==='move'&&!DR.chip&&DR.id)document.querySelectorAll('.tk[data-id="'+DR.id+'"],.cell .t[data-tid="'+DR.id+'"]').forEach(e=>e.classList.add('lifted'));
+  if(DR.kind==='move'&&!DR.chip&&DR.id)document.querySelectorAll('.tk[data-id="'+cssId(DR.id)+'"],.cell .t[data-tid="'+cssId(DR.id)+'"]').forEach(e=>e.classList.add('lifted'));
   if(DR.kind==='move'){const g=document.createElement('div');g.className='ghost';g.textContent=t.title;document.body.appendChild(g);DR.ghost=g}
   if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}
   dragMove(x,y);
@@ -1629,10 +1710,12 @@ document.addEventListener('click',e=>{
   if(a==='open-day'){openDay(S.sel);return}
   if(a==='back'){goBack();return}
   if(a==='dprev'){stepDay(-1);return}
+  if(a==='dtoday'){history.replaceState(history.state,'','#d='+todayIL());S.autoScroll=true;route();return}
+  if(a==='dpick'){openDatePicker(S.sel,'',v=>{if(v===S.sel)return;history.replaceState(history.state,'','#d='+v);S.autoScroll=true;route()});return}
   if(a==='dnext'){stepDay(1);return}
   if(a==='add'){openQuick({date:S.sel});return}
   if(a==='addgen'){openQuick({general:true});return}
-  if(a==='tog'){const t=T(id);if(t&&!t.movedTo){updTask(id,{done:!t.done,doneAt:t.done?0:Date.now()});render()}return}
+  if(a==='tog'){const t=T(id);if(t&&!t.movedTo){if(!t.done)S.justDone=id;updTask(id,{done:!t.done,doneAt:t.done?0:Date.now()});render()}return}
   if(a==='mv'){
     const t=T(id);if(!t)return;
     openDatePicker(todayIL(),todayIL(),nd=>{
@@ -1774,7 +1857,7 @@ function moveCommit(d){
   if(d===t.date){toast(_('זה היום של המשימה.'));return}
   withUndo(_('המשימה הועברה'),()=>applyDrop(t,{k:'cell',d}));S.moving=null;render();
 }
-function tick(){const t=todayIL();if(t!==S.lastToday){S.lastToday=t;/* במסך הבית היום מתחלף בחצות */if(S.view==='day'&&!location.hash&&!S.modal&&!S.pick){S.sel=t;S.month=t.slice(0,7)}render()}checkSeries();pushJobsSchedule()}
+function tick(){const t=todayIL();if(t!==S.lastToday){S.lastToday=t;/* במסך הבית היום מתחלף בחצות */if(S.view==='day'&&!location.hash&&!S.modal&&!S.pick){S.sel=t;S.month=t.slice(0,7)}render()}else if(S.view==='day')nowLine();checkSeries();pushJobsSchedule()}
 setInterval(tick,30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 /* מקלדת במכשיר: החלונות מתכווצים לשטח שנשאר מעל המקלדת */
@@ -1867,7 +1950,7 @@ function saveGoal(v,id){
 /* ===== תצוגה ===== */
 /* שבבי תכנון: גוררים ללוח או מקישים. ליעד בלי סוגים יש שבב אחד (בשם היעד). ליעד עם סוגים יש שבב לכל סוג, ועוד שבב "ללא סוג" כדי שאפשר יהיה לפרט רק חלק מהפעילויות */
 function chipsHtml(g,withDay){
-  const mk=(sub,label,cls)=>'<button type="button" class="gchip'+(cls||'')+'" data-act="g-plan" data-id="'+g.id+'" data-gid="'+g.id+'" data-sub="'+esc(sub)+'"'+(withDay?' data-day="1"':'')+'>＋ '+esc(label)+'</button>';
+  const mk=(sub,label,cls)=>'<button type="button" class="gchip'+(cls||'')+'" data-act="g-plan" data-id="'+esc(g.id)+'" data-gid="'+esc(g.id)+'" data-sub="'+esc(sub)+'"'+(withDay?' data-day="1"':'')+'>＋ '+esc(label)+'</button>';
   const subs=g.subs||[];
   if(!subs.length)return mk('',g.title);
   return subs.map(s=>mk(s.id,s.name)).join('')+mk('',_('ללא סוג'),' muted');
@@ -1875,7 +1958,7 @@ function chipsHtml(g,withDay){
 function goalRowHtml(g,ctx){
   const today=todayIL(),act=gIsActive(g),open=S.gOpen.has(g.id)&&true;
   const st=goalStats(g,pStart(g.period,today),today);
-  let h='<div class="grow'+(open?' open':'')+(act?'':' off')+'" data-gid="'+g.id+'"><div class="gline1"><button type="button" class="gmain" data-act="g-tog" data-id="'+g.id+'" aria-expanded="'+open+'"><span class="gn">🎯 '+esc(g.title)+(act?'':'<small class="gbadge">'+(g.archived?_('בארכיון'):_('הוסר'))+'</small>')+'</span><span class="gp"><span class="ltr">'+st.done+'/'+st.target+('</span> '+_('הושלמו')+'</span><span class="garr" aria-hidden="true">⌄</span></button><button type="button" class="gmenu" data-act="g-menu" data-id="')+g.id+('" aria-label="'+_('תפריט יעד')+'" aria-haspopup="menu">⋮</button></div>');
+  let h='<div class="grow'+(open?' open':'')+(act?'':' off')+'" data-gid="'+esc(g.id)+'"><div class="gline1"><button type="button" class="gmain" data-act="g-tog" data-id="'+esc(g.id)+'" aria-expanded="'+open+'"><span class="gn">🎯 '+esc(g.title)+(act?'':'<small class="gbadge">'+(g.archived?_('בארכיון'):_('הוסר'))+'</small>')+'</span><span class="gp"><span class="ltr">'+st.done+'/'+st.target+('</span> '+_('הושלמו')+'</span><span class="garr" aria-hidden="true">⌄</span></button><button type="button" class="gmenu" data-act="g-menu" data-id="')+g.id+('" aria-label="'+_('תפריט יעד')+'" aria-haspopup="menu">⋮</button></div>');
   if(open){
     h+='<div class="gdet"><div class="gbar'+(st.done>=st.target?' full':'')+'"><i style="width:'+pct(st)+'%"></i></div><div class="gmeta"><b>'+doneText(st)+'</b> · '+plannedText(st.planned)+'</div><div class="gsub2">'+_('יעד {p}',{p:perName(g.period)})+' · '+st.target+' '+perUnit(g.period)+'</div>';
     if(g.desc)h+='<div class="gdesc">'+esc(g.desc)+'</div>';
@@ -1884,7 +1967,7 @@ function goalRowHtml(g,ctx){
     if(lines.length)h+='<div class="gsubs">'+lines.join('')+'</div>';
     if(st.planT.length){
       const pl=st.planT.slice().sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:cmpT(x,y));
-      h+='<div class="gplanl">'+pl.slice(0,5).map(t=>'<button type="button" class="plr" data-act="g-day" data-d="'+t.date+'"><span class="ltr">'+esc(dm(t.date))+'</span> '+esc(t.title)+(t.time?' <span class="ltr">'+esc(t.time)+'</span>':'')+'</button>').join('')+(pl.length>5?'<div class="note">'+_('ועוד {n}…',{n:pl.length-5})+'</div>':'')+'</div>';
+      h+='<div class="gplanl">'+pl.slice(0,5).map(t=>'<button type="button" class="plr" data-act="g-day" data-d="'+esc(t.date)+'"><span class="ltr">'+esc(dm(t.date))+'</span> '+esc(t.title)+(t.time?' <span class="ltr">'+esc(t.time)+'</span>':'')+'</button>').join('')+(pl.length>5?'<div class="note">'+_('ועוד {n}…',{n:pl.length-5})+'</div>':'')+'</div>';
     }
     h+='<div class="gact"><button type="button" class="tlink" data-act="g-open" data-id="'+g.id+('">'+_('פרטים מלאים והיסטוריה')+'</button>')+(act?'':'<button type="button" class="gbtn sm" data-act="g-restore" data-id="'+g.id+('">'+_('שחזור ליעדים הפעילים')+'</button>'))+'</div></div>';
   }
@@ -1915,12 +1998,12 @@ function secHead(k,title,n,extra){
 }
 function dayGeneralHtml(today){
   const n=generalList().filter(t=>!t.done).length;
-  return '<div class="ngen sec'+(secOpen('gen')?' open':'')+'" id="gen" data-drop="general">'+secHead('gen',('📌 '+_('משימות כלליות')),n)+('<div class="secb"><div class="secadd"><button type="button" class="gbtn sm" data-act="addgen">＋ '+_('משימה כללית')+'</button></div><div class="ns">')+genHtml(today,true)+'</div></div></div>';
+  return '<div class="ngen sec'+(secOpen('gen')?' open':'')+'" id="gen" data-drop="general">'+secHead('gen',('📌 '+_('משימות כלליות')),n)+('<div class="secb"><div class="secin"><div class="secadd"><button type="button" class="gbtn sm" data-act="addgen">＋ '+_('משימה כללית')+'</button></div><div class="ns">')+genHtml(today,true)+'</div></div></div></div>';
 }
 function dayGoalsHtml(){
   try{
     const act=gActive();
-    return '<div class="ntgoals sec'+(secOpen('goals')?' open':'')+'" id="dgoals">'+secHead('goals',('🎯 '+_('יעדים')),act.length)+'<div class="secb">'+(act.length?act.map(g=>goalRowHtml(g,'day')).join('')+('<div class="note">'+_('פתח יעד כדי לגרור פעילות לשעה או ל«ללא שעה», או להקיש עליה להוספה ליום.')+'</div>'):('<div class="none">'+_('אין יעדים פעילים.')+'</div>'))+('<div class="secadd"><button type="button" class="gbtn sm" data-act="g-new">＋ '+_('יעד חדש')+'</button></div></div></div>');
+    return '<div class="ntgoals sec'+(secOpen('goals')?' open':'')+'" id="dgoals">'+secHead('goals',('🎯 '+_('יעדים')),act.length)+'<div class="secb"><div class="secin">'+(act.length?act.map(g=>goalRowHtml(g,'day')).join('')+('<div class="note">'+_('פתח יעד כדי לגרור פעילות לשעה או ל«ללא שעה», או להקיש עליה להוספה ליום.')+'</div>'):('<div class="none">'+_('אין יעדים פעילים.')+'</div>'))+('<div class="secadd"><button type="button" class="gbtn sm" data-act="g-new">＋ '+_('יעד חדש')+'</button></div></div></div></div>');
   }catch(e){console.error('dayGoals',e);return ''}
 }
 /* פתיחה וסגירה אוטומטית לפי הגלילה: מגיעים לסוף ציר השעות = נפתחים, חוזרים לשעות = חוזרים לקומפקטי.
@@ -1985,7 +2068,7 @@ function renderGoal(){
     h+='<div class="gcur"><div class="gcl">'+esc(pLabel(g.period,ps))+(' · '+_('התקופה הנוכחית')+'</div><div class="gbar big')+(st.done>=st.target?' full':'')+'"><i style="width:'+pct(st)+'%"></i></div><div class="gbig">'+doneText(st)+'</div><div class="gplan">'+plannedText(st.planned)+(' '+_('בלוח')+'</div>')+(st.done>=st.target?('<div class="gok">✓ '+_('היעד הושג בתקופה הזו')+'</div>'):'')+'</div>';
     /* עדכון התקדמות: ישיר, בדיעבד, או דרך היומן */
     h+=('<div class="gsecn"><h2>'+_('עדכון התקדמות')+'</h2><div class="gupd"><button type="button" class="gbtn" data-act="g-dec" data-id="')+g.id+('" aria-label="'+_('הסר עדכון אחרון')+'">−</button><button type="button" class="pbtn" data-act="g-inc" data-id="')+g.id+('" data-sub="">＋ '+_('בוצעה פעילות היום')+'</button></div>');
-    if((g.subs||[]).length)h+='<div class="gchips">'+g.subs.map(s=>'<button type="button" class="gchip solid" data-act="g-inc" data-id="'+g.id+'" data-sub="'+esc(s.id)+'">＋ '+esc(s.name)+'</button>').join('')+'</div>';
+    if((g.subs||[]).length)h+='<div class="gchips">'+g.subs.map(s=>'<button type="button" class="gchip solid" data-act="g-inc" data-id="'+esc(g.id)+'" data-sub="'+esc(s.id)+'">＋ '+esc(s.name)+'</button>').join('')+'</div>';
     h+='<div class="gupd"><button type="button" class="gbtn" data-act="g-addlog" data-id="'+g.id+('">'+_('הוסף פעילות שבוצעה בעבר…')+'</button></div>');
     h+=('<h3>'+_('תכנון ביומן')+'</h3><div class="gchips">')+(g.subs&&g.subs.length?'':'')+chipsHtml(g,false)+('</div><div class="note">'+_('אחרי שהפעילות מסומנת כבוצעה ביומן היא נספרת ביעד. תכנון לבדו לא נספר כהתקדמות.')+'</div></div>');
     /* פירוט לפי סוגים */
@@ -2000,7 +2083,7 @@ function renderGoal(){
     const acts=[...st.doneT,...st.planT,...st.missT].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:cmpT(a,b));
     h+=('<div class="gsecn"><h2>'+_('פעילויות בתקופה')+'</h2>');
     if(!acts.length&&!st.logs.length)h+=('<div class="none">'+_('אין עדיין פעילויות בתקופה הזו.')+'</div>');
-    acts.forEach(t=>{h+='<div class="arow"><button type="button" class="adate" data-act="g-day" data-d="'+t.date+'">'+esc(dm(t.date))+'</button><div class="agrow">'+taskHtml(t,today)+'</div></div>'});
+    acts.forEach(t=>{h+='<div class="arow"><button type="button" class="adate" data-act="g-day" data-d="'+esc(t.date)+'">'+esc(dm(t.date))+'</button><div class="agrow">'+taskHtml(t,today)+'</div></div>'});
     st.logs.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.createdAt||0)-(b.createdAt||0)).forEach(l=>{
       h+='<div class="arow"><span class="adate">'+esc(dm(l.date))+('</span><div class="lrow"><span class="lok">✓</span><div class="lbody"><div>'+_('עדכון ידני'))+(l.subId&&(subName(g,l.subId)||l.subName)?' · '+esc(subName(g,l.subId)||l.subName):'')+'</div>'+(l.note?'<div class="det">'+esc(l.note)+'</div>':'')+'</div><button type="button" class="kebab" data-act="g-dellog" data-id="'+l.id+('" aria-label="'+_('הסר עדכון')+'">✕</button></div></div>');
     });
@@ -2019,7 +2102,7 @@ function renderGoal(){
       h+='<div class="hrow"><div class="hl"><b>'+esc(pLabel(g.period,p))+'</b><span class="'+(ok?'hok':'hno')+'"><span class="ltr">'+x.done+'/'+x.target+'</span> '+(ok?'✓':'')+'</span></div>'+(ent?'<div class="hent">'+ent+'</div>':'')+'</div>';
     });
     h+='</div>';
-    h+='<div class="gfoot"><button type="button" class="dbtn" data-act="g-del" data-id="'+g.id+'">🗑️ '+_('מחיקת היעד')+'</button></div></div>';
+    h+='<div class="gfoot"><button type="button" class="dbtn" data-act="g-del" data-id="'+esc(g.id)+'">🗑️ '+_('מחיקת היעד')+'</button></div></div>';
     return h;
   }catch(e){console.error('goalscreen',e);return '<div class="wrap">'+back+('<div class="loading">'+_('אירעה שגיאה בתצוגת היעד.')+'</div></div>')}
 }
@@ -2116,7 +2199,7 @@ function openGoalPop(id,btn){
   const g=gById(id);if(!g)return;
   const r=btn.getBoundingClientRect();
   S.pop={id,sy:window.scrollY,goal:true};
-  const it=(act,l,c)=>'<button type="button" role="menuitem"'+(c?' class="'+c+'"':'')+' data-act="'+act+'" data-id="'+id+'">'+l+'</button>';
+  const it=(act,l,c)=>'<button type="button" role="menuitem"'+(c?' class="'+c+'"':'')+' data-act="'+act+'" data-id="'+esc(id)+'">'+l+'</button>';
   const root=$('#popRoot');
   root.innerHTML='<div class="pop" role="menu" id="popBox">'+it('g-edit',('✏️ '+_('עריכה')))+it('g-del',('🗑️ '+_('מחיקה')),'rd')+'</div>';
   const box=$('#popBox'),w=box.offsetWidth,hh=box.offsetHeight;
@@ -2135,7 +2218,7 @@ function goalClick(a,el,id,e){
   if(a==='g-arch-toggle'){S.showArch=!S.showArch;render();return true}
   if(a==='g-menu'){if(S.pop&&S.pop.goal&&S.pop.id===id){closePop();return true}openGoalPop(id,el);return true}
   if(a==='g-tog'){if(S.gOpen.has(id))S.gOpen.delete(id);else S.gOpen.add(id);render();return true}
-  if(a==='sec-tog'){const k=el.dataset.k;S.dayUI[k]=!S.dayUI[k];S.dayUI.manual=true;applyDayUI();return true}
+  if(a==='sec-tog'){const k=el.dataset.k;S.dayUI[k]=!S.dayUI[k];S.dayUI.manual=true;const sec=el.closest('.sec');if(sec){sec.classList.add('anim');clearTimeout(sec._at);sec._at=setTimeout(()=>sec.classList.remove('anim'),400)}applyDayUI();return true}
   if(a==='g-past-yes'){const x=m;closeModal();if(x&&gById(x.gid)){withUndo(_('הפעילות נוספה'),()=>{planGoalTask(x.gid,x.sub,x.d,x.time,true);toast(_('נוספה פעילות שבוצעה ל־')+dayName(x.d))});render()}return true}
   if(a==='g-del'){closePop();if(gById(id))modal({type:'gkill',id});return true}
   if(a==='g-del-yes'){const gid=m&&m.id;closeModal();if(gid)withUndo(_('היעד נמחק'),()=>deleteGoal(gid));return true}

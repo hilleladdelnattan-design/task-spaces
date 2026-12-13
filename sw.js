@@ -4,7 +4,7 @@
    אסטרטגיה: קודם הרשת (כדי שעדכון שהועלה יופיע מיד), ואם אין רשת או שהיא איטית מדי, הגרסה השמורה. */
 const CACHE='cal-v0.5';
 const CORE=['/cal.html','/fb.js'];
-const OPTIONAL=['/manifest.json','/icon-180.png','/icon-192.png','/icon-512.png','/icon-maskable-512.png'];
+const OPTIONAL=['/manifest.json','/icon-180.png','/icon-192.png','/icon-512.png','/icon-maskable-512.png','/fonts/heebo-hebrew.woff2','/fonts/heebo-latin.woff2'];
 const ALL=new Set([...CORE,...OPTIONAL]);
 const WAIT_MS=4000;
 
