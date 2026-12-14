@@ -785,7 +785,7 @@ const EN={
 'מחיקת משימה':'Delete task','למחוק את':'Delete','מחיקה':'Delete',
 'החודש':'this month','השבוע':'this week','לשבוע הבא':'next week','לחודש הבא':'next month','בסוף החודש':'at the end of the month','בסוף השבוע':'at the end of the week','ב־':'on ',
 'המשימה החוזרת':'The recurring task','הסתיימה ב־':'ended on ','להמשיך אותה':'Continue it','השבוע?':'this week?','החודש?':'this month?','נגמרת':'ends','להמשיך אותה גם':'Continue it also',
-'להמשיך משימה חוזרת?':'Continue recurring task?','כן, להמשיך':'Yes, continue','לא, לסיים':'No, finish','שאל אותי אחר כך':'Ask me later',
+'להמשיך משימה חוזרת?':'Continue recurring task?','כן, להמשיך':'Yes, continue','לא, לסיים':'No, finish','שאל אותי אחר כך':'Ask me later','איך להמשיך את «{t}»?':'How to continue «{t}»?','המשימה נקבעה לפי תאריכים בחודש. בחודש הבא אותם תאריכים נופלים על ימים אחרים בשבוע.':'This task was set by dates of the month. Next month those dates fall on different weekdays.','אותם ימים בשבוע':'Same weekdays','אותם תאריכים':'Same dates',
 'שם המשימה':'Task name','ל':'For ','אפשרויות נוספות':'More options','הוסף':'Add','משימה חדשה':'New task',
 'פרטים (לא חובה)':'Details (optional)','פרטים':'Details','תאריך':'Date','בחר תאריך':'Choose a date','עד שעה':'Until',
 'השינוי יחול על היום הזה ועל כל הימים הבאים.':'The change applies to this day and all following days.',
@@ -1445,11 +1445,22 @@ function continueSeries(s){
   updSeries(s.id,{through:end});
   dates.forEach((d,i)=>dbSet('cal_tasks',s.id+'_'+d,mkInst(s,d,i,now)));
 }
+/* "שאל אותי אחר כך": לא שואלים שוב על אותן סדרות עד מחר, גם אחרי רענון (נשמר במכשיר) */
+function contLater(){try{const o=JSON.parse(localStorage.getItem('cal.contLater')||'{}');return o.d===todayIL()?o.ids||[]:[]}catch(e){return []}}
+function contLaterAdd(ids){ids.forEach(id=>S.dismissed.add(id));try{localStorage.setItem('cal.contLater',JSON.stringify({d:todayIL(),ids:[...new Set([...contLater(),...ids])]}))}catch(e){}}
+/* ימי השבוע של סדרה לפי תאריכים, לפי החודש האחרון שלה (למשל א׳–ה׳) */
+function mdWeekdays(sr){const ms=sr.through.slice(0,8),n=dim(+ms.slice(0,4),+ms.slice(5,7)),w=new Set();(sr.days||[]).forEach(d=>{if(d>=1&&d<=n)w.add(dowOf(ms+pad(d)))});return [...w].sort()}
+/* המשך לפי ימי השבוע: בחודש החדש נבחרים כל התאריכים שנופלים באותם ימים */
+function continueByWeekdays(sr){
+  const wd=mdWeekdays(sr),today=todayIL(),from=addDays(sr.through,1)>today?addDays(sr.through,1):today,ms=from.slice(0,8),n=dim(+ms.slice(0,4),+ms.slice(5,7)),days=[];
+  for(let d=1;d<=n;d++)if(wd.includes(dowOf(ms+pad(d))))days.push(d);
+  updSeries(sr.id,{days});continueSeries(Object.assign({},sr,{days}));
+}
 function checkSeries(){
   if(S.modal||S.pick||S.dragging||!S.loaded.t||!S.loaded.s)return;
   const today=todayIL();
   /* כל הסדרות שנגמרות בקרוב, בחלון אחד. לא שואלים ביום שבו הסדרה נוצרה */
-  const due=S.series.filter(x=>seriesDue(x,today)&&!S.dismissed.has(x.id)&&x.start!==today);
+  const later=contLater(),due=S.series.filter(x=>seriesDue(x,today)&&!S.dismissed.has(x.id)&&!later.includes(x.id)&&x.start!==today);
   if(due.length)modal({type:'cont',sids:due.map(x=>x.id)});
 }
 
@@ -1459,7 +1470,7 @@ function modal(m){S.modal=m;renderModal()}
 const RMQ=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 function mEnter(root,was){if(was)return;const mb=root.firstElementChild;if(mb&&mb.classList.contains('mback'))mb.classList.add('enter')}
 function mLeave(root,still){const mb=root.firstElementChild;if(!mb||!mb.classList.contains('mback')||RMQ()){root.innerHTML='';return}mb.classList.remove('enter');mb.classList.add('leave');setTimeout(()=>{if(!still()&&root.firstElementChild===mb)root.innerHTML=''},230)}
-function closeModal(){S.modal=null;mLeave($('#modalRoot'),()=>S.modal);lockSync()}
+function closeModal(){const cm=S.modal;if(cm&&(cm.type==='cont'||cm.type==='contmode'))contLaterAdd(cm.type==='cont'?cm.sids||[]:cm.queue||[]);S.modal=null;mLeave($('#modalRoot'),()=>S.modal);lockSync()}
 function sheet(title,body){return '<div class="mback" data-act="mbg"><div class="sheet" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><div class="mhead"><h2>'+esc(title)+('</h2><button type="button" class="xbtn" data-act="mclose" aria-label="'+_('סגירה')+'">✕</button></div>')+body+'</div></div>'}
 function timeRow(v,act,clr,label){
   return '<div class="frow"><span class="fl">'+label+'</span><button type="button" class="fbtn" data-act="'+act+'">'+(v?esc(v):(act==='open-end'?_('ללא טווח'):_('ללא שעה')))+'</button>'+(v?'<button type="button" class="clr" data-act="'+clr+('" aria-label="'+_('הסרה')+'">✕</button>'):'')+'</div>';
@@ -1507,6 +1518,10 @@ function renderModal(){
   }else if(m.type==='confirm'){
     const t=T(m.id);if(!t){closeModal();return}
     h=sheet(_('מחיקת משימה'),('<p class="note">'+_('למחוק את')+' «')+esc(t.title)+('»?</p><div class="mfoot"><button type="button" class="gbtn" data-act="mclose">'+_('ביטול')+'</button><button type="button" class="dbtn" data-act="del-yes">'+_('מחיקה')+'</button></div>'));
+  }else if(m.type==='contmode'){
+    const sr=S.series.find(x=>x.id===(m.queue||[])[0]);if(!sr){closeModal();return}
+    const wd=mdWeekdays(sr),wdl=wd.map(i=>DOWS[i]).join(', '),ds=(sr.days||[]).slice(0,6).join(', ')+((sr.days||[]).length>6?'…':'');
+    h=sheet(_('איך להמשיך את «{t}»?',{t:sr.title}),'<p class="note">'+_('המשימה נקבעה לפי תאריכים בחודש. בחודש הבא אותם תאריכים נופלים על ימים אחרים בשבוע.')+'</p><div class="opts"><button type="button" data-act="cont-wd">'+_('אותם ימים בשבוע')+' <small class="ltr">('+esc(wdl)+')</small></button><button type="button" data-act="cont-md">'+_('אותם תאריכים')+' <small class="ltr">('+esc(ds)+')</small></button></div>');
   }else if(m.type==='cont'){
     /* חלון אחד לכל המשימות החוזרות שנגמרות בקרוב */
     const list=(m.sids||[]).map(id=>S.series.find(x=>x.id===id)).filter(Boolean);if(!list.length){closeModal();return}
@@ -1956,14 +1971,20 @@ document.addEventListener('click',e=>{
     return}
   if(a==='view-edit'){const t=T(m.id);if(!t)return;if(t.seriesId)modal({type:'scope',id:t.id,op:'edit'});else editFormOf(t,'one');return}
   if(a==='cont-yes'||a==='cont-no'||a==='cont-apply'){
-    const ids=m.sids||[];closeModal();
+    const ids=m.sids||[],ask=[];S.modal=null;
     /* בזמן הכתיבה לא שואלים שוב על אותן סדרות */
     ids.forEach(id=>S.dismissed.add(id));
     ids.forEach(id=>{const sr=S.series.find(x=>x.id===id);if(!sr)return;
       const go=a==='cont-yes'||(a==='cont-apply'&&m.keep[id]!==false);
-      if(go)continueSeries(sr);else updSeries(sr.id,{ended:true})});
-    render();checkSeries();return}
-  if(a==='cont-later'){(m.sids||[]).forEach(id=>S.dismissed.add(id));closeModal();return}
+      if(go){if(sr.type==='monthdays'&&mdWeekdays(sr).length)ask.push(sr.id);else continueSeries(sr)}else updSeries(sr.id,{ended:true})});
+    if(ask.length){modal({type:'contmode',queue:ask});render();return}
+    closeModal();render();checkSeries();return}
+  if(a==='cont-md'||a==='cont-wd'){
+    const q=(m.queue||[]).slice(),sr=S.series.find(x=>x.id===q[0]);q.shift();
+    if(sr){if(a==='cont-wd')continueByWeekdays(sr);else continueSeries(sr)}
+    if(q.length){m.queue=q;renderModal()}else{S.modal=null;closeModal();render();checkSeries()}
+    return}
+  if(a==='cont-later'){closeModal();return}
   if(a==='cont-choose'){m.choose=true;m.keep={};renderModal();return}
   if(a==='cont-set'){m.keep[el.dataset.sid]=el.dataset.v==='1';renderModal();return}
   if(a==='ra-b'){remToggle(m,{t:'before',m:+el.dataset.m});renderModal();return}
