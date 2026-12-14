@@ -620,6 +620,59 @@ html.bgpause .bgfx i{animation-play-state:paused}
 .pop.leave{pointer-events:none;opacity:0;transform:scale(.98);transition:opacity 120ms var(--ease),transform 120ms var(--ease)}
 .pop button{transition:transform var(--m-fast) var(--ease),background-color var(--m-fast) var(--ease)}
 .pop button:active{transform:scale(.98)}
+
+/* שלב 3: חודש. בלי קופסאות, קו דק בין שבועות, מספר במרכז, נקודות ומונה */
+.mtitle{font-weight:500;letter-spacing:-.03em}
+.mtop .arr{border-radius:50%;background:var(--glass);border:1px solid var(--glass-line)}
+.mbar .tlink{background:var(--glass);border:1px solid var(--glass-line);border-radius:999px;padding:6px 12px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.mbar .tlink::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-inline-end:6px;vertical-align:middle}
+.cal .dow{font-weight:600;color:var(--faint);padding-bottom:6px;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.cal .grid{gap:0}
+.cell{min-height:70px;border-radius:0;background:none;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent);padding:6px 0 4px;align-items:center;gap:4px;text-align:center;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.cell.empty{border-bottom-color:transparent}
+.cell .nrow{flex-direction:column;flex-wrap:nowrap;align-items:center;row-gap:0;width:100%}
+.cell .n{font-size:16px;font-weight:500;font-variant-numeric:tabular-nums;width:30px;min-width:30px;height:30px;line-height:30px;padding:0;align-self:center;border-radius:50%;color:var(--ink);transition:background-color var(--m-fast) var(--ease),transform var(--m-fast) var(--ease)}
+.cell:active .n{background:var(--tint);transform:scale(.92)}
+.cell.past .n{color:color-mix(in srgb,var(--ink) 45%,transparent)}
+.cell.sel .n{box-shadow:inset 0 0 0 1px var(--glass-line)}
+.cell.sel{background:none}
+.cell.today .n{background:var(--acc-glass);color:var(--acc-txt);font-weight:700;box-shadow:inset 0 0 0 1px var(--acc-line),0 4px 14px color-mix(in srgb,var(--accent) 30%,transparent)}
+.cell .hdn{font-size:9.5px;line-height:12px}
+.cell .nrow .hol{max-width:100%;padding:0 2px;font-size:9px;line-height:12px}
+.cell.chag{background:color-mix(in srgb,var(--holbg) 55%,transparent)}
+.cell.chag.sel{background:color-mix(in srgb,var(--holbg) 55%,transparent)}
+.cell .marks{display:flex;align-items:center;justify-content:center;gap:3px;height:6px}
+.mk{display:inline-block;flex:none;width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--ink) 38%,transparent)}
+.mk.ok{background:var(--green)}
+.mk.bad{background:var(--red)}
+.mk.wip{background:var(--orange)}
+.cell .mkp{font-size:9px;line-height:6px;font-weight:700;color:var(--faint)}
+.cell .cnt{font-size:10.5px;line-height:1;color:var(--faint);font-variant-numeric:tabular-nums}
+.cell .cnt.all{color:var(--green);font-weight:600}
+.cell.over{outline:none;background:none;transform:none;box-shadow:none}
+.cell.over .n{background:var(--acc-glass);color:var(--acc-txt);box-shadow:inset 0 0 0 1px var(--acc-line);transform:scale(1.15)}
+.cell.mvok{outline:none;background:var(--acc-glass)}
+@media(min-width:640px){.cell{min-height:92px;padding:8px 0 6px}.cell .n{font-size:17px}.cell .cnt{font-size:11.5px}}
+/* גיליון הלחיצה הארוכה */
+#mlRoot{position:fixed;inset:0;z-index:60}
+#mlRoot .mlbg{position:absolute;inset:0;background:var(--scrim);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#mlRoot .mlsheet{position:absolute;inset-inline:0;bottom:0;margin:0 auto;max-width:460px;max-height:70%;overflow:auto;display:flex;flex-direction:column;gap:2px;padding:8px 16px calc(16px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:var(--glass-strong);border:1px solid var(--glass-line);border-bottom:none;-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);box-shadow:var(--shadow)}
+#mlRoot .mlgrab{width:36px;height:5px;border-radius:3px;background:var(--line);align-self:center;margin-bottom:10px}
+#mlRoot b{font-size:17px;font-weight:600}
+#mlRoot .mlsheet>small{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+#mlRoot .mlt{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 2px;border-bottom:1px solid color-mix(in srgb,var(--ink) 9%,transparent);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#mlRoot .mlt span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mlRoot .mlt small{color:var(--faint);font-size:12.5px;font-variant-numeric:tabular-nums}
+#mlRoot .mlt::after{content:"";width:14px;height:8px;border-block:1.5px solid var(--faint);opacity:.7;flex:none}
+#mlRoot .gbtn{margin-top:12px}
+body.dragging #mlRoot{visibility:hidden}
+#mlRoot.enter .mlbg{animation:fIn 300ms var(--ease)}
+#mlRoot.enter .mlsheet{animation:shUp 400ms cubic-bezier(.32,.72,0,1)}
+@keyframes fIn{from{opacity:0}}
+#mlRoot.leave{pointer-events:none}
+#mlRoot.leave .mlbg{opacity:0;transition:opacity 220ms var(--ease)}
+#mlRoot.leave .mlsheet{transform:translateY(100%);transition:transform 220ms var(--ease)}
+@media(prefers-reduced-motion:reduce){.cell .n{transition:none}.cell:active .n,.cell.over .n{transform:none}#mlRoot.enter .mlbg,#mlRoot.enter .mlsheet{animation:none}}
 @media(prefers-reduced-motion:reduce){
 #undo,#undo.on{transform:translate(-50%,0)}
 .nowl,.pastz,.tk.blk{transition:none}
@@ -660,7 +713,7 @@ const EN={
 'העבר ליום אחר':'Move to another day','סימון':'Mark','תפריט משימה':'Task menu',
 'אין משימות':'No tasks','משימה אחת':'1 task','משימות':'tasks','הושלמה אחת':'1 done','הושלמו':'done',
 'אין משימות כלליות':'No general tasks',
-'עוד':'more','פחות':'Less','היום':'Today','הוסף משימה':'Add task','פתח את היום':'Open day',
+'עוד':'more','פחות':'Less','היום':'Today','הוסף משימה':'Add task','פתח את היום':'Open day','גרור משימה ליום אחר':'Drag a task to another day',
 'משימות כלליות':'General tasks','משימה כללית':'General task',
 'גרור את המשימה לתאריך חדש (או הקש על תאריך):':'Drag the task to a new date (or tap a date):',
 'ביטול':'Cancel','חודש קודם':'Previous month','חודש הבא':'Next month','הגדרות':'Settings','גרסה':'Version',
@@ -1024,23 +1077,21 @@ function renderMonth(){
   for(let i=0;i<lead;i++)cells+='<div class="cell empty" aria-hidden="true"></div>';
   for(let d=1;d<=n;d++){
     const ds=F(y,m,d),list=by[ds]||[];
-    let items='';
-    /* כל המשימות מצוירות תמיד. מה שמעבר למקום בתא מוסתר ב-CSS ונחשף בלחיצה על "עוד" (כך אפשר לכווץ בלי לצייר מחדש, גם באמצע גרירה) */
-    const shown=list.length>MV?MV-1:list.length;
-    for(let i=0;i<list.length;i++){const t=list[i],st=status(t,today);items+='<div class="t '+(isPartial(t)?'part':st==='missed'||st==='moved'?'bad':st==='done'?'ok':'')+(i>=shown?' ovf':'')+'"'+(st==='moved'?'':' data-tid="'+esc(t.id)+'"')+'>'+esc(t.title)+'</div>'}
-    /* "עוד" מופיע בכל יום שיש בו לפחות משימה אחת (גם כשאין משימות מוסתרות) */
-    if(list.length)items+='<span class="more" data-act="more" data-d="'+ds+'" role="button" aria-label="'+_('כל המשימות של היום')+'" aria-expanded="'+(xd===ds)+'"><span class="mc ltr">'+(list.length>shown?'+'+(list.length-shown)+' ':'')+'⤢</span><span class="ml">⌃</span></span>';
+    /* נקודה לכל משימה לפי סדר השעות: ירוק בוצעה, אדום הוחמצה, צהוב חלקית או פתוחה היום, אפור יום עתידי. הועברה לא מוצגת. עד 5 ואז + */
+    const cnt=list.filter(t=>!t.movedTo),dn=cnt.filter(t=>t.done).length;
+    let marks='';cnt.slice(0,5).forEach(t=>{const st=status(t,today);marks+='<i class="mk '+(st==='done'?'ok':st==='missed'?'bad':isPartial(t)||ds<=today?'wip':'fut')+'"></i>'});
+    if(cnt.length>5)marks+='<b class="mkp">+</b>';
+    const items=cnt.length?'<span class="marks" aria-hidden="true">'+marks+'</span><span class="cnt ltr'+(dn===cnt.length?' all':'')+'" aria-hidden="true">'+dn+'/'+cnt.length+'</span>':'';
     const mvc=mvT?(S.moving.complete?(ds>today?' mvno':' mvok'):ds<today?' mvno':ds===mvT.date?' mvown':' mvok'):'';
-    cells+='<button type="button" class="cell'+(ds===today?' today':'')+(PREFS.hol&&holidaysOn(ds).some(x=>x.chag)?' chag':'')+(ds===S.sel?' sel':'')+(xd===ds?' xp':'')+mvc+'" data-act="day" data-d="'+ds+'" aria-label="'+esc(longDay(ds))+', '+list.length+(' '+_('משימות')+'"><span class="nrow"><span class="n">')+d+'</span>'+(PREFS.hdate?'<span class="hdn">'+hebDayStr(ds)+'</span>':'')+holCell(ds)+'</span>'+items+'</button>';
+    cells+='<button type="button" class="cell'+(ds===today?' today':'')+(PREFS.hol&&holidaysOn(ds).some(x=>x.chag)?' chag':'')+(ds===S.sel?' sel':'')+(ds<today?' past':'')+mvc+'" data-act="day" data-d="'+ds+'" aria-label="'+esc(longDay(ds))+', '+(cnt.length?_('{d} מתוך {n} בוצעו',{d:dn,n:cnt.length}):_('אין משימות'))+('"><span class="nrow"><span class="n">')+d+'</span>'+(PREFS.hdate?'<span class="hdn">'+hebDayStr(ds)+'</span>':'')+holCell(ds)+'</span>'+items+'</button>';
   }
-  const sl=S.tasks.filter(t=>!t.general&&t.date===S.sel);
-  const panel='<div class="dpanel" id="dpanel"><h2>'+esc(longDay(S.sel))+(S.sel===today?('<span class="tag">'+_('היום')+'</span>'):'')+'</h2>'+hebDayLine(S.sel)+'<div class="dsum">'+summary(sl)+'</div>'+(S.sel===today?yesterdayBtn():'')+('<div class="btns"><button type="button" class="pbtn" data-act="add">＋ '+_('הוסף משימה')+'</button><button type="button" class="gbtn" data-act="open-day">'+_('פתח את היום')+'</button></div></div>');
+  const panel='';const _oldPanel=()=>'<div class="dpanel" id="dpanel"><h2>'+esc(longDay(S.sel))+(S.sel===today?('<span class="tag">'+_('היום')+'</span>'):'')+'</h2>'+hebDayLine(S.sel)+'<div class="dsum">'+summary(sl)+'</div>'+(S.sel===today?yesterdayBtn():'')+('<div class="btns"><button type="button" class="pbtn" data-act="add">＋ '+_('הוסף משימה')+'</button><button type="button" class="gbtn" data-act="open-day">'+_('פתח את היום')+'</button></div></div>');
   const gen=('<div class="gsec" id="gen" data-drop="general"><div class="gh"><b>📌 '+_('משימות כלליות')+'</b><button type="button" class="gbtn sm" data-act="addgen">＋ '+_('משימה כללית')+'</button></div><div class="gl2">')+genHtml(today)+'</div></div>';
   /* יום מורחב: העמודה שלו מתרחבת והאחרות מצטמצמות (אותה תבנית עמודות לכותרות הימים ולרשת, כך שהיישור נשמר) */
   let cols='';
-  if(xd){const c=dowOf(xd);cols=' style="grid-template-columns:'+Array.from({length:7},(_,i)=>i===c?'minmax(0,3.4fr)':'minmax(0,.7fr)').join(' ')+'"'}
+  if(false){const c=dowOf(xd);cols=' style="grid-template-columns:'+Array.from({length:7},(_,i)=>i===c?'minmax(0,3.4fr)':'minmax(0,.7fr)').join(' ')+'"'}
   const mvbar=mvT?('<div class="mvbar" id="mvbar" role="status"><div class="mvl">'+(S.moving.complete?_('גרור את המשימה ליום שבו היא בוצעה (או הקש על היום):'):_('גרור את המשימה לתאריך חדש (או הקש על תאריך):'))+'</div><div class="mvrow"><div class="mvchip" data-mv="1">')+esc(mvT.title)+('</div><button type="button" class="gbtn sm" data-act="mv-cancel">'+_('ביטול')+'</button></div></div>'):'';
-  return '<div class="wrap'+(mvT?' withmv':'')+('"><div class="mtop"><button type="button" class="arr" data-act="prev" aria-label="'+_('חודש קודם')+'">')+ARR_PREV()+'</button><h1 class="mtitle">'+MONTHS[m-1]+' '+y+(PREFS.hmonth?'<small class="hmon">'+hebMonthRange(S.month)+'</small>':'')+('</h1><button type="button" class="arr" data-act="next" aria-label="'+_('חודש הבא')+'">')+ARR_NEXT()+('</button></div><div class="mbar"><button type="button" class="tlink" data-act="today">'+_('היום')+'</button>'+gearBtn()+'</div><div class="cal"><div class="dow"')+cols+' aria-hidden="true">'+DOWS.map(x=>'<div>'+x+'</div>').join('')+'</div><div class="grid'+(xd?' xpg':'')+'"'+cols+'>'+cells+'</div></div>'+panel+goalsHtml()+gen+('<div class="foot"><div class="ver">'+_('גרסה')+' ')+VERSION+'</div></div>'+mvbar+'</div>';
+  return '<div class="wrap'+(mvT?' withmv':'')+('"><div class="mtop"><button type="button" class="arr" data-act="prev" aria-label="'+_('חודש קודם')+'">')+ARR_PREV()+'</button><h1 class="mtitle">'+MONTHS[m-1]+' '+y+(PREFS.hmonth?'<small class="hmon">'+hebMonthRange(S.month)+'</small>':'')+('</h1><button type="button" class="arr" data-act="next" aria-label="'+_('חודש הבא')+'">')+ARR_NEXT()+('</button></div><div class="mbar"><button type="button" class="tlink" data-act="today">'+_('היום')+'</button>'+gearBtn()+'</div><div class="cal"><div class="dow"')+cols+' aria-hidden="true">'+DOWS.map(x=>'<div>'+x+'</div>').join('')+'</div><div class="grid"'+cols+'>'+cells+'</div></div>'+panel+goalsHtml()+gen+('<div class="foot"><div class="ver">'+_('גרסה')+' ')+VERSION+'</div></div>'+mvbar+'</div>';
 }
 const ARR_PREV=()=>LANG==='en'?'←':'→';
 const ARR_NEXT=()=>LANG==='en'?'→':'←';
@@ -1215,6 +1266,30 @@ function openGoal(id){S.autoScroll=true;history.pushState({v:'goal'},'','#g='+id
 function goBack(){if(history.state&&history.state.v)history.back();else goHome()}
 function shiftMonth(k){const mk=addMonths(S.month+'-01',k).slice(0,7);S.month=mk;const t=todayIL();S.sel=t.slice(0,7)===mk?t:mk+'-01';render()}
 /* לחיצה על יום בלוח: בחירה וסיכום. לחיצה כפולה (או הקשה כפולה במגע) פותחת את מסך היום */
+/* לחיצה ארוכה (או קליק ימני) על יום בחודש פותחת גיליון: המשימות של היום, וגוררים אחת לתאריך אחר */
+const ML={t:0,x:0,y:0,swallow:false,open:''};
+function mlOpen(d){
+  const today=todayIL(),list=S.tasks.filter(t=>!t.general&&t.date===d&&!t.movedTo).sort(cmpT);
+  if(!list.length){openDay(d);return}
+  let r=$('#mlRoot');if(!r){r=document.createElement('div');r.id='mlRoot';document.body.appendChild(r)}
+  ML.open=d;
+  r.innerHTML='<div class="mlbg" data-act="ml-close"></div><div class="mlsheet" role="dialog" aria-label="'+esc(longDay(d))+'"><div class="mlgrab" aria-hidden="true"></div><b>'+esc(longDay(d))+'</b><small>'+_('גרור משימה ליום אחר')+'</small><div class="mll">'+
+    list.map(t=>{const st=status(t,today);return '<div class="mlt" data-tid="'+esc(t.id)+'"><i class="mk '+(st==='done'?'ok':st==='missed'?'bad':isPartial(t)||d<=today?'wip':'fut')+'"></i><span>'+esc(t.title)+'</span>'+(t.time?'<small class="ltr">'+esc(t.time)+'</small>':'')+'</div>'}).join('')+
+    '</div><button type="button" class="gbtn" data-act="ml-day" data-d="'+d+'">'+_('פתח את היום')+'</button></div>';
+  if(!RMQ())r.classList.add('enter');setTimeout(()=>r.classList.remove('enter'),400);
+}
+function mlClose(now){const r=$('#mlRoot');ML.open='';if(!r)return;if(now||RMQ()){r.remove();return}r.classList.add('leave');setTimeout(()=>{if(!ML.open)r.remove()},220)}
+function mlCancel(){clearTimeout(ML.t);ML.t=0}
+document.addEventListener('pointerdown',e=>{
+  if(S.view!=='month'||S.moving||ML.open||(e.pointerType==='mouse'&&e.button!==0))return;
+  const c=e.target.closest&&e.target.closest('.cell[data-d]');if(!c)return;
+  ML.x=e.clientX;ML.y=e.clientY;mlCancel();ML.t=setTimeout(()=>{ML.t=0;ML.swallow=true;setTimeout(()=>{ML.swallow=false},700);mlOpen(c.dataset.d)},450);
+});
+document.addEventListener('pointermove',e=>{if(ML.t&&Math.hypot(e.clientX-ML.x,e.clientY-ML.y)>10)mlCancel()});
+document.addEventListener('pointerup',mlCancel);document.addEventListener('pointercancel',mlCancel);
+document.addEventListener('contextmenu',e=>{const c=S.view==='month'&&!S.moving&&e.target.closest&&e.target.closest('.cell[data-d]');if(!c)return;e.preventDefault();if(!ML.open){mlCancel();mlOpen(c.dataset.d)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ML.open)mlClose()});
+addEventListener('popstate',()=>{if(ML.open)mlClose(true)});
 function dayClick(d){
   const now=Date.now(),L=S.lastDay;
   if(L.d===d&&now-L.t<450){S.lastDay={d:'',t:0};openDay(d);return}
@@ -1506,6 +1581,8 @@ function dragSrc(e){
   if(ch&&ch.dataset.gid)return {id:'',kind:'move',chip:{gid:ch.dataset.gid,sub:ch.dataset.sub||''}};
   const ci=t.closest('.cell .t[data-tid]');
   if(ci&&S.view==='month')return {id:ci.dataset.tid,kind:'move'};
+  const mi=t.closest('#mlRoot .mlt[data-tid]');
+  if(mi&&S.view==='month')return {id:mi.dataset.tid,kind:'move',imm:true};
   const b=t.closest('.tkbody');if(!b||t.closest('button'))return null;
   const tk=b.closest('.tk');return tk&&tk.dataset.id&&tk.dataset.nodrag!=='1'?{id:tk.dataset.id,kind:'move'}:null;
 }
@@ -1703,7 +1780,7 @@ function dragEnd(commit){
     if(S.moving&&S.moving.id===DR.id&&prop.k==='cell'&&!prop.same&&!prop.bad&&!DR.chip)S.moving=null;
   }
   DR.chip=null;DR.imm=false;
-  S.pending=false;render();
+  S.pending=false;if(ML.open)mlClose(true);render();
   if(hh!==null){const tl=$('#tl');if(tl){const y1=tl.getBoundingClientRect().top+yOfMin(hh*60);if(Math.abs(y1-y0)>1)window.scrollBy(0,y1-y0)}}
 }
 document.addEventListener('mousedown',e=>{
@@ -1799,8 +1876,10 @@ document.addEventListener('click',e=>{
   if(a==='prev'){shiftMonth(-1);return}
   if(a==='next'){shiftMonth(1);return}
   if(a==='today'){const t=todayIL();S.month=t.slice(0,7);S.sel=t;render();return}
-  if(a==='day'){if(S.moving){moveCommit(el.dataset.d);return}S.expand='';dayClick(el.dataset.d);return}
+  if(a==='day'){if(S.moving){moveCommit(el.dataset.d);return}if(ML.swallow){ML.swallow=false;return}S.expand='';openDay(el.dataset.d);return}
   if(a==='open-day'){openDay(S.sel);return}
+  if(a==='ml-close'){mlClose();return}
+  if(a==='ml-day'){const d=el.dataset.d;mlClose(true);openDay(d);return}
   if(a==='back'){goBack();return}
   if(a==='dprev'){stepDay(-1);return}
   if(a==='dtoday'){history.replaceState(history.state,'','#d='+todayIL());S.autoScroll=true;route();return}
