@@ -281,6 +281,18 @@ body.offline .wrap{padding-top:calc(34px + env(safe-area-inset-top))}
 .amsg.a{align-self:flex-end;background:var(--tint);border:1px solid var(--line);border-end-end-radius:6px}
 .amsg.e{align-self:stretch;max-width:none;background:none;border:1px dashed var(--line);color:var(--muted);font-size:14px}
 .amsg.w{color:var(--muted)}
+.asteps{align-self:flex-end;display:flex;flex-direction:column;gap:7px;padding:10px 13px;border-radius:16px;border-end-end-radius:6px;background:var(--tint);border:1px solid var(--line);min-width:62%}
+.astep{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--muted);animation:aIn 260ms cubic-bezier(0.2,0,0,1) both}
+.astep.now{color:var(--ink)}.astep.warn{color:var(--ink)}
+.asic{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;border:1.5px solid var(--line)}
+.astep.done .asic{background:var(--accent-soft);border-color:transparent;color:var(--ink)}
+.astep.now .asic{border-color:var(--line);border-top-color:var(--ink);animation:aSpin 800ms linear infinite}
+.astep.warn .asic{border-color:transparent;background:var(--surface-2)}
+@keyframes aIn{from{opacity:0;transform:translateY(4px)}}
+@keyframes aSpin{to{transform:rotate(360deg)}}
+.alink{font:inherit;font-size:inherit;background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;cursor:pointer}
+.adot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent,currentColor);margin-inline-start:6px;vertical-align:middle}
+.adot[hidden]{display:none}
 .amsg.w i{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin:0 2px;animation:aDot 1s ease-in-out infinite}
 .amsg.w i:nth-child(2){animation-delay:.15s}.amsg.w i:nth-child(3){animation-delay:.3s}
 @keyframes aDot{0%,100%{opacity:.25}50%{opacity:1}}
@@ -290,7 +302,7 @@ body.offline .wrap{padding-top:calc(34px + env(safe-area-inset-top))}
 .aform textarea{flex:1;font:inherit;font-size:16px;min-height:44px;max-height:120px;resize:none;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface-2);color:var(--ink)}
 .aform .pbtn{min-height:44px}
 .apriv{font-size:12.5px;color:var(--faint);margin:0}
-@media(prefers-reduced-motion:reduce){.amsg.w i{animation:none;opacity:.6}}
+@media(prefers-reduced-motion:reduce){.amsg.w i{animation:none;opacity:.6}.astep{animation:none}.astep.now .asic{animation:none;border-top-color:var(--line)}}
 .rchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .rchips .chip{display:inline-flex;align-items:center;gap:2px;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0 4px 0 12px;min-height:36px;font-weight:600}
 .rchips .chip button{border:none;background:none;width:36px;height:36px;color:inherit;font-size:14px}
@@ -802,7 +814,7 @@ const EN={
 'מחיקת משימה':'Delete task','למחוק את':'Delete','מחיקה':'Delete',
 'החודש':'this month','השבוע':'this week','לשבוע הבא':'next week','לחודש הבא':'next month','בסוף החודש':'at the end of the month','בסוף השבוע':'at the end of the week','ב־':'on ',
 'המשימה החוזרת':'The recurring task','הסתיימה ב־':'ended on ','להמשיך אותה':'Continue it','השבוע?':'this week?','החודש?':'this month?','נגמרת':'ends','להמשיך אותה גם':'Continue it also',
-'להמשיך משימה חוזרת?':'Continue recurring task?','כן, להמשיך':'Yes, continue','לא, לסיים':'No, finish','שאל אותי אחר כך':'Ask me later','שאל את הנתונים':'Ask your data','שאל':'Ask','שאלה':'Question','חושב…':'Thinking…','לא עכשיו':'Not now','הבנתי, בוא נתחיל':'Got it, let\'s start','אפשר לשאול כל שאלה על המשימות, ההרגלים והיעדים שלך, למשל «כמה אחוז מהמתיחות ביצעתי בנובמבר?».':'Ask anything about your tasks, habits and goals, for example “What percent of my stretching did I do in November?”.','כדי לענות, השאלה ותקציר של המשימות שלך (שמות, תאריכים וסטטוסים) נשלחים ל-Gemini של Google. במסלול החינמי Google רשאית להשתמש בהם לשיפור השירות. שום דבר לא נשמר אצלנו בשרת.':'To answer, your question and a summary of your tasks (names, dates and statuses) are sent to Google Gemini. On the free tier Google may use them to improve its services. Nothing is stored on our server.','שאל משהו על הנתונים שלך…':'Ask something about your data…','התשובות מ-Gemini של Google, לפי הנתונים במכשיר. כדאי לבדוק מספרים חשובים.':'Answers come from Google Gemini, based on the data on this device. Double-check important numbers.','צריך חיבור לאינטרנט כדי לשאול.':'You need an internet connection to ask.','הבוט עוד לא מחובר: צריך להוסיף מפתח Gemini בהגדרות של Vercel.':'The bot isn\'t connected yet: a Gemini key needs to be added in Vercel settings.','יותר מדי שאלות ברגע. נסה שוב בעוד דקה.':'Too many questions at once. Try again in a minute.','Gemini עמוס כרגע. נסה שוב בעוד כמה שניות.':'Gemini is busy right now. Try again in a few seconds.','הבוט פתוח רק לבעל האפליקציה.':'The bot is only open to the app owner.','לא הצלחתי לקבל תשובה. נסה שוב.':'I couldn\'t get an answer. Try again.','כמה אחוז מהמשימות ביצעתי החודש?':'What percent of my tasks did I do this month?','איזו משימה הכי הרבה פעמים הוחמצה?':'Which task was missed most often?','איך הלכו המתיחות בנובמבר?':'How did stretching go in November?','מה היה היום הכי טוב שלי השבוע?':'What was my best day this week?','איך להמשיך את «{t}»?':'How to continue «{t}»?','המשימה נקבעה לפי תאריכים בחודש. בחודש הבא אותם תאריכים נופלים על ימים אחרים בשבוע.':'This task was set by dates of the month. Next month those dates fall on different weekdays.','אותם ימים בשבוע':'Same weekdays','אותם תאריכים':'Same dates',
+'להמשיך משימה חוזרת?':'Continue recurring task?','כן, להמשיך':'Yes, continue','לא, לסיים':'No, finish','שאל אותי אחר כך':'Ask me later','שאל את הנתונים':'Ask your data','שאל':'Ask','שאלה':'Question','חושב…':'Thinking…','לא עכשיו':'Not now','הבנתי, בוא נתחיל':'Got it, let\'s start','אפשר לשאול כל שאלה על המשימות, ההרגלים והיעדים שלך, למשל «כמה אחוז מהמתיחות ביצעתי בנובמבר?».':'Ask anything about your tasks, habits and goals, for example “What percent of my stretching did I do in November?”.','כדי לענות, השאלה ותקציר של המשימות שלך (שמות, תאריכים וסטטוסים) נשלחים ל-Gemini של Google. במסלול החינמי Google רשאית להשתמש בהם לשיפור השירות. שום דבר לא נשמר אצלנו בשרת.':'To answer, your question and a summary of your tasks (names, dates and statuses) are sent to Google Gemini. On the free tier Google may use them to improve its services. Nothing is stored on our server.','שאל משהו על הנתונים שלך…':'Ask something about your data…','התשובות מ-Gemini של Google, לפי הנתונים במכשיר. כדאי לבדוק מספרים חשובים.':'Answers come from Google Gemini, based on the data on this device. Double-check important numbers.','צריך חיבור לאינטרנט כדי לשאול.':'You need an internet connection to ask.','הבוט עוד לא מחובר: צריך להוסיף מפתח Gemini בהגדרות של Vercel.':'The bot isn\'t connected yet: a Gemini key needs to be added in Vercel settings.','יותר מדי שאלות ברגע. נסה שוב בעוד דקה.':'Too many questions at once. Try again in a minute.','Gemini עמוס כרגע. נסה שוב בעוד כמה שניות.':'Gemini is busy right now. Try again in a few seconds.','קורא את המשימות שלך':'Reading your tasks','מחשב אחוזים והחמצות לכל משימה':'Calculating rates and misses per task','שולח את השאלה ל-Gemini':'Sending the question to Gemini','מנסה מודל אחר של Gemini':'Trying another Gemini model','Gemini קורא את הנתונים':'Gemini is reading the data','המודל הזה עמוס כרגע':'This model is busy right now','כל המודלים עמוסים, מחכה רגע ומנסה שוב':'All models are busy, waiting a moment and retrying','מנסח תשובה':'Writing the answer','אפשר לסגור את החלון. התשובה תחכה לך כאן.':'You can close this window. The answer will wait here.','שיחה חדשה':'New chat','הבוט לא הצליח לענות. פתח את «שאל» לפרטים.':'The bot couldn\'t answer. Open “Ask” for details.','הבוט ענה. פתח את «שאל» כדי לראות.':'The bot answered. Open “Ask” to see it.','הבוט פתוח רק לבעל האפליקציה.':'The bot is only open to the app owner.','לא הצלחתי לקבל תשובה. נסה שוב.':'I couldn\'t get an answer. Try again.','כמה אחוז מהמשימות ביצעתי החודש?':'What percent of my tasks did I do this month?','איזו משימה הכי הרבה פעמים הוחמצה?':'Which task was missed most often?','איך הלכו המתיחות בנובמבר?':'How did stretching go in November?','מה היה היום הכי טוב שלי השבוע?':'What was my best day this week?','איך להמשיך את «{t}»?':'How to continue «{t}»?','המשימה נקבעה לפי תאריכים בחודש. בחודש הבא אותם תאריכים נופלים על ימים אחרים בשבוע.':'This task was set by dates of the month. Next month those dates fall on different weekdays.','אותם ימים בשבוע':'Same weekdays','אותם תאריכים':'Same dates',
 'שם המשימה':'Task name','ל':'For ','אפשרויות נוספות':'More options','הוסף':'Add','משימה חדשה':'New task',
 'פרטים (לא חובה)':'Details (optional)','פרטים':'Details','תאריך':'Date','בחר תאריך':'Choose a date','עד שעה':'Until',
 'השינוי יחול על היום הזה ועל כל הימים הבאים.':'The change applies to this day and all following days.',
@@ -1468,54 +1480,89 @@ function continueSeries(s){
    ושולחת אותו עם השאלה ל-api/ask, שמעביר ל-Gemini. לא נשמר שום דבר בשרת. בלי רשת: הודעה מתאימה */
 const ASK_SUG=['כמה אחוז מהמשימות ביצעתי החודש?','איזו משימה הכי הרבה פעמים הוחמצה?','איך הלכו המתיחות בנובמבר?','מה היה היום הכי טוב שלי השבוע?'];
 const askOk=()=>{try{return localStorage.getItem('cal.askOk')==='1'}catch(e){return false}};
+/* השיחה נשמרת כל עוד האפליקציה פתוחה: אפשר לסגור את החלון בזמן שהבוט עובד ולחזור לתשובה */
+S.ask=S.ask||{msgs:[],busy:false,steps:[],unread:false};
+const askKey=t=>String(t||'').trim().replace(/\s+/g,' ');
+const askMon=mo=>{const [y,m]=mo.split('-');return (LANG==='en'?MONTHS_EN:MONTHS_HE)[+m-1]+' '+y};
 function askCtx(){
-  const today=todayIL(),from=addDays(today,-60),to=addDays(today,14),m0=addDays(today,-130).slice(0,7);
-  const st={},lines=[],gen=[];
+  const today=todayIL(),from=addDays(today,-60),to=addDays(today,14),m0=addDays(today,-130).slice(0,7),mo0=today.slice(0,7),moP=addDays(mo0+'-01',-1).slice(0,7);
+  const st={},lines=[],gen=[],br={};
   S.tasks.forEach(t=>{
     if(t.general){if(!t.done)gen.push('- '+t.title);return}
-    if(!t.date)return;const k=t.status||status(t,today);
-    if(t.date.slice(0,7)>=m0&&t.date<=today&&k!=='moved'){const key=t.title.trim(),mo=t.date.slice(0,7);const o=(st[key]=st[key]||{})[mo]=(st[key]||{})[mo]||{p:0,d:0,x:0};o.p++;if(k==='done')o.d++;else if(k==='missed')o.x++}
+    if(!t.date)return;const k=t.status||status(t,today),key=askKey(t.title),mo=t.date.slice(0,7);
+    if(mo>=m0&&t.date<=today&&k!=='moved'){const o=(st[key]=st[key]||{})[mo]=(st[key]||{})[mo]||{p:0,d:0,x:0};if(k==='done'){o.p++;o.d++}else if(k==='missed'){o.p++;o.x++}}
+    if((mo===mo0||mo===moP)&&k!=='moved'){const o=(br[mo]=br[mo]||{})[key]=(br[mo]||{})[key]||{all:0,d:0,x:0,open:0,fut:0};o.all++;if(k==='done')o.d++;else if(k==='missed')o.x++;else if(t.date>today)o.fut++;else o.open++}
     if(t.date>=from&&t.date<=to)lines.push([t.date,(t.time||'')+(t.endTime?'-'+t.endTime:''),t.title+(t.seriesId?' (חוזרת)':''),k]);
   });
   lines.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]<b[1]?-1:1);
-  const sl=Object.keys(st).sort().map(k=>k+' | '+Object.keys(st[k]).sort().map(mo=>{const o=st[k][mo];return mo+': '+o.d+'/'+o.p+(o.x?' (הוחמצו '+o.x+')':'')}).join(' ; '));
-  const tot={},mo0=today.slice(0,7),day={};let mp=0,md=0;
+  const pc=(a,b)=>b?Math.round(a/b*100)+'%':'-';
+  const sl=Object.keys(st).sort().map(k=>k+' | '+Object.keys(st[k]).sort().map(mo=>{const o=st[k][mo];return askMon(mo)+': בוצעו '+o.d+', הוחמצו '+o.x}).join(' ; '));
+  const tot={},day={};let mp=0,md=0;
   Object.keys(st).forEach(k=>Object.keys(st[k]).forEach(mo=>{const o=st[k][mo],t=tot[k]=tot[k]||{p:0,d:0,x:0};t.p+=o.p;t.d+=o.d;t.x+=o.x;if(mo===mo0){mp+=o.p;md+=o.d}}));
-  lines.forEach(l=>{if(l[0]>today||l[0]<addDays(today,-13)||l[3]==='moved')return;const o=day[l[0]]=day[l[0]]||{p:0,d:0};o.p++;if(l[3]==='done')o.d++});
-  const pc=(a,b)=>b?Math.round(a/b*100)+'%':'-',tk=Object.keys(tot);
-  const byX=tk.filter(k=>tot[k].x).sort((a,b)=>tot[b].x-tot[a].x).slice(0,5).map(k=>'- '+k+': הוחמצה '+tot[k].x+' מתוך '+tot[k].p+' ('+pc(tot[k].x,tot[k].p)+')');
-  const byP=tk.filter(k=>tot[k].p>=2&&tot[k].x).sort((a,b)=>tot[b].x/tot[b].p-tot[a].x/tot[a].p).slice(0,5).map(k=>'- '+k+': '+pc(tot[k].x,tot[k].p)+' החמצה ('+tot[k].x+'/'+tot[k].p+')');
-  const best=tk.filter(k=>tot[k].p>=2).sort((a,b)=>tot[b].d/tot[b].p-tot[a].d/tot[a].p).slice(0,5).map(k=>'- '+k+': '+pc(tot[k].d,tot[k].p)+' ביצוע ('+tot[k].d+'/'+tot[k].p+')');
-  const dl=Object.keys(day).sort().map(d=>'- '+dm(d)+' ('+DOWN[dowOf(d)]+'): '+day[d].d+'/'+day[d].p);
-  const sum='[summary: מחושב מראש באפליקציה, מדויק. להשתמש בו קודם]\nהחודש ('+mo0+'): בוצעו '+md+' מתוך '+mp+' ('+pc(md,mp)+')\nהכי הרבה החמצות (כמות):\n'+(byX.join('\n')||'- אין')+'\nהכי הרבה החמצות (אחוז, משימות עם 2+ פעמים):\n'+(byP.join('\n')||'- אין')+'\nהכי טוב (אחוז ביצוע, 2+ פעמים):\n'+(best.join('\n')||'- אין')+'\n14 ימים אחרונים, בוצעו/מתוכננות ביום:\n'+dl.join('\n');
-  const gl=gActive().map(g=>{try{const x=goalStats(g,pStart(g.period,today),today);return '- '+g.title+': '+x.done+'/'+x.target+' ('+(g.period==='week'?'שבועי':'חודשי')+')'}catch(e){return '- '+g.title}});
-  return 'היום: '+today+' ('+DOWN[dowOf(today)]+')\n\n'+sum+'\n\n[stats: לכל משימה, לפי חודש: בוצעו/מתוכננות, עד היום כולל]\n'+sl.join('\n')+
+  lines.forEach(l=>{if(l[0]>today||l[0]<addDays(today,-13)||l[3]==='moved'||l[3]==='open')return;const o=day[l[0]]=day[l[0]]||{p:0,d:0};if(l[3]==='done'){o.p++;o.d++}else if(l[3]==='missed')o.p++});
+  const tk=Object.keys(tot);
+  const byX=tk.filter(k=>tot[k].x).sort((a,b)=>tot[b].x-tot[a].x).slice(0,5).map(k=>'- '+k+': הוחמצה '+tot[k].x+' פעמים מתוך '+tot[k].p+' ('+pc(tot[k].x,tot[k].p)+')');
+  const byP=tk.filter(k=>tot[k].p>=2&&tot[k].x).sort((a,b)=>tot[b].x/tot[b].p-tot[a].x/tot[a].p).slice(0,5).map(k=>'- '+k+': '+pc(tot[k].x,tot[k].p)+' החמצה ('+tot[k].x+' מתוך '+tot[k].p+')');
+  const best=tk.filter(k=>tot[k].p>=2).sort((a,b)=>tot[b].d/tot[b].p-tot[a].d/tot[a].p).slice(0,5).map(k=>'- '+k+': '+pc(tot[k].d,tot[k].p)+' ביצוע ('+tot[k].d+' מתוך '+tot[k].p+')');
+  const dl=Object.keys(day).sort().map(d=>'- '+dm(d)+' ('+DOWN[dowOf(d)]+'): בוצעו '+day[d].d+' מתוך '+day[d].p);
+  const brl=mo=>{const o=br[mo]||{};return Object.keys(o).sort((a,b)=>o[b].all-o[a].all).slice(0,40).map(k=>{const x=o[k],cnt=x.d+x.x;return '- '+k+': '+x.all+' פעמים בלוח בחודש. בוצעו '+x.d+', הוחמצו '+x.x+(x.open?', פתוחות היום '+x.open:'')+(x.fut?', עוד לא הגיעו '+x.fut:'')+'. אחוז ביצוע עד היום: '+(cnt?x.d+' מתוך '+cnt+' = '+pc(x.d,cnt):'אין עדיין')}).join('\n')||'- אין'};
+  const sum='[summary: מחושב מראש באפליקציה ומדויק. להשתמש בו קודם]\n'+
+    'הגדרות: "אחוז ביצוע" = בוצעו ÷ (בוצעו + הוחמצו), רק עד היום. משימות שעוד לא הגיעו, ומשימות של היום שעוד פתוחות, לא נספרות. משימה שהועברה ליום אחר נספרת רק ביום החדש.\n'+
+    askMon(mo0)+' (החודש, עד היום): בוצעו '+md+' מתוך '+mp+' ('+pc(md,mp)+')\n'+
+    'הכי הרבה החמצות (כמות, 4 חודשים):\n'+(byX.join('\n')||'- אין')+'\nהכי הרבה החמצות (אחוז, משימות עם 2+ פעמים):\n'+(byP.join('\n')||'- אין')+'\nהכי טוב (אחוז ביצוע, 2+ פעמים):\n'+(best.join('\n')||'- אין')+
+    '\n\n[breakdown: פירוט לכל משימה, '+askMon(mo0)+']\n'+brl(mo0)+'\n\n[breakdown: פירוט לכל משימה, '+askMon(moP)+']\n'+brl(moP)+
+    '\n\n14 ימים אחרונים:\n'+dl.join('\n');
+  const gl=gActive().map(g=>{try{const x=goalStats(g,pStart(g.period,today),today);return '- '+g.title+': '+x.done+' מתוך '+x.target+' ('+(g.period==='week'?'שבועי':'חודשי')+')'}catch(e){return '- '+g.title}});
+  return {n:Object.keys(br[mo0]||{}).length,ctx:'היום: '+today+' ('+DOWN[dowOf(today)]+')\n\n'+sum+'\n\n[stats: לכל משימה לפי חודש, עד היום]\n'+sl.join('\n')+
     '\n\n[tasks: '+from+' עד '+to+' | תאריך | שעה | משימה | סטטוס]\n'+lines.map(l=>l.join(' | ')).join('\n')+
-    '\n\n[general: משימות כלליות פתוחות בלי תאריך]\n'+gen.join('\n')+'\n\n[goals: יעדים בתקופה הנוכחית]\n'+gl.join('\n');
+    '\n\n[general: משימות כלליות פתוחות בלי תאריך]\n'+gen.join('\n')+'\n\n[goals: יעדים בתקופה הנוכחית]\n'+gl.join('\n')};
+}
+function askStepsHtml(st){
+  return '<div class="asteps" role="status" aria-live="polite">'+st.map(x=>'<div class="astep '+x.s+'"><span class="asic" aria-hidden="true">'+(x.s==='done'?'✓':x.s==='warn'?'!':'')+'</span><span>'+esc(x.t)+'</span></div>').join('')+'</div>';
 }
 function askHtml(m){
   if(!askOk())return sheet(_('שאל את הנתונים'),'<div class="asheet"><p class="note">'+_('אפשר לשאול כל שאלה על המשימות, ההרגלים והיעדים שלך, למשל «כמה אחוז מהמתיחות ביצעתי בנובמבר?».')+'</p><p class="note">'+_('כדי לענות, השאלה ותקציר של המשימות שלך (שמות, תאריכים וסטטוסים) נשלחים ל-Gemini של Google. במסלול החינמי Google רשאית להשתמש בהם לשיפור השירות. שום דבר לא נשמר אצלנו בשרת.')+'</p><div class="mfoot"><button type="button" class="gbtn" data-act="mclose">'+_('לא עכשיו')+'</button><button type="button" class="pbtn" data-act="ask-ok">'+_('הבנתי, בוא נתחיל')+'</button></div></div>');
-  const fm=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-  const msgs=m.msgs.map(x=>'<div class="amsg '+x.r+'">'+(x.r==='a'?fm(x.t):esc(x.t))+'</div>').join('')+(m.busy?'<div class="amsg a w" aria-label="'+_('חושב…')+'"><i></i><i></i><i></i></div>':'');
-  return sheet(_('שאל את הנתונים'),'<div class="asheet">'+(m.msgs.length?'<div class="amsgs" id="amsgs" aria-live="polite">'+msgs+'</div>':'<div class="asug">'+ASK_SUG.map(q=>'<button type="button" data-act="ask-sug" data-q="'+esc(_(q))+'">'+esc(_(q))+'</button>').join('')+'</div>')+
-    '<form class="aform" id="ask_form"><textarea id="ask_in" rows="1" maxlength="600" placeholder="'+_('שאל משהו על הנתונים שלך…')+'" aria-label="'+_('שאלה')+'"></textarea><button type="submit" class="pbtn"'+(m.busy?' disabled':'')+'>'+_('שאל')+'</button></form><p class="apriv">'+_('התשובות מ-Gemini של Google, לפי הנתונים במכשיר. כדאי לבדוק מספרים חשובים.')+'</p></div>');
+  const A=S.ask,fm=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  const msgs=A.msgs.map(x=>'<div class="amsg '+x.r+'">'+(x.r==='a'?fm(x.t):esc(x.t))+'</div>').join('')+(A.busy?askStepsHtml(A.steps):'');
+  return sheet(_('שאל את הנתונים'),'<div class="asheet">'+(A.msgs.length?'<div class="amsgs" id="amsgs">'+msgs+'</div>':'<div class="asug">'+ASK_SUG.map(q=>'<button type="button" data-act="ask-sug" data-q="'+esc(_(q))+'">'+esc(_(q))+'</button>').join('')+'</div>')+
+    (A.busy?'<p class="apriv">'+_('אפשר לסגור את החלון. התשובה תחכה לך כאן.')+'</p>':'')+
+    '<form class="aform" id="ask_form"><textarea id="ask_in" rows="1" maxlength="600" placeholder="'+_('שאל משהו על הנתונים שלך…')+'" aria-label="'+_('שאלה')+'"></textarea><button type="submit" class="pbtn"'+(A.busy?' disabled':'')+'>'+_('שאל')+'</button></form>'+
+    '<p class="apriv">'+_('התשובות מ-Gemini של Google, לפי הנתונים במכשיר. כדאי לבדוק מספרים חשובים.')+(A.msgs.length&&!A.busy?' <button type="button" class="alink" data-act="ask-new">'+_('שיחה חדשה')+'</button>':'')+'</p></div>');
 }
-function askAfter(){const b=$('#amsgs');if(b)b.scrollTop=b.scrollHeight;const i=$('#ask_in');if(i&&!S.modal.busy&&matchMedia('(pointer:fine)').matches)i.focus()}
+function askAfter(){const b=$('#amsgs');if(b)b.scrollTop=b.scrollHeight;const i=$('#ask_in');if(i&&!S.ask.busy&&matchMedia('(pointer:fine)').matches)i.focus()}
+const askOpen=()=>S.modal&&S.modal.type==='ask';
+function askRefresh(){if(askOpen()){renderModal();askAfter()}const d=$('#askDot');if(d)d.hidden=!S.ask.unread}
+function askStep(t,s){const st=S.ask.steps,last=st[st.length-1];if(last&&last.s==='now')last.s='done';st.push({t,s:s||'now'});askRefresh()}
 async function askSend(q){
-  const m=S.modal;if(!m||m.type!=='ask'||m.busy)return;q=String(q||'').trim();if(!q)return;
-  const hist=m.msgs.filter(x=>x.r==='u'||x.r==='a').slice(-8);
-  m.msgs.push({r:'u',t:q});m.busy=true;renderModal();askAfter();
+  const A=S.ask;if(A.busy)return;q=String(q||'').trim();if(!q)return;
+  const hist=A.msgs.filter(x=>x.r==='u'||x.r==='a').slice(-8);
+  A.msgs.push({r:'u',t:q});A.busy=true;A.steps=[];A.unread=false;askRefresh();
   let t='',err=false;
   if(!navigator.onLine){t=_('צריך חיבור לאינטרנט כדי לשאול.');err=true}
   else try{
+    askStep(_('קורא את המשימות שלך'));
+    const c=askCtx();
+    askStep(_('מחשב אחוזים והחמצות לכל משימה')+(c.n?' ('+c.n+')':''));
     const tok=await S.idToken();
-    const r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json','authorization':'Bearer '+tok},body:JSON.stringify({q,ctx:askCtx(),lang:LANG,hist}),signal:AbortSignal.timeout?AbortSignal.timeout(50000):undefined});
-    const j=await r.json().catch(()=>({}));
-    if(r.ok&&j.answer)t=j.answer;
+    askStep(_('שולח את השאלה ל-Gemini'));
+    const r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json','authorization':'Bearer '+tok},body:JSON.stringify({q,ctx:c.ctx,lang:LANG,hist,stream:1}),signal:AbortSignal.timeout?AbortSignal.timeout(60000):undefined});
+    let j={};
+    if(r.ok&&r.body&&(r.headers.get('content-type')||'').includes('ndjson')){
+      const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+      for(;;){const {done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+        while((i=buf.indexOf('\n'))>=0){const ln=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!ln)continue;let o;try{o=JSON.parse(ln)}catch(e){continue}
+          if(o.s==='try')askStep(o.i?_('מנסה מודל אחר של Gemini'):_('Gemini קורא את הנתונים'));
+          else if(o.s==='busy')askStep(_('המודל הזה עמוס כרגע'),'warn');
+          else if(o.s==='wait')askStep(_('כל המודלים עמוסים, מחכה רגע ומנסה שוב'),'warn');
+          else if(o.s==='write')askStep(_('מנסח תשובה'));
+          else j=o}}
+    }else j=await r.json().catch(()=>({}));
+    if(j.answer)t=j.answer;
     else{err=true;t=j.error==='not_configured'?_('הבוט עוד לא מחובר: צריך להוסיף מפתח Gemini בהגדרות של Vercel.'):j.error==='busy'?_('Gemini עמוס כרגע. נסה שוב בעוד כמה שניות.'):j.error==='rate_limited'?_('יותר מדי שאלות ברגע. נסה שוב בעוד דקה.'):j.error==='forbidden'?_('הבוט פתוח רק לבעל האפליקציה.'):_('לא הצלחתי לקבל תשובה. נסה שוב.')+(j.status?' ('+j.status+')':'')}
   }catch(e){err=true;t=_('לא הצלחתי לקבל תשובה. נסה שוב.')}
-  if(S.modal!==m)return;
-  m.busy=false;m.msgs.push({r:err?'e':'a',t});renderModal();askAfter();
+  A.busy=false;A.steps=[];A.msgs.push({r:err?'e':'a',t});
+  if(!askOpen()){A.unread=true;toast(err?_('הבוט לא הצליח לענות. פתח את «שאל» לפרטים.'):_('הבוט ענה. פתח את «שאל» כדי לראות.'))}
+  askRefresh();
 }
 /* "שאל אותי אחר כך": לא שואלים שוב על אותן סדרות עד מחר, גם אחרי רענון (נשמר במכשיר) */
 function contLater(){try{const o=JSON.parse(localStorage.getItem('cal.contLater')||'{}');return o.d===todayIL()?o.ids||[]:[]}catch(e){return []}}
@@ -2015,7 +2062,8 @@ document.addEventListener('click',e=>{
   if(a==='menu'){if(S.pop&&S.pop.id===id){closePop();return}openPop(id,el);return}
   if(a==='mbg'){if(e.target===el)closeModal();return}
   if(a==='mclose'){closeModal();return}
-  if(a==='ask-open'){modal({type:'ask',msgs:[],busy:false});askAfter();return}
+  if(a==='ask-open'){S.ask.unread=false;modal({type:'ask'});askRefresh();return}
+  if(a==='ask-new'){if(!S.ask.busy){S.ask.msgs=[];renderModal();askAfter()}return}
   if(a==='ask-ok'){try{localStorage.setItem('cal.askOk','1')}catch(e){}renderModal();askAfter();return}
   if(a==='ask-sug'){askSend(el.dataset.q);return}
   if(a==='prev'){shiftMonth(-1);return}
@@ -2332,7 +2380,7 @@ function goalsScreenHtml(){
   return h;
 }
 function renderGoals(){
-  return '<div class="wrap gls"><div class="dtop"><h1 class="vh1">'+_('יעדים')+'</h1><button type="button" class="gbtn sm" data-act="ask-open">✦ '+_('שאל')+'</button><button type="button" class="pbtn sm" data-act="g-new">＋ '+_('יעד חדש')+'</button>'+gearBtn()+'</div>'+(S.loaded.g?goalsScreenHtml():('<div class="loading">'+_('טוען…')+'</div>'))+'</div>';
+  return '<div class="wrap gls"><div class="dtop"><h1 class="vh1">'+_('יעדים')+'</h1><button type="button" class="gbtn sm" data-act="ask-open">✦ '+_('שאל')+'<i class="adot" id="askDot"'+(S.ask&&S.ask.unread?'':' hidden')+'></i></button><button type="button" class="pbtn sm" data-act="g-new">＋ '+_('יעד חדש')+'</button>'+gearBtn()+'</div>'+(S.loaded.g?goalsScreenHtml():('<div class="loading">'+_('טוען…')+'</div>'))+'</div>';
 }
 /* מסך יום: שני החלקים התחתונים (משימות כלליות ויעדים) נפתחים וסוגרים בכותרת, בנפרד */
 const secOpen=k=>!!S.dayUI[k];
