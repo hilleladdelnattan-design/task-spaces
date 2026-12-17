@@ -55,7 +55,7 @@ module.exports = async (req, res) => {
   contents.push({ role: 'user', parts: [{ text: q }] });
 
   /* מודלים לפי הרשימה של Google (17/12): אם הראשון נכשל (לא קיים / עמוס), מנסים את הבא */
-  const models = (process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : []).concat(['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite']);
+  const models = (process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : []).concat(['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.6-flash']);
   const body = JSON.stringify({
     systemInstruction: { parts: [{ text: b.lang === 'en' ? SYS_EN : SYS_HE }] },
     contents,
@@ -64,20 +64,24 @@ module.exports = async (req, res) => {
   let r = null, j = null;
   /* במסלול החינמי Google מחזירה לפעמים 503 (עומס): עוברים למודל הבא, ואם כולם עמוסים מנסים סבב נוסף אחרי הפסקה קצרה */
   const tries = models.concat(models.slice(0, 2));
+  /* לכל ניסיון עד 15 שניות, ולכל השאלה עד 40 שניות: מודל שנתקע לא משאיר את המשתמש לחכות */
+  const t0 = Date.now();
   for (let i = 0; i < tries.length; i++) {
     const model = tries[i];
+    const left = 40000 - (Date.now() - t0);
+    if (left < 3000) { console.error('ask: out of time'); break; }
     if (i === models.length) await new Promise((ok) => setTimeout(ok, 1500));
     try {
       r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
-        method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body,
+        method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body, signal: AbortSignal.timeout(Math.min(15000, left)),
       });
       j = await r.json().catch(() => null);
-    } catch (e) { r = null; j = null; console.error('ask: unreachable', model); continue; }
+    } catch (e) { r = null; j = null; console.error('ask: failed', model, e && e.name); continue; }
     if (r.ok && j) break;
     console.error('ask: upstream', model, r.status, j && j.error ? String(j.error.message).slice(0, 300) : '');
     if (r.status === 401 || r.status === 403) break;
   }
-  if (!r) return send(res, 502, { error: 'upstream_unreachable' }, cpu0);
+  if (!r) return send(res, 429, { error: 'busy' }, cpu0);
   if (r.status === 429 || r.status === 503) return send(res, 429, { error: 'busy' }, cpu0);
   if (!r.ok || !j) return send(res, 502, { error: 'upstream', status: r.status }, cpu0);
   const parts = (((j.candidates || [])[0] || {}).content || {}).parts || [];

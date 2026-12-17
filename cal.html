@@ -1500,7 +1500,7 @@ async function askSend(q){
   if(!navigator.onLine){t=_('צריך חיבור לאינטרנט כדי לשאול.');err=true}
   else try{
     const tok=await S.idToken();
-    const r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json','authorization':'Bearer '+tok},body:JSON.stringify({q,ctx:askCtx(),lang:LANG,hist})});
+    const r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json','authorization':'Bearer '+tok},body:JSON.stringify({q,ctx:askCtx(),lang:LANG,hist}),signal:AbortSignal.timeout?AbortSignal.timeout(50000):undefined});
     const j=await r.json().catch(()=>({}));
     if(r.ok&&j.answer)t=j.answer;
     else{err=true;t=j.error==='not_configured'?_('הבוט עוד לא מחובר: צריך להוסיף מפתח Gemini בהגדרות של Vercel.'):j.error==='busy'?_('Gemini עמוס כרגע. נסה שוב בעוד כמה שניות.'):j.error==='rate_limited'?_('יותר מדי שאלות ברגע. נסה שוב בעוד דקה.'):j.error==='forbidden'?_('הבוט פתוח רק לבעל האפליקציה.'):_('לא הצלחתי לקבל תשובה. נסה שוב.')+(j.status?' ('+j.status+')':'')}
