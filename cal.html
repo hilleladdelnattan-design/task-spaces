@@ -299,6 +299,7 @@ body.offline .wrap{padding-top:calc(34px + env(safe-area-inset-top))}
 .acmarks{display:flex;gap:3px;flex:none}
 .am{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-style:normal;font-weight:700}
 .am.ok{background:var(--accent-soft);color:var(--ink)}.am.no{background:transparent;border:1.5px solid var(--accent);color:var(--accent)}.am.fu{border:1.5px dashed var(--line)}
+.acmore{align-self:flex-start;text-decoration:none;color:var(--accent)}.accnt{font-size:12px;color:var(--muted);margin-inline-end:4px;align-self:center}
 .acmore,.acfoot{font-size:13px;color:var(--muted)}.acfoot b{color:var(--ink)}
 .acdays{display:flex;flex-wrap:wrap;gap:6px}.acd{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);animation:aIn 240ms cubic-bezier(0.2,0,0,1) both;animation-delay:calc(var(--i) * 20ms)}
 .acchart{display:flex;align-items:flex-end;gap:4px;height:76px}.acc{flex:1;position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
@@ -1549,7 +1550,7 @@ function askRange(per){
   const s0=pStart('week',today);return [s0,addDays(s0,6),_('השבוע')];
 }
 const askMark=k=>k==='done'?'<i class="am ok" title="'+_('בוצעה')+'">✓</i>':k==='missed'?'<i class="am no" title="'+_('הוחמצה')+'">✕</i>':'<i class="am fu" title="'+_('עוד לא')+'"></i>';
-function askCard(sh){
+function askCard(sh,mi){
   try{
     const today=todayIL(),type=(sh.type||'list').toLowerCase();
     const items=(a,b,name)=>S.tasks.filter(t=>!t.general&&t.date&&t.date>=a&&t.date<=b&&!t.movedTo&&(!name||askKey(t.title)===askKey(name))).map(t=>({t,k:t.status||status(t,today)})).sort((x,y)=>x.t.date<y.t.date?-1:x.t.date>y.t.date?1:0);
@@ -1572,8 +1573,9 @@ function askCard(sh){
     if(!arr.length)return '';
     const g={},order=[];arr.forEach(x=>{const k=askKey(x.t.title);if(!g[k]){g[k]=[];order.push(k)}g[k].push(x)});
     order.sort((p,q)=>{const m=k=>g[k].some(x=>x.k==='missed')?0:1;return m(p)-m(q)});
-    const done=arr.filter(x=>x.k==='done').length,cnt=arr.filter(x=>x.k==='done'||x.k==='missed').length,MAX=10;
-    return '<div class="acard">'+head(lab,done,cnt)+'<div class="aclist">'+order.slice(0,MAX).map((k,i)=>{const xs=g[k],miss=xs.some(x=>x.k==='missed');return '<div class="acrow'+(miss?' miss':'')+'" style="--i:'+i+'"><span class="acname">'+esc(xs[0].t.title)+'</span><span class="acmarks">'+xs.slice(-8).map(x=>askMark(x.k)).join('')+'</span></div>'}).join('')+(order.length>MAX?'<div class="acmore">+'+(order.length-MAX)+' '+_('עוד')+'</div>':'')+'</div>'+bestDay(arr)+'</div>';
+    const done=arr.filter(x=>x.k==='done').length,cnt=arr.filter(x=>x.k==='done'||x.k==='missed').length,MAX=sh.all?999:10;
+    const marks=xs=>{const past=xs.filter(x=>x.k==='done'||x.k==='missed'),d=past.filter(x=>x.k==='done').length;if(!past.length)return xs.slice(0,3).map(x=>askMark(x.k)).join('');return (past.length>8?'<span class="accnt ltr">'+d+'/'+past.length+'</span>':'')+past.slice(-8).map(x=>askMark(x.k)).join('')};
+    return '<div class="acard">'+head(lab,done,cnt)+'<div class="aclist">'+order.slice(0,MAX).map((k,i)=>{const xs=g[k],miss=xs.some(x=>x.k==='missed');return '<div class="acrow'+(miss?' miss':'')+'" style="--i:'+i+'"><span class="acname">'+esc(xs[0].t.title)+'</span><span class="acmarks">'+marks(xs)+'</span></div>'}).join('')+(order.length>MAX?'<button type="button" class="acmore alink" data-act="ask-more" data-i="'+mi+'">+'+(order.length-MAX)+' '+_('עוד')+'</button>':'')+'</div>'+bestDay(arr)+'</div>';
   }catch(e){console.error('askCard',e);return ''}
 }
 function askStepsHtml(st){
@@ -1582,7 +1584,7 @@ function askStepsHtml(st){
 function askHtml(m){
   if(!askOk())return sheet(_('שאל את הנתונים'),'<div class="asheet"><p class="note">'+_('אפשר לשאול כל שאלה על המשימות, ההרגלים והיעדים שלך, למשל «כמה אחוז מהמתיחות ביצעתי בנובמבר?».')+'</p><p class="note">'+_('כדי לענות, השאלה ותקציר של המשימות שלך (שמות, תאריכים וסטטוסים) נשלחים ל-Gemini של Google. במסלול החינמי Google רשאית להשתמש בהם לשיפור השירות. שום דבר לא נשמר אצלנו בשרת.')+'</p><div class="mfoot"><button type="button" class="gbtn" data-act="mclose">'+_('לא עכשיו')+'</button><button type="button" class="pbtn" data-act="ask-ok">'+_('הבנתי, בוא נתחיל')+'</button></div></div>');
   const A=S.ask,fm=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
-  const msgs=A.msgs.map(x=>'<div class="amsg '+x.r+'">'+(x.r==='a'?fm(x.t):esc(x.t))+'</div>'+(x.show?askCard(x.show):'')).join('')+(A.busy?askStepsHtml(A.steps):'');
+  const msgs=A.msgs.map((x,i)=>'<div class="amsg '+x.r+'">'+(x.r==='a'?fm(x.t):esc(x.t))+'</div>'+(x.show?askCard(x.show,i):'')).join('')+(A.busy?askStepsHtml(A.steps):'');
   return sheet(_('שאל את הנתונים'),'<div class="asheet">'+(A.msgs.length?'<div class="amsgs" id="amsgs">'+msgs+'</div>':'<div class="asug">'+ASK_SUG.map(q=>'<button type="button" data-act="ask-sug" data-q="'+esc(_(q))+'">'+esc(_(q))+'</button>').join('')+'</div>')+
     (A.busy?'<p class="apriv">'+_('אפשר לסגור את החלון. התשובה תחכה לך כאן.')+'</p>':'')+
     '<form class="aform" id="ask_form"><textarea id="ask_in" rows="1" maxlength="600" placeholder="'+_('שאל משהו על הנתונים שלך…')+'" aria-label="'+_('שאלה')+'"></textarea><button type="submit" class="pbtn"'+(A.busy?' disabled':'')+'>'+_('שאל')+'</button></form>'+
@@ -2122,6 +2124,7 @@ document.addEventListener('click',e=>{
   if(a==='mbg'){if(e.target===el)closeModal();return}
   if(a==='mclose'){closeModal();return}
   if(a==='ask-open'){S.ask.unread=false;modal({type:'ask'});askRefresh();return}
+  if(a==='ask-more'){const x=S.ask.msgs[+el.dataset.i];if(x&&x.show){x.show.all=true;const b=$('#amsgs'),y=b?b.scrollTop:0;renderModal();const b2=$('#amsgs');if(b2)b2.scrollTop=y}return}
   if(a==='ask-new'){if(!S.ask.busy){S.ask.msgs=[];renderModal();askAfter()}return}
   if(a==='ask-ok'){try{localStorage.setItem('cal.askOk','1')}catch(e){}renderModal();askAfter();return}
   if(a==='ask-sug'){askSend(el.dataset.q);return}
