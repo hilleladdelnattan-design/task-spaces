@@ -1503,7 +1503,7 @@ async function askSend(q){
     const r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json','authorization':'Bearer '+tok},body:JSON.stringify({q,ctx:askCtx(),lang:LANG,hist})});
     const j=await r.json().catch(()=>({}));
     if(r.ok&&j.answer)t=j.answer;
-    else{err=true;t=j.error==='not_configured'?_('הבוט עוד לא מחובר: צריך להוסיף מפתח Gemini בהגדרות של Vercel.'):(j.error==='rate_limited'||j.error==='busy')?_('יותר מדי שאלות ברגע. נסה שוב בעוד דקה.'):j.error==='forbidden'?_('הבוט פתוח רק לבעל האפליקציה.'):_('לא הצלחתי לקבל תשובה. נסה שוב.')}
+    else{err=true;t=j.error==='not_configured'?_('הבוט עוד לא מחובר: צריך להוסיף מפתח Gemini בהגדרות של Vercel.'):(j.error==='rate_limited'||j.error==='busy')?_('יותר מדי שאלות ברגע. נסה שוב בעוד דקה.'):j.error==='forbidden'?_('הבוט פתוח רק לבעל האפליקציה.'):_('לא הצלחתי לקבל תשובה. נסה שוב.')+(j.status?' ('+j.status+')':'')}
   }catch(e){err=true;t=_('לא הצלחתי לקבל תשובה. נסה שוב.')}
   if(S.modal!==m)return;
   m.busy=false;m.msgs.push({r:err?'e':'a',t});renderModal();askAfter();
