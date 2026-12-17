@@ -55,14 +55,18 @@ module.exports = async (req, res) => {
   contents.push({ role: 'user', parts: [{ text: q }] });
 
   /* מודלים לפי הרשימה של Google (17/12): אם הראשון נכשל (לא קיים / עמוס), מנסים את הבא */
-  const models = (process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : []).concat(['gemini-3.8-flash', 'gemini-3.5-flash-lite']);
+  const models = (process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : []).concat(['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite']);
   const body = JSON.stringify({
     systemInstruction: { parts: [{ text: b.lang === 'en' ? SYS_EN : SYS_HE }] },
     contents,
     generationConfig: { temperature: 0.2, maxOutputTokens: 700 },
   });
   let r = null, j = null;
-  for (const model of models) {
+  /* במסלול החינמי Google מחזירה לפעמים 503 (עומס): עוברים למודל הבא, ואם כולם עמוסים מנסים סבב נוסף אחרי הפסקה קצרה */
+  const tries = models.concat(models.slice(0, 2));
+  for (let i = 0; i < tries.length; i++) {
+    const model = tries[i];
+    if (i === models.length) await new Promise((ok) => setTimeout(ok, 1500));
     try {
       r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
         method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body,
@@ -74,7 +78,7 @@ module.exports = async (req, res) => {
     if (r.status === 401 || r.status === 403) break;
   }
   if (!r) return send(res, 502, { error: 'upstream_unreachable' }, cpu0);
-  if (r.status === 429) return send(res, 429, { error: 'busy' }, cpu0);
+  if (r.status === 429 || r.status === 503) return send(res, 429, { error: 'busy' }, cpu0);
   if (!r.ok || !j) return send(res, 502, { error: 'upstream', status: r.status }, cpu0);
   const parts = (((j.candidates || [])[0] || {}).content || {}).parts || [];
   const answer = parts.map((p) => (typeof p.text === 'string' && !p.thought ? p.text : '')).join('').trim();
