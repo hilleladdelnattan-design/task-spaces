@@ -1479,8 +1479,17 @@ function askCtx(){
   });
   lines.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:a[1]<b[1]?-1:1);
   const sl=Object.keys(st).sort().map(k=>k+' | '+Object.keys(st[k]).sort().map(mo=>{const o=st[k][mo];return mo+': '+o.d+'/'+o.p+(o.x?' (הוחמצו '+o.x+')':'')}).join(' ; '));
+  const tot={},mo0=today.slice(0,7),day={};let mp=0,md=0;
+  Object.keys(st).forEach(k=>Object.keys(st[k]).forEach(mo=>{const o=st[k][mo],t=tot[k]=tot[k]||{p:0,d:0,x:0};t.p+=o.p;t.d+=o.d;t.x+=o.x;if(mo===mo0){mp+=o.p;md+=o.d}}));
+  lines.forEach(l=>{if(l[0]>today||l[0]<addDays(today,-13)||l[3]==='moved')return;const o=day[l[0]]=day[l[0]]||{p:0,d:0};o.p++;if(l[3]==='done')o.d++});
+  const pc=(a,b)=>b?Math.round(a/b*100)+'%':'-',tk=Object.keys(tot);
+  const byX=tk.filter(k=>tot[k].x).sort((a,b)=>tot[b].x-tot[a].x).slice(0,5).map(k=>'- '+k+': הוחמצה '+tot[k].x+' מתוך '+tot[k].p+' ('+pc(tot[k].x,tot[k].p)+')');
+  const byP=tk.filter(k=>tot[k].p>=2&&tot[k].x).sort((a,b)=>tot[b].x/tot[b].p-tot[a].x/tot[a].p).slice(0,5).map(k=>'- '+k+': '+pc(tot[k].x,tot[k].p)+' החמצה ('+tot[k].x+'/'+tot[k].p+')');
+  const best=tk.filter(k=>tot[k].p>=2).sort((a,b)=>tot[b].d/tot[b].p-tot[a].d/tot[a].p).slice(0,5).map(k=>'- '+k+': '+pc(tot[k].d,tot[k].p)+' ביצוע ('+tot[k].d+'/'+tot[k].p+')');
+  const dl=Object.keys(day).sort().map(d=>'- '+dm(d)+' ('+DOWN[dowOf(d)]+'): '+day[d].d+'/'+day[d].p);
+  const sum='[summary: מחושב מראש באפליקציה, מדויק. להשתמש בו קודם]\nהחודש ('+mo0+'): בוצעו '+md+' מתוך '+mp+' ('+pc(md,mp)+')\nהכי הרבה החמצות (כמות):\n'+(byX.join('\n')||'- אין')+'\nהכי הרבה החמצות (אחוז, משימות עם 2+ פעמים):\n'+(byP.join('\n')||'- אין')+'\nהכי טוב (אחוז ביצוע, 2+ פעמים):\n'+(best.join('\n')||'- אין')+'\n14 ימים אחרונים, בוצעו/מתוכננות ביום:\n'+dl.join('\n');
   const gl=gActive().map(g=>{try{const x=goalStats(g,pStart(g.period,today),today);return '- '+g.title+': '+x.done+'/'+x.target+' ('+(g.period==='week'?'שבועי':'חודשי')+')'}catch(e){return '- '+g.title}});
-  return 'היום: '+today+' ('+DOWN[dowOf(today)]+')\n\n[stats: לכל משימה, לפי חודש: בוצעו/מתוכננות, עד היום כולל]\n'+sl.join('\n')+
+  return 'היום: '+today+' ('+DOWN[dowOf(today)]+')\n\n'+sum+'\n\n[stats: לכל משימה, לפי חודש: בוצעו/מתוכננות, עד היום כולל]\n'+sl.join('\n')+
     '\n\n[tasks: '+from+' עד '+to+' | תאריך | שעה | משימה | סטטוס]\n'+lines.map(l=>l.join(' | ')).join('\n')+
     '\n\n[general: משימות כלליות פתוחות בלי תאריך]\n'+gen.join('\n')+'\n\n[goals: יעדים בתקופה הנוכחית]\n'+gl.join('\n');
 }
