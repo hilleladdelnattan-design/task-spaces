@@ -26,7 +26,7 @@
 /* ===== טוקנים (עיצוב מחדש, שלב 1). הכחול --accent זמני עד בחירת המיתוג (שלב 9) =====
    צבע: רקע חם ונייטרלי, צבע פעולה אחד, וצבעי מצב (ירוק = בוצעה, כתום = חלקית, אדום = הוחמצה). --on-accent / --on-red = הטקסט שעליהם.
    כל צבע מוגדר גם בערכה הכהה (פעמיים: בחירה ידנית, ולפי המכשיר כשהערכה אוטומטית) */
-:root{--bg:#F4F1EA;--surface:#FFFFFF;--surface-2:#FAF8F3;--ink:#141B2D;--muted:#575D6E;--faint:#6B7080;--line:#E0DCD2;--tint:#EBE7DE;--accent:#C9362B;--accent-soft:#FBE9E6;--on-accent:#FFFFFF;--green:#1E7A4A;--green-soft:#E3F1E8;--red:#B3264D;--redtxt:#B3264D;--red-soft:#F9E6EC;--on-red:#FFFFFF;--orange:#8A5A00;--orange-soft:#FBF0DA;--holc:#8A5A00;--holbg:#FBF1DE;--hl:rgba(201,54,43,.45);--scrim:rgba(20,27,45,.42);--shadow:0 10px 40px rgba(20,27,45,.16);--shadow-sm:0 2px 10px rgba(20,27,45,.07);--glass:rgba(255,255,255,.62);--glass-line:rgba(20,27,45,.09);--glass-strong:rgba(255,255,255,.86);--acc-glass:rgba(201,54,43,.08);--acc-line:rgba(201,54,43,.45);--acc-txt:#B8322A;--glow-a:rgba(255,90,78,.20);--glow-b:rgba(112,120,146,.16);--glow-c:rgba(160,170,200,.18);
+:root{--ice:#2F6FA8;--bg:#F4F1EA;--surface:#FFFFFF;--surface-2:#FAF8F3;--ink:#141B2D;--muted:#575D6E;--faint:#6B7080;--line:#E0DCD2;--tint:#EBE7DE;--accent:#C9362B;--accent-soft:#FBE9E6;--on-accent:#FFFFFF;--green:#1E7A4A;--green-soft:#E3F1E8;--red:#B3264D;--redtxt:#B3264D;--red-soft:#F9E6EC;--on-red:#FFFFFF;--orange:#8A5A00;--orange-soft:#FBF0DA;--holc:#8A5A00;--holbg:#FBF1DE;--hl:rgba(201,54,43,.45);--scrim:rgba(20,27,45,.42);--shadow:0 10px 40px rgba(20,27,45,.16);--shadow-sm:0 2px 10px rgba(20,27,45,.07);--glass:rgba(255,255,255,.62);--glass-line:rgba(20,27,45,.09);--glass-strong:rgba(255,255,255,.86);--acc-glass:rgba(201,54,43,.08);--acc-line:rgba(201,54,43,.45);--acc-txt:#B8322A;--glow-a:rgba(255,90,78,.20);--glow-b:rgba(112,120,146,.16);--glow-c:rgba(160,170,200,.18);
 /* טיפוגרפיה: סולם אחד. מסכים שעוד לא עוצבו מחדש עדיין משתמשים בגדלים הישנים */
 --font:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--fs-xs:12px;--fs-sm:13px;--fs-md:15px;--fs-base:16px;--fs-lg:18px;--fs-xl:22px;--fs-2xl:28px;--fw-reg:400;--fw-med:500;--fw-bold:700;
 /* ריווח ופינות */
@@ -36,8 +36,8 @@
 /* מבנה: --nav-b = הגובה שהניווט התחתון תופס (טלפון), --nav-s = רוחב פס הצד (מחשב) */
 --half:48px;--nav-h:58px;--side-w:208px;--nav-b:0px;--nav-s:0px}
 :root[data-theme="light"]{color-scheme:light}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#141B2D;--surface:#1B2336;--surface-2:#182031;--ink:#F4F1EA;--muted:#B4B3AE;--faint:#8C90A0;--line:#2F384E;--tint:#232B40;--accent:#FF5A4E;--accent-soft:#3A2530;--on-accent:#141B2D;--green:#5FD39A;--green-soft:#17302C;--red:#FF7088;--redtxt:#FF8FA0;--red-soft:#3A1F2C;--on-red:#141B2D;--orange:#F5C451;--orange-soft:#352E1E;--holc:#F5C451;--holbg:#2C2A24;--hl:rgba(255,90,78,.5);--scrim:rgba(8,12,22,.55);--shadow:0 10px 40px rgba(0,0,0,.55);--shadow-sm:0 2px 10px rgba(0,0,0,.3);--glass:rgba(244,241,234,.07);--glass-line:rgba(244,241,234,.12);--glass-strong:rgba(27,35,54,.86);--acc-glass:rgba(255,90,78,.14);--acc-line:rgba(255,90,78,.6);--acc-txt:#FF8A7F;--glow-a:rgba(255,90,78,.55);--glow-b:rgba(112,120,146,.5);--glow-c:rgba(52,62,92,.55)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]){color-scheme:dark;--bg:#141B2D;--surface:#1B2336;--surface-2:#182031;--ink:#F4F1EA;--muted:#B4B3AE;--faint:#8C90A0;--line:#2F384E;--tint:#232B40;--accent:#FF5A4E;--accent-soft:#3A2530;--on-accent:#141B2D;--green:#5FD39A;--green-soft:#17302C;--red:#FF7088;--redtxt:#FF8FA0;--red-soft:#3A1F2C;--on-red:#141B2D;--orange:#F5C451;--orange-soft:#352E1E;--holc:#F5C451;--holbg:#2C2A24;--hl:rgba(255,90,78,.5);--scrim:rgba(8,12,22,.55);--shadow:0 10px 40px rgba(0,0,0,.55);--shadow-sm:0 2px 10px rgba(0,0,0,.3);--glass:rgba(244,241,234,.07);--glass-line:rgba(244,241,234,.12);--glass-strong:rgba(27,35,54,.86);--acc-glass:rgba(255,90,78,.14);--acc-line:rgba(255,90,78,.6);--acc-txt:#FF8A7F;--glow-a:rgba(255,90,78,.55);--glow-b:rgba(112,120,146,.5);--glow-c:rgba(52,62,92,.55)}}
+:root[data-theme="dark"]{color-scheme:dark;--ice:#7FB2E5;--bg:#141B2D;--surface:#1B2336;--surface-2:#182031;--ink:#F4F1EA;--muted:#B4B3AE;--faint:#8C90A0;--line:#2F384E;--tint:#232B40;--accent:#FF5A4E;--accent-soft:#3A2530;--on-accent:#141B2D;--green:#5FD39A;--green-soft:#17302C;--red:#FF7088;--redtxt:#FF8FA0;--red-soft:#3A1F2C;--on-red:#141B2D;--orange:#F5C451;--orange-soft:#352E1E;--holc:#F5C451;--holbg:#2C2A24;--hl:rgba(255,90,78,.5);--scrim:rgba(8,12,22,.55);--shadow:0 10px 40px rgba(0,0,0,.55);--shadow-sm:0 2px 10px rgba(0,0,0,.3);--glass:rgba(244,241,234,.07);--glass-line:rgba(244,241,234,.12);--glass-strong:rgba(27,35,54,.86);--acc-glass:rgba(255,90,78,.14);--acc-line:rgba(255,90,78,.6);--acc-txt:#FF8A7F;--glow-a:rgba(255,90,78,.55);--glow-b:rgba(112,120,146,.5);--glow-c:rgba(52,62,92,.55)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]){color-scheme:dark;--ice:#7FB2E5;--bg:#141B2D;--surface:#1B2336;--surface-2:#182031;--ink:#F4F1EA;--muted:#B4B3AE;--faint:#8C90A0;--line:#2F384E;--tint:#232B40;--accent:#FF5A4E;--accent-soft:#3A2530;--on-accent:#141B2D;--green:#5FD39A;--green-soft:#17302C;--red:#FF7088;--redtxt:#FF8FA0;--red-soft:#3A1F2C;--on-red:#141B2D;--orange:#F5C451;--orange-soft:#352E1E;--holc:#F5C451;--holbg:#2C2A24;--hl:rgba(255,90,78,.5);--scrim:rgba(8,12,22,.55);--shadow:0 10px 40px rgba(0,0,0,.55);--shadow-sm:0 2px 10px rgba(0,0,0,.3);--glass:rgba(244,241,234,.07);--glass-line:rgba(244,241,234,.12);--glass-strong:rgba(27,35,54,.86);--acc-glass:rgba(255,90,78,.14);--acc-line:rgba(255,90,78,.6);--acc-txt:#FF8A7F;--glow-a:rgba(255,90,78,.55);--glow-b:rgba(112,120,146,.5);--glow-c:rgba(52,62,92,.55)}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
 html,body{margin:0;background:var(--bg);color:var(--ink);}body{background:transparent;}html,body{font:16px/1.45 var(--font);-webkit-tap-highlight-color:transparent}
@@ -693,6 +693,55 @@ html.bgpause .bgfx i{animation-play-state:paused}
 .gring.big{--sz:150px;--w:10px;margin:6px auto}
 .gring.big>span{font-size:38px;font-weight:500;letter-spacing:-.02em}
 .gring.big small{font-size:18px;font-weight:400;color:var(--muted)}
+/* פ2: מסך ההרגלים */
+.hbsum{align-items:center;gap:14px}
+.hbsum b{font-size:18px;font-weight:600}
+.hbrow{display:flex;align-items:flex-start;gap:12px;padding-block:12px 10px;padding-inline:12px 4px}
+.hbrow+.hbrow{border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.hbrow.dim{opacity:.62}
+.hbck{--sz:44px;flex:none;width:var(--sz);height:var(--sz);border-radius:50%;border:2px solid var(--muted);background:none;color:var(--on-accent);display:grid;place-items:center;padding:0;margin-top:2px;transition:background-color var(--m-ctl) var(--ease),border-color var(--m-ctl) var(--ease),transform var(--m-fast) var(--ease)}
+.hbck .ic{width:24px;height:24px;stroke-width:2.6;opacity:0;transform:scale(.6);transition:opacity var(--m-ctl) var(--ease),transform var(--m-ctl) var(--ease)}
+.hbck.on{background:var(--green);border-color:var(--green)}
+.hbck.on .ic{opacity:1;transform:none}
+.hbck:active{transform:scale(.92)}
+.hbck.off{border-style:dashed;opacity:.6}
+.hbck.cnt{border:none;color:var(--ink);background:conic-gradient(var(--green) calc(var(--p)*1%),color-mix(in srgb,var(--ink) 14%,transparent) 0);position:relative;transition:--p 400ms var(--ease),transform var(--m-fast) var(--ease)}
+.hbck.cnt::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--surface-2)}
+.hbck.cnt>span{position:relative;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.hbck.cnt.on::before{background:var(--green)}
+.hbck.cnt.on>span{color:var(--on-accent)}
+.hbck.cnt .ic{opacity:1;transform:none;width:22px;height:22px}
+.hbck.pop{animation:hbPop 380ms var(--ease-out)}
+@keyframes hbPop{0%{transform:scale(.85)}55%{transform:scale(1.1)}100%{transform:scale(1)}}
+.hbtx{flex:1;min-width:0}
+.hbtx b{display:block;font-size:16.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbrow.done .hbtx b{color:var(--muted)}
+.hbtx small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+.hbcups{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:8px}
+.hbcup{width:17px;height:22px;padding:0;border:2px solid color-mix(in srgb,var(--ink) 30%,transparent);border-top-width:0;border-radius:3px 3px 7px 7px;background:none;transition:background-color var(--m-ctl) var(--ease),border-color var(--m-ctl) var(--ease),transform var(--m-fast) var(--ease)}
+.hbcup.f{background:var(--green);border-color:var(--green)}
+.hbcup:active{transform:scale(.88)}
+.hbcn{min-width:46px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.hbwk{display:flex;gap:4px;margin-top:8px}
+.hbd{flex:1;max-width:38px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;border:none;background:none;color:var(--faint);font:inherit}
+.hbd i{font-style:normal;font-size:10.5px;line-height:1}
+.hbd span{width:100%;height:16px;border-radius:6px;background:color-mix(in srgb,var(--ink) 9%,transparent);display:grid;place-items:center;font-size:11px;line-height:1;transition:background-color var(--m-ctl) var(--ease)}
+.hbd.y span{background:var(--green)}
+.hbd.fz span{background:color-mix(in srgb,var(--ice) 30%,transparent);color:var(--ice)}
+.hbd.off span{background:none;border:1px dashed color-mix(in srgb,var(--ink) 16%,transparent)}
+.hbd.t i{color:var(--ink);font-weight:700}
+.hbd.t span{box-shadow:0 0 0 2px var(--surface-2),0 0 0 3.5px color-mix(in srgb,var(--ink) 35%,transparent)}
+.hbd:disabled{opacity:.35}
+.hbrow>.kebab{height:40px;margin-top:4px}
+.hbstr{font-size:12.5px;display:inline;font-weight:600;color:var(--orange);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hbstr.z{color:var(--faint);font-weight:400}
+.hbfz{color:var(--ice)}
+.hbnote{margin:14px 4px 0}
+.hbempty{padding:22px 18px;text-align:center}
+.hbempty b{font-size:18px}
+.hbempty p{color:var(--muted);font-size:14px;line-height:1.5;margin:8px 0 14px}
+.hbdays button{min-width:40px}
+@media(prefers-reduced-motion:reduce){.hbck,.hbck .ic,.hbcup,.hbd span{transition:none}.hbck.pop{animation:none}}
 /* מסך יעד */
 .gscr .gcur,.gscr .gsecn{background:var(--glass);border:1px solid var(--glass-line);border-radius:18px}
 .ghero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 14px}
@@ -792,6 +841,7 @@ body.dragging #mlRoot{visibility:hidden}
 'use strict';
 /* תרגום לאנגלית. המפתח הוא הטקסט בעברית כפי שהוא מופיע בקוד. טקסט שהמשתמש כתב (משימות, פרטים, יעדים, סוגים) לעולם לא עובר תרגום */
 const EN={
+'בוצע':'Done','הקפאה, הרצף נשמר':'Freeze, streak kept','לא ביום הזה':'Not on this day','לא בוצע':'Not done','בלי רצף עדיין':'No streak yet','יום ברצף':'day streak','ימים ברצף':'day streak','הקפאה שמרה על הרצף':'A freeze kept the streak','{n} ביום':'{n} a day','הוסף אחד':'add one','אפשרויות':'Options','עוד אין הרגלים':'No habits yet','הרגל הוא משהו שחוזר כל יום או בימים קבועים, כמו מתיחות, תפילין או 8 כוסות מים. אין לו סוף ואין «להמשיך?», ויש לו רצף.':'A habit repeats every day or on set days, like stretching or 8 glasses of water. It has no end date and no “continue?”, and it has a streak.','הרגל ראשון':'First habit','אין הרגלים להיום':'No habits today','יום מושלם':'Perfect day','יותר מחצי הדרך':'More than halfway','התחלה טובה':'Good start','בוא נתחיל':'Let’s start','תיהנה מהמנוחה':'Enjoy the rest','כל ההרגלים של היום סומנו':'All of today’s habits are done','נשארו {n} להיום':'{n} left for today','לא היום':'Not today','הרגלים מושהים':'paused habits','יום אחד בשבוע שפספסת לא שובר את הרצף. אפשר גם להקיש על יום בפס כדי לסמן יום ששכחת.':'One missed day a week doesn’t break your streak. You can also tap a day in the strip to mark a day you forgot.','הרגלים':'Habits','הרגל':'Habit','שם ההרגל (למשל: מתיחות)':'Habit name (e.g. stretching)','שם ההרגל':'Habit name','פעם ביום':'Once a day','כמות ביום':'Amount per day','כמה ביום':'How many a day','למשל 8 כוסות מים או 10 עמודים. כל הקשה מוסיפה אחד.':'For example 8 glasses of water or 10 pages. Each tap adds one.','באילו ימים':'Which days','רק בימים שנבחרו. ביום אחר ההרגל לא נספר ולא שובר רצף.':'Only on the selected days. On other days the habit doesn’t count and doesn’t break the streak.','עריכת הרגל':'Edit habit','הרגל חדש':'New habit','כתוב שם להרגל.':'Write a name for the habit.','הכמות חייבת להיות מספר שלם בין 2 ל־99.':'The amount must be a whole number from 2 to 99.','בחר לפחות יום אחד.':'Choose at least one day.','ההרגל עודכן':'Habit updated','ההרגל נוסף':'Habit added','המשך את ההרגל':'Resume habit','השהיה':'Pause','ההרגל הושהה ולא יופיע בימים הקרובים.':'The habit is paused and won’t show for now.','ההרגל חזר':'Habit resumed','ההרגל נמחק':'Habit deleted','סומן כבוצע ב־':'Marked done on ','הסימון הוסר מ־':'Unmarked on ',
 'ניווט ראשי':'Main navigation','חודש':'Month','חזרה¦back':'Back','פתח יעד כדי לתכנן פעילות: הקש על שבב לבחירת תאריך.':'Open a goal to plan an activity: tap a chip to choose a date.',
 'העתק למשימות הכלליות':'Copy to general tasks','נוצר עותק פתוח במשימות הכלליות. המשימה שבוצעה נשארה ביום שלה.':'An open copy was added to general tasks. The completed task stays on its day.',
 'תזכורות: הוספה וביטול בהקשה':'Reminders: tap to add or cancel','בתפריט ⋮ ← "הוסף תזכורת": הקשה מוסיפה תזכורת, והקשה נוספת מבטלת אותה. השינוי נשמר ב"שמירה", ובמשימה חוזרת בוחרים אם להחיל אותו רק על המופע הזה, על המופע הזה והבאים או על כל הסדרה.':'In the ⋮ menu → “Add reminder”: tap a reminder to add it, and tap again to cancel it. Changes are saved with “Save”, and for a recurring task you choose whether to apply them to this occurrence only, this and following occurrences, or the whole series.',
@@ -1041,7 +1091,7 @@ const sameRem=(a,b)=>JSON.stringify(remSort(a||[]))===JSON.stringify(remSort(b||
 
 /* ===== מצב ===== */
 const $=s=>document.querySelector(s);
-const S={db:null,tasks:[],series:[],loaded:{t:false,s:false,g:false},view:'month',month:todayIL().slice(0,7),sel:todayIL(),modal:null,pick:null,pop:null,dismissed:new Set(),lastToday:todayIL(),dragging:false,pending:false,autoScroll:false,lastDay:{d:'',t:0},goals:[],glog:[],showArch:false,goalId:'',tl:{lo:360,occ:new Set(),exp:null},user:null,moving:null,expand:'',gOpen:new Set(),dayUI:{gen:false,goals:false,manual:false},newsShown:false};
+const S={db:null,tasks:[],series:[],loaded:{t:false,s:false,g:false,h:false},habits:[],view:'month',month:todayIL().slice(0,7),sel:todayIL(),modal:null,pick:null,pop:null,dismissed:new Set(),lastToday:todayIL(),dragging:false,pending:false,autoScroll:false,lastDay:{d:'',t:0},goals:[],glog:[],showArch:false,goalId:'',tl:{lo:360,occ:new Set(),exp:null},user:null,moving:null,expand:'',gOpen:new Set(),dayUI:{gen:false,goals:false,manual:false},newsShown:false};
 const T=id=>S.tasks.find(x=>x.id===id);
 const newId=()=>'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 function clean(o){const r={};for(const k in o){if(k==='id'||o[k]===undefined)continue;r[k]=o[k]}return r}
@@ -1062,7 +1112,7 @@ const dbDel=(c,id)=>{undoMark(c,id);bg(()=>S.db.doc(c+'/'+id).delete())};
 /* ===== ביטול (Undo) אחרי מחיקה וגרירה =====
    לפני הפעולה מצלמים את הנתונים בזיכרון, בזמן הפעולה רושמים בדיוק אילו מסמכים נכתבו,
    ובביטול מחזירים רק אותם למצבם הקודם (מסמך שנוצר בפעולה נמחק, מסמך שנמחק או השתנה נכתב מחדש כמו שהיה) */
-const UNDO_COLL={cal_tasks:'tasks',cal_series:'series',cal_goals:'goals',cal_goal_log:'glog'};
+const UNDO_COLL={cal_tasks:'tasks',cal_series:'series',cal_goals:'goals',cal_goal_log:'glog',cal_habits:'habits'};
 let UNDO_REC=null,UNDO_LAST=null,undoT=0;
 function undoMark(c,id){if(UNDO_REC&&UNDO_COLL[c]&&!UNDO_REC.ids.some(x=>x[0]===c&&x[1]===id))UNDO_REC.ids.push([c,id])}
 function withUndo(label,fn){
@@ -1097,6 +1147,7 @@ function updSeries(id,p){const s=S.series.find(x=>x.id===id);if(s)Object.assign(
 const IC={
   month:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17h.01M12 17h.01"/>',
   day:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><rect x="7.5" y="13" width="4" height="4" rx="1"/>',
+  habits:'<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.3 2.4-5.4 3.9-7.6.4 1.6 1.4 2.7 2.6 3.2C12.3 7.4 13.4 4.8 15.6 3c-.2 2.9 2.9 5.4 2.9 9.6 0 4.6-2.7 8.4-6.5 8.4z"/>',
   goals:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/>',
   settings:'<circle cx="12" cy="12" r="2.8"/><circle cx="12" cy="12" r="6.6"/><circle cx="12" cy="12" r="8.9" stroke-width="2.6" stroke-linecap="butt" stroke-dasharray="2.6 4.39" transform="rotate(-8.4 12 12)"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
@@ -1276,7 +1327,7 @@ function renderNav(){
   const el=$('#nav');if(!el)return;
   if(navLang!==LANG){
     const it=(v,i,l,c)=>'<button type="button" class="ni'+(c?' '+c:'')+'" data-act="nav" data-v="'+v+'"><span class="nic">'+ic(i)+'</span><span class="nl">'+l+'</span></button>';
-    el.innerHTML='<div class="nbrand">'+_('לוח משימות')+'</div>'+it('month','month',_('חודש'))+it('day','day',_('היום'))+it('goals','goals',_('יעדים'))+'<span class="nsp"></span>'+it('settings','settings',_('הגדרות'),'nset');
+    el.innerHTML='<div class="nbrand">'+_('לוח משימות')+'</div>'+it('month','month',_('חודש'))+it('day','day',_('היום'))+it('goals','goals',_('יעדים'))+it('habits','habits',_('הרגלים'))+'<span class="nsp"></span>'+it('settings','settings',_('הגדרות'),'nset');
     el.setAttribute('aria-label',_('ניווט ראשי'));navLang=LANG;
   }
   const cur=S.view==='goal'?'goals':S.view;
@@ -1300,7 +1351,7 @@ function render(){
   try{appBadge()}catch(e){}
   const y=window.scrollY;
   /* שגיאה בהצגה: מסך ברור עם כפתור רענון, במקום מסך ריק או תקוע */
-  try{root.innerHTML=S.view==='day'?renderDay():S.view==='goal'?renderGoal():S.view==='goals'?renderGoals():S.view==='settings'?renderSettings():renderMonth()}
+  try{root.innerHTML=S.view==='day'?renderDay():S.view==='goal'?renderGoal():S.view==='goals'?renderGoals():S.view==='habits'?renderHabits():S.view==='settings'?renderSettings():renderMonth()}
   catch(e){console.error('render',e);root.innerHTML=errBox(_('משהו השתבש בהצגת המסך. הנתונים שלך לא נפגעו.'));return}
   /* מסך היום נפתח מלמעלה, כדי שהתאריך והיום ייראו (בקשת הלל 22/12: "המסך נפתח למטה מדי") */
   if(S.autoScroll){S.autoScroll=false;window.scrollTo(0,0)}else window.scrollTo(0,y);
@@ -1332,6 +1383,7 @@ function route(){
   if(h==='#s'){if(S.view!=='settings')S.autoScroll=true;S.view='settings'}
   else if(gm){if(S.view!=='goal')S.autoScroll=true;S.view='goal';S.goalId=gm[1]}
   else if(h==='#goals'){if(S.view!=='goals')S.autoScroll=true;S.view='goals'}
+  else if(h==='#h'){if(S.view!=='habits')S.autoScroll=true;S.view='habits'}
   else if(h==='#m'){if(S.view!=='month')S.autoScroll=true;S.view='month'}
   else{
     const d=m&&isDate(m[1])?m[1]:todayIL();
@@ -1361,7 +1413,7 @@ function navTo(v){
   S.moving=null;
   if(v==='settings'){if(S.view!=='settings')openSettings();return}
   S.autoScroll=true;
-  history.replaceState(null,'',location.pathname+location.search+(v==='month'?'#m':v==='goals'?'#goals':''));
+  history.replaceState(null,'',location.pathname+location.search+(v==='month'?'#m':v==='goals'?'#goals':v==='habits'?'#h':''));
   route();
 }
 const goHome=()=>{S.autoScroll=true;history.replaceState(null,'',location.pathname+location.search);route()};
@@ -1776,12 +1828,15 @@ function renderModal(){
     h=subsModalHtml(m);if(!h){closeModal();return}
   }else if(m.type==='goal'||m.type==='glog'||m.type==='gdel'||m.type==='gkill'||m.type==='gpast'){
     h=goalModalHtml(m);
+  }else if(m.type==='habit'){
+    h=habitModalHtml(m);
   }
   const was=!!root.querySelector('.mback:not(.leave)');root.innerHTML=h;mEnter(root,was);lockSync();
   const f=$('#f_title');if(f&&(m.type==='form'||m.type==='quick')&&!m.noFocus)f.focus();
   const gf=$('#g_title');if(gf&&m.type==='goal'&&!m.noFocus&&!m.id)gf.focus();
+  const hf=$('#h_title');if(hf&&m.type==='habit'&&!m.noFocus&&!m.id)hf.focus();
 }
-function collectForm(){const m=S.modal;if(!m)return;if(m.type==='goal'||m.type==='glog'){collectGoalForm();return}if(m.type!=='form'&&m.type!=='quick')return;const e=$('#f_title');if(e)m.vals.title=e.value;const d=$('#f_det');if(d)m.vals.details=d.value;collectSubs()}
+function collectForm(){const m=S.modal;if(!m)return;if(m.type==='goal'||m.type==='glog'){collectGoalForm();return}if(m.type==='habit'){collectHabitForm();return}if(m.type!=='form'&&m.type!=='quick')return;const e=$('#f_title');if(e)m.vals.title=e.value;const d=$('#f_det');if(d)m.vals.details=d.value;collectSubs()}
 function rerenderForm(){collectForm();S.modal.noFocus=true;renderModal()}
 function openForm(mode,o){
   modal({type:'form',mode,id:o.id,scope:o.scope||'one',general:!!o.general,series:!!o.series,vals:{title:o.title||'',details:o.details||'',date:o.date||S.sel,time:o.time||'',end:o.end||'',rem:(o.rem||[]).map(r=>({...r})),subs:(o.subs||[]).map(x=>({...x})),subin:'',exp:o.exp||''},rec:{type:'none',wd:[],md:[]}});
@@ -2099,6 +2154,7 @@ document.addEventListener('click',e=>{
   }
   if(subsClick(a,el,id,e))return;
   if(goalClick(a,el,id,e))return;
+  if(habitClick(a,el,id))return;
   if(a==='undo'){doUndo();return}
   if(a==='snz'){snooze(+el.dataset.m);return}
   if(a==='snz-c'){openTimePicker('00:30',v=>{const mm=v?toMin(v):0;if(mm>0)snooze(mm)},{clear:null,title:_('להזכיר שוב בעוד (שעות:דקות)')});return}
@@ -2220,6 +2276,7 @@ document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='ask_in'&&e.k
 document.addEventListener('submit',e=>{
   const fid=e.target.id;
   if(fid==='g_form'||fid==='gl_form'){e.preventDefault();goalSubmit(fid);return}
+  if(fid==='h_form'){e.preventDefault();habitSubmit();return}
   if(fid==='ask_form'){e.preventDefault();const i=$('#ask_in');const q=i.value;i.value='';askSend(q);return}
   if(fid!=='f_form'&&fid!=='q_form')return;
   e.preventDefault();
@@ -2450,6 +2507,145 @@ function goalsScreenHtml(){
     if(S.showArch)h+='<div class="gsec goals">'+off.map(g=>goalRowHtml(g,'month')).join('')+'</div>';
   }
   return h;
+}
+/* ===== פ2: הרגלים (22/12). הרגל הוא לא משימה חוזרת: אין «להמשיך?», יש רצף, ויש הרגלי כמות (מים 3/8).
+   נתונים: users/{uid}/cal_habits. שדות: title, n (יעד יומי; 1 = כן/לא), days (ימי שבוע 0–6; ריק = כל יום), start (YYYY-MM-DD),
+   log ({תאריך: ערך}), paused, createdAt. כל השדות אופציונליים בקריאה.
+   ר3 הקפאת רצף: יום אחד בשבוע (א׳–ש׳) שפוספס לא שובר את הרצף, ומסומן ❄ ===== */
+const hbN=h=>Math.max(1,parseInt(h.n,10)||1);
+const hbVal=(h,d)=>+((h.log||{})[d]||0);
+const hbDone=(h,d)=>hbVal(h,d)>=hbN(h);
+const hbSched=(h,d)=>!(h.days&&h.days.length)||h.days.includes(dowOf(d));
+const hbList=()=>(S.habits||[]).slice().sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+const hbById=id=>(S.habits||[]).find(h=>h.id===id);
+function hbStreak(h,today){
+  const start=h.start||today,fz=new Set(),used=new Set();let n=0,pend=[];
+  let d=hbDone(h,today)?today:addDays(today,-1);
+  for(let i=0;i<1500&&d>=start;i++,d=addDays(d,-1)){
+    if(!hbSched(h,d))continue;
+    if(hbDone(h,d)){n++;pend.forEach(x=>fz.add(x));pend=[];continue}
+    const wk=addDays(d,-dowOf(d));
+    if(used.has(wk))break;
+    used.add(wk);pend.push(d);
+  }
+  return {n,fz};
+}
+function updHabit(id,p){const h=hbById(id);if(h)Object.assign(h,p);dbUpd('cal_habits',id,p)}
+function hbSet(id,d,v){
+  const h=hbById(id);if(!h)return;
+  const log={...(h.log||{})};if(v>0)log[d]=v;else delete log[d];
+  const was=hbDone(h,d);updHabit(id,{log});
+  if(!was&&hbDone(h,d))S.hbPop=id;
+}
+function hbWeekHtml(h,today,st){
+  let c='';
+  for(let i=6;i>=0;i--){
+    const d=addDays(today,-i),on=hbSched(h,d),y=hbDone(h,d),f=st.fz.has(d),pre=d<(h.start||today);
+    const cl=(y?' y':f?' fz':!on||pre?' off':'')+(d===today?' t':'');
+    const lbl=DOWN[dowOf(d)]+' '+dm(d)+': '+(y?_('בוצע'):f?_('הקפאה, הרצף נשמר'):!on?_('לא ביום הזה'):_('לא בוצע'));
+    c+='<button type="button" class="hbd'+cl+'" data-act="h-day" data-id="'+esc(h.id)+'" data-d="'+d+'" aria-label="'+esc(lbl)+'"'+(pre?' disabled':'')+'><i>'+DOWS[dowOf(d)]+'</i><span>'+(f&&!y?'❄':'')+'</span></button>';
+  }
+  return '<div class="hbwk">'+c+'</div>';
+}
+function hbStreakTxt(st){
+  if(!st.n)return '<span class="hbstr z">'+_('בלי רצף עדיין')+'</span>';
+  return '<span class="hbstr">🔥 <span class="ltr">'+st.n+'</span> '+(st.n===1?_('יום ברצף'):_('ימים ברצף'))+(st.fz.size?' <span class="hbfz" title="'+esc(_('הקפאה שמרה על הרצף'))+'">❄</span>':'')+'</span>';
+}
+function hbDaysTxt(h){
+  const ds=h.days&&h.days.length&&h.days.length<7?h.days.slice().sort():null;
+  if(!ds)return '';const g=i=>DOWS[i]+(LANG==='en'?'':'׳');
+  if(ds.length>=3&&ds[ds.length-1]-ds[0]===ds.length-1)return g(ds[0])+'–'+g(ds[ds.length-1]);
+  return ds.map(g).join(' ');
+}
+function hbRowHtml(h,today,dim){
+  const n=hbN(h),v=hbVal(h,today),done=v>=n,st=hbStreak(h,today),pop=S.hbPop===h.id?' pop':'';
+  const sub=[hbDaysTxt(h),n>1?_('{n} ביום',{n}):''].filter(Boolean).map(esc).join(' · ');
+  let ctl;
+  if(dim)ctl='<span class="hbck off" aria-hidden="true"></span>';
+  else if(n===1)ctl='<button type="button" class="hbck'+(done?' on':'')+pop+'" data-act="h-tog" data-id="'+esc(h.id)+'" aria-pressed="'+done+'" aria-label="'+esc(h.title)+'">'+ic('check')+'</button>';
+  else ctl='<button type="button" class="hbck cnt'+(done?' on':'')+pop+'" data-act="h-inc" data-id="'+esc(h.id)+'" style="--p:'+Math.min(100,v/n*100).toFixed(1)+'" aria-label="'+esc(h.title)+' '+v+'/'+n+', '+esc(_('הוסף אחד'))+'"><span class="ltr">'+(done?ic('check'):v+'/'+n)+'</span></button>';
+  let cups='';
+  if(!dim&&n>1&&n<=12){cups='<div class="hbcups">';for(let i=0;i<n;i++)cups+='<button type="button" class="hbcup'+(i<v?' f':'')+'" data-act="h-cup" data-id="'+esc(h.id)+'" data-c="'+i+'" aria-label="'+(i+1)+'/'+n+'"></button>';cups+='</div>'}
+  else if(!dim&&n>12)cups='<div class="hbcups"><button type="button" class="gbtn sm" data-act="h-dec" data-id="'+esc(h.id)+'" aria-label="'+esc(_('פחות'))+'"'+(v?'':' disabled')+'>−</button><span class="ltr hbcn">'+v+'/'+n+'</span><button type="button" class="gbtn sm" data-act="h-inc" data-id="'+esc(h.id)+'" aria-label="'+esc(_('יותר'))+'">＋</button></div>';
+  return '<div class="hbrow'+(done?' done':'')+(dim?' dim':'')+'" data-id="'+esc(h.id)+'">'+ctl+'<div class="hbtx"><b>'+esc(h.title)+'</b><small>'+hbStreakTxt(st)+(sub?' · '+sub:'')+'</small>'+cups+hbWeekHtml(h,today,st)+'</div><button type="button" class="kebab" data-act="h-menu" data-id="'+esc(h.id)+'" aria-label="'+esc(_('אפשרויות'))+'">⋮</button></div>';
+}
+function habitsScreenHtml(){
+  const today=todayIL(),all=hbList(),act=all.filter(h=>!h.paused),now=act.filter(h=>hbSched(h,today)),later=act.filter(h=>!hbSched(h,today)),off=all.filter(h=>h.paused);
+  if(!all.length)return '<div class="gcard hbempty"><b>'+_('עוד אין הרגלים')+'</b><p>'+_('הרגל הוא משהו שחוזר כל יום או בימים קבועים, כמו מתיחות, תפילין או 8 כוסות מים. אין לו סוף ואין «להמשיך?», ויש לו רצף.')+'</p><button type="button" class="pbtn" data-act="h-new">＋ '+_('הרגל ראשון')+'</button></div>';
+  const d=now.filter(h=>hbDone(h,today)).length,tot=now.length;
+  const tt=!tot?_('אין הרגלים להיום'):d===tot?_('יום מושלם'):d>=tot/2?_('יותר מחצי הדרך'):d?_('התחלה טובה'):_('בוא נתחיל');
+  const ts=!tot?_('תיהנה מהמנוחה'):d===tot?_('כל ההרגלים של היום סומנו'):_('נשארו {n} להיום',{n:tot-d});
+  let h='<div class="gsum hbsum">'+(tot?ringHtml(d,tot):'<span class="gring full" style="--p:100" aria-hidden="true"><span>✓</span></span>')+'<div><b>'+tt+'</b><span>'+ts+'</span></div></div>';
+  if(now.length)h+='<div class="glbl">'+_('היום')+'</div><div class="gcard">'+now.map(x=>hbRowHtml(x,today)).join('')+'</div>';
+  if(later.length)h+='<div class="glbl">'+_('לא היום')+'</div><div class="gcard">'+later.map(x=>hbRowHtml(x,today,true)).join('')+'</div>';
+  if(off.length){
+    h+='<button type="button" class="tlink" data-act="h-off-toggle">'+(S.hbShowOff?_('הסתר'):_('הצג'))+' '+_('הרגלים מושהים')+' (<span class="ltr">'+off.length+'</span>)</button>';
+    if(S.hbShowOff)h+='<div class="gcard">'+off.map(x=>hbRowHtml(x,today,true)).join('')+'</div>';
+  }
+  h+='<p class="note hbnote">❄ '+_('יום אחד בשבוע שפספסת לא שובר את הרצף. אפשר גם להקיש על יום בפס כדי לסמן יום ששכחת.')+'</p>';
+  S.hbPop=null;
+  return h;
+}
+function renderHabits(){
+  return '<div class="wrap gls hbs"><div class="dtop"><h1 class="vh1">'+_('הרגלים')+'</h1><button type="button" class="pbtn sm" data-act="h-new">＋ '+_('הרגל')+'</button>'+gearBtn()+'</div>'+(S.loaded.h?habitsScreenHtml():('<div class="loading">'+_('טוען…')+'</div>'))+'</div>';
+}
+function habitModalHtml(m){
+  const v=m.vals,edit=!!m.id;
+  let b='<form id="h_form" novalidate><input type="text" class="big" id="h_title" placeholder="'+_('שם ההרגל (למשל: מתיחות)')+'" value="'+esc(v.title)+'" maxlength="60" autocomplete="off" aria-label="'+_('שם ההרגל')+'">';
+  b+='<div class="frow col"><span class="fl">'+_('סוג')+'</span><div class="seg" role="group" aria-label="'+_('סוג')+'"><button type="button" data-act="h-kind" data-k="1" aria-pressed="'+(!v.count)+'">'+_('פעם ביום')+'</button><button type="button" data-act="h-kind" data-k="n" aria-pressed="'+!!v.count+'">'+_('כמות ביום')+'</button></div></div>';
+  if(v.count)b+='<div class="frow"><span class="fl">'+_('כמה ביום')+'</span><div class="stepper"><button type="button" class="gbtn" data-act="h-nm" aria-label="'+_('פחות')+'">−</button><input type="text" id="h_n" inputmode="numeric" value="'+esc(String(v.n))+'" aria-label="'+_('כמה ביום')+'" autocomplete="off"><button type="button" class="gbtn" data-act="h-np" aria-label="'+_('יותר')+'">＋</button></div></div><p class="note">'+_('למשל 8 כוסות מים או 10 עמודים. כל הקשה מוסיפה אחד.')+'</p>';
+  b+='<div class="frow col"><span class="fl">'+_('באילו ימים')+'</span><div class="wk hbdays" role="group" aria-label="'+_('באילו ימים')+'">'+DOWS.map((l,i)=>'<button type="button" data-act="h-wd" data-i="'+i+'" aria-pressed="'+v.days.includes(i)+'" aria-label="'+DOWN[i]+'">'+l+'</button>').join('')+'</div><p class="note">'+(v.days.length===7?_('כל יום'):_('רק בימים שנבחרו. ביום אחר ההרגל לא נספר ולא שובר רצף.'))+'</p></div>';
+  b+='<div class="err" id="f_err" role="alert"></div><div class="mfoot"><button type="button" class="gbtn" data-act="mclose">'+_('ביטול')+'</button><button type="submit" class="pbtn">'+_('שמירה')+'</button></div></form>';
+  return sheet(edit?_('עריכת הרגל'):_('הרגל חדש'),b);
+}
+function collectHabitForm(){
+  const m=S.modal;if(!m||m.type!=='habit')return;
+  const a=$('#h_title');if(a)m.vals.title=a.value;
+  const n=$('#h_n');if(n)m.vals.n=n.value;
+}
+function habitSubmit(){
+  const m=S.modal;if(!m)return;const err=$('#f_err');
+  collectHabitForm();const v=m.vals,title=v.title.trim();
+  if(!title){err.textContent=_('כתוב שם להרגל.');return}
+  let n=1;
+  if(v.count){n=parseInt(String(v.n).trim(),10);if(!/^\d+$/.test(String(v.n).trim())||n<2||n>99){err.textContent=_('הכמות חייבת להיות מספר שלם בין 2 ל־99.');return}}
+  if(!v.days.length){err.textContent=_('בחר לפחות יום אחד.');return}
+  const days=v.days.length===7?[]:v.days.slice().sort(),id=m.id;closeModal();
+  if(id)updHabit(id,{title,n,days});
+  else{const nid=newId(),o={title,n,days,start:todayIL(),log:{},paused:false,createdAt:Date.now()};S.habits.push({id:nid,...o});dbSet('cal_habits',nid,o)}
+  render();toast(id?_('ההרגל עודכן'):_('ההרגל נוסף'));
+}
+function openHabitPop(id,btn){
+  const h=hbById(id);if(!h)return;
+  const r=btn.getBoundingClientRect();
+  S.pop={id,sy:window.scrollY,habit:true};
+  const it=(act,l,c)=>'<button type="button" role="menuitem"'+(c?' class="'+c+'"':'')+' data-act="'+act+'" data-id="'+esc(id)+'">'+l+'</button>';
+  const root=$('#popRoot');
+  root.innerHTML='<div class="pop" role="menu" id="popBox">'+it('h-edit','✏️ '+_('עריכה'))+it('h-pause',h.paused?'▶️ '+_('המשך את ההרגל'):'⏸️ '+_('השהיה'))+it('h-del','🗑️ '+_('מחיקה'),'rd')+'</div>';
+  const box=$('#popBox'),w=box.offsetWidth,hh=box.offsetHeight;
+  let left=Math.min(Math.max(8,r.left),innerWidth-w-8),top=r.bottom+2;
+  if(top+hh>innerHeight-8)top=Math.max(8,r.top-hh-2);
+  box.style.left=left+'px';box.style.top=top+'px';popIn(box,r,left,top);
+}
+function habitClick(a,el,id){
+  if(a.slice(0,2)!=='h-')return false;
+  const today=todayIL(),m=S.modal;
+  if(a==='h-new'){modal({type:'habit',vals:{title:'',count:false,n:'8',days:[0,1,2,3,4,5,6]}});return true}
+  if(a==='h-edit'){closePop();const h=hbById(id);if(!h)return true;modal({type:'habit',id,vals:{title:h.title,count:hbN(h)>1,n:String(hbN(h)>1?hbN(h):8),days:h.days&&h.days.length?h.days.slice():[0,1,2,3,4,5,6]}});return true}
+  if(a==='h-menu'){if(S.pop&&S.pop.habit&&S.pop.id===id){closePop();return true}openHabitPop(id,el);return true}
+  if(a==='h-pause'){closePop();const h=hbById(id);if(!h)return true;updHabit(id,{paused:!h.paused});render();toast(h.paused?_('ההרגל הושהה ולא יופיע בימים הקרובים.'):_('ההרגל חזר'));return true}
+  if(a==='h-del'){closePop();const h=hbById(id);if(!h)return true;withUndo(_('ההרגל נמחק'),()=>{S.habits=S.habits.filter(x=>x.id!==id);dbDel('cal_habits',id);toast(_('ההרגל נמחק'))});render();return true}
+  if(a==='h-off-toggle'){S.hbShowOff=!S.hbShowOff;render();return true}
+  if(a==='h-tog'){const h=hbById(id);if(!h)return true;hbSet(id,today,hbDone(h,today)?0:1);render();return true}
+  if(a==='h-inc'){const h=hbById(id);if(!h)return true;const v=hbVal(h,today);if(v>=hbN(h)&&hbN(h)<=12){hbSet(id,today,0)}else hbSet(id,today,v+1);render();return true}
+  if(a==='h-dec'){const h=hbById(id);if(!h)return true;hbSet(id,today,Math.max(0,hbVal(h,today)-1));render();return true}
+  if(a==='h-cup'){const h=hbById(id);if(!h)return true;const i=+el.dataset.c,v=hbVal(h,today);hbSet(id,today,v===i+1?i:i+1);render();return true}
+  if(a==='h-day'){const h=hbById(id),d=el.dataset.d;if(!h||!isDate(d)||d>today)return true;hbSet(id,d,hbDone(h,d)?0:hbN(h));render();if(d!==today)toast(hbDone(h,d)?_('סומן כבוצע ב־')+dayName(d):_('הסימון הוסר מ־')+dayName(d));return true}
+  if(!m||m.type!=='habit')return true;
+  if(a==='h-kind'){collectHabitForm();m.vals.count=el.dataset.k==='n';m.noFocus=true;renderModal();return true}
+  if(a==='h-nm'||a==='h-np'){collectHabitForm();const n=parseInt(m.vals.n,10)||8;m.vals.n=String(Math.max(2,Math.min(99,n+(a==='h-np'?1:-1))));m.noFocus=true;renderModal();return true}
+  if(a==='h-wd'){collectHabitForm();const i=+el.dataset.i,ds=m.vals.days;m.vals.days=ds.includes(i)?ds.filter(x=>x!==i):[...ds,i];m.noFocus=true;renderModal();return true}
+  return true;
 }
 function renderGoals(){
   return '<div class="wrap gls"><div class="dtop"><h1 class="vh1">'+_('יעדים')+'</h1><button type="button" class="gbtn sm" data-act="ask-open">✦ '+_('שאל')+'<i class="adot" id="askDot"'+(S.ask&&S.ask.unread?'':' hidden')+'></i></button><button type="button" class="pbtn sm" data-act="g-new">＋ '+_('יעד חדש')+'</button>'+gearBtn()+'</div>'+(S.loaded.g?goalsScreenHtml():('<div class="loading">'+_('טוען…')+'</div>'))+'</div>';
@@ -3030,8 +3226,8 @@ document.addEventListener('touchcancel',()=>{EG=null},{capture:true});
 let PG=null;
 const pgEase='cubic-bezier(0.2,0,0,1)',pgReduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function pgNeighbors(){
-  const cur=S.view;if(!['day','month','goals'].includes(cur))return null;
-  const bs=[...document.querySelectorAll('#nav .ni[data-v]')].filter(b=>['day','month','goals'].includes(b.dataset.v)).map(b=>({v:b.dataset.v,x:b.getBoundingClientRect().left})).sort((a,b)=>a.x-b.x);
+  const cur=S.view;if(!['day','month','goals','habits'].includes(cur))return null;
+  const bs=[...document.querySelectorAll('#nav .ni[data-v]')].filter(b=>['day','month','goals','habits'].includes(b.dataset.v)).map(b=>({v:b.dataset.v,x:b.getBoundingClientRect().left})).sort((a,b)=>a.x-b.x);
   const i=bs.findIndex(b=>b.v===cur);if(i<0)return null;
   return {left:bs[i-1]&&bs[i-1].v,right:bs[i+1]&&bs[i+1].v};
 }
@@ -3672,6 +3868,7 @@ function start(db){
   db.collection('cal_series').onSnapshot(sn=>{S.series=sn.docs.map(d=>({id:d.id,...d.data()}));S.loaded.s=true;render();checkSeries();notifRun()},bad);
   /* יעדים: ההאזנה לא חוסמת את שאר האפליקציה, ושגיאה בה לא דורסת את המסך */
   db.collection('cal_goals').onSnapshot(sn=>{S.goals=sn.docs.map(d=>({id:d.id,...d.data()}));S.loaded.g=true;render()},e=>{console.error('goals',e);S.loaded.g=true;render()});
+  db.collection('cal_habits').onSnapshot(sn=>{S.habits=sn.docs.map(d=>({id:d.id,...d.data()}));S.loaded.h=true;if(S.view==='habits')render()},e=>{console.error('habits',e);S.loaded.h=true;if(S.view==='habits')render()});
   db.collection('cal_goal_log').onSnapshot(sn=>{S.glog=sn.docs.map(d=>({id:d.id,...d.data()}));render()},e=>console.error('goal log',e));
   db.collection('cal_tasks').onSnapshot(sn=>{S.tasks=sn.docs.map(d=>({id:d.id,...d.data()}));S.loaded.t=true;render();checkSeries();setTimeout(maybeNews,900);pushJobsSchedule();notifRun()},bad);
   /* התראות: המכשירים הרשומים ורשימת זמני השליחה. שגיאה כאן לא חוסמת את האפליקציה */
