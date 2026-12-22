@@ -737,6 +737,8 @@ html.bgpause .bgfx i{animation-play-state:paused}
 .hbstr.z{color:var(--faint);font-weight:400}
 .hbfz{color:var(--ice)}
 .hbnote{margin:14px 4px 0}
+.tk.hbtk{border-inline-start-color:var(--orange)}
+.tk.hbtk .chk i small{font-size:11px;font-weight:700}
 .hbcv{display:flex;align-items:center;gap:12px;padding:12px 14px}
 .hbcv+.hbcv{border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
 .hbcv .gbtn{flex:none}
@@ -844,6 +846,7 @@ body.dragging #mlRoot{visibility:hidden}
 'use strict';
 /* תרגום לאנגלית. המפתח הוא הטקסט בעברית כפי שהוא מופיע בקוד. טקסט שהמשתמש כתב (משימות, פרטים, יעדים, סוגים) לעולם לא עובר תרגום */
 const EN={
+'«{t}» ב־{d} בשעה {h}':'“{t}” on {d} at {h}','«{t}» ב־{d} בלי שעה':'“{t}” on {d} with no time','גרור הרגל לשעה כדי לשבץ אותו ביום הזה, או ל«ללא שעה» כדי להוריד ממנו את השעה.':'Drag a habit to an hour to schedule it on this day, or to “No time” to remove its time.','אין הרגלים ביום הזה.':'No habits on this day.','השעה של ההרגל שונתה':'Habit time changed','בזמן':'At the time','עם שעה, ההרגל מופיע בציר השעות של מסך היום ואפשר לקבוע לו תזכורת. בלי שעה, הוא מופיע בחלק «הרגלים» במסך היום.':'With a time, the habit shows in the Today timeline and can have a reminder. Without one, it shows in the “Habits” part of Today.',
 'הפעם שכבר בוצעה עוברת לרצף.':'The time already done carries over to the streak.',
 '«{t}» הפכה להרגל':'“{t}” is now a habit','משימות חוזרות שאפשר להפוך להרגל':'Recurring tasks you can turn into habits','הפוך להרגל':'Make it a habit','לא יהיה יותר «להמשיך?». ההרגל ממשיך עד שמשהים או מוחקים אותו.':'No more “continue?”. The habit goes on until you pause or delete it.','{n} הפעמים שכבר בוצעו עוברות לרצף.':'The {n} times already done carry over to the streak.','{n} מופעים שעוד לא בוצעו (מהיום והלאה) יימחקו מהיומן.':'{n} upcoming occurrences not yet done (from today on) will be removed from the calendar.','להרגל אין שעה ותזכורת, אז השעה והתזכורת של המשימה לא עוברות.':'Habits have no time or reminder, so the task’s time and reminder don’t carry over.','ימים שכבר עברו נשארים ביומן. אפשר לבטל מיד אחרי.':'Past days stay in the calendar. You can undo right after.','להפוך להרגל?':'Turn into a habit?','הפכה להרגל':'Turned into a habit',
 'בוצע':'Done','הקפאה, הרצף נשמר':'Freeze, streak kept','לא ביום הזה':'Not on this day','לא בוצע':'Not done','בלי רצף עדיין':'No streak yet','יום ברצף':'day streak','ימים ברצף':'day streak','הקפאה שמרה על הרצף':'A freeze kept the streak','{n} ביום':'{n} a day','הוסף אחד':'add one','אפשרויות':'Options','עוד אין הרגלים':'No habits yet','הרגל הוא משהו שחוזר כל יום או בימים קבועים, כמו מתיחות, תפילין או 8 כוסות מים. אין לו סוף ואין «להמשיך?», ויש לו רצף.':'A habit repeats every day or on set days, like stretching or 8 glasses of water. It has no end date and no “continue?”, and it has a streak.','הרגל ראשון':'First habit','אין הרגלים להיום':'No habits today','יום מושלם':'Perfect day','יותר מחצי הדרך':'More than halfway','התחלה טובה':'Good start','בוא נתחיל':'Let’s start','תיהנה מהמנוחה':'Enjoy the rest','כל ההרגלים של היום סומנו':'All of today’s habits are done','נשארו {n} להיום':'{n} left for today','לא היום':'Not today','הרגלים מושהים':'paused habits','יום אחד בשבוע שפספסת לא שובר את הרצף. אפשר גם להקיש על יום בפס כדי לסמן יום ששכחת.':'One missed day a week doesn’t break your streak. You can also tap a day in the strip to mark a day you forgot.','הרגלים':'Habits','הרגל':'Habit','שם ההרגל (למשל: מתיחות)':'Habit name (e.g. stretching)','שם ההרגל':'Habit name','פעם ביום':'Once a day','כמות ביום':'Amount per day','כמה ביום':'How many a day','למשל 8 כוסות מים או 10 עמודים. כל הקשה מוסיפה אחד.':'For example 8 glasses of water or 10 pages. Each tap adds one.','באילו ימים':'Which days','רק בימים שנבחרו. ביום אחר ההרגל לא נספר ולא שובר רצף.':'Only on the selected days. On other days the habit doesn’t count and doesn’t break the streak.','עריכת הרגל':'Edit habit','הרגל חדש':'New habit','כתוב שם להרגל.':'Write a name for the habit.','הכמות חייבת להיות מספר שלם בין 2 ל־99.':'The amount must be a whole number from 2 to 99.','בחר לפחות יום אחד.':'Choose at least one day.','ההרגל עודכן':'Habit updated','ההרגל נוסף':'Habit added','המשך את ההרגל':'Resume habit','השהיה':'Pause','ההרגל הושהה ולא יופיע בימים הקרובים.':'The habit is paused and won’t show for now.','ההרגל חזר':'Habit resumed','ההרגל נמחק':'Habit deleted','סומן כבוצע ב־':'Marked done on ','הסימון הוסר מ־':'Unmarked on ',
@@ -1315,13 +1318,14 @@ function nowLine(anim){
 function renderDay(){
   const today=todayIL(),d=S.sel;
   const list=S.tasks.filter(t=>!t.general&&t.date===d).sort(cmpT);
-  const timed=list.filter(t=>t.time),untimed=list.filter(t=>!t.time);
+  const hbs=S.loaded.h?hbOnDay(d):[],hbT=hbs.filter(h=>hbTimeOn(h,d)).map(h=>({id:'hb_'+h.id,hb:h,time:hbTimeOn(h,d),endTime:''}));
+  const timed=list.filter(t=>t.time).concat(hbT),untimed=list.filter(t=>!t.time);
   let lo=360;timed.forEach(t=>{lo=Math.min(lo,Math.floor(toMin(t.time)/60)*60)});
   const occ=new Set();
   timed.forEach(t=>{const [s,e]=spanOf(t);for(let h=Math.floor(s/60);h<=Math.floor((Math.min(e,1440)-1)/60);h++)occ.add(h)});
   S.tl={lo,occ,exp:null};
-  const blocks=layoutDay(timed).map(x=>taskHtml(x.t,today,{blk:{s:x.s,e:x.e,top:yOfMin(x.s)+1,h:yOfMin(x.e)-yOfMin(x.s)-2,r:x.col*100/x.cols,w:100/x.cols,narrow:x.cols>=2}})).join('');
-  const nt=('<div class="nt'+(S.dayUI.gen&&S.dayUI.goals?' full':'')+'" id="nt"><div class="ntn" id="ntn" data-drop="none"><div class="nth"><span>'+_('ללא שעה')+'</span></div>')+(untimed.length?'<div class="ns">'+untimed.map(t=>taskHtml(t,today)).join('')+'</div>':('<div class="none">'+_('אין משימות בלי שעה')+'</div>'))+'</div>'+dayGeneralHtml(today)+dayGoalsHtml()+'</div>';
+  const blocks=layoutDay(timed).map(x=>{const b={s:x.s,e:x.e,top:yOfMin(x.s)+1,h:yOfMin(x.e)-yOfMin(x.s)-2,r:x.col*100/x.cols,w:100/x.cols,narrow:x.cols>=2};return x.t.hb?hbBlockHtml(x.t.hb,d,b):taskHtml(x.t,today,{blk:b})}).join('');
+  const nt=('<div class="nt'+(S.dayUI.gen&&S.dayUI.goals?' full':'')+'" id="nt"><div class="ntn" id="ntn" data-drop="none"><div class="nth"><span>'+_('ללא שעה')+'</span></div>')+(untimed.length?'<div class="ns">'+untimed.map(t=>taskHtml(t,today)).join('')+'</div>':('<div class="none">'+_('אין משימות בלי שעה')+'</div>'))+'</div>'+dayGeneralHtml(today)+dayGoalsHtml()+dayHabitsHtml(d,hbs)+'</div>';
   return ('<div class="wrap"><div class="dtop">'+gearBtn()+(d!==today?('<button type="button" class="tlink dtoday" data-act="dtoday">'+_('חזרה להיום')+'</button>'):'')+'<button type="button" class="pbtn sm" data-act="add">＋ '+_('הוסף משימה')+'</button></div><div class="dnav"><button type="button" class="arr" data-act="dprev" aria-label="'+_('יום קודם')+'">')+ic(LANG==='en'?'chevL':'chevR')+'</button><div class="dtitle"><small>'+DOWN[dowOf(d)]+'</small><h1><button type="button" class="dpick" data-act="dpick" aria-label="'+_('בחירת תאריך')+'">'+esc(dayName(d))+ic('chevD')+'</button>'+(d===today?('<span class="tag">'+_('היום')+'</span>'):'')+'</h1>'+hebDayLine(d)+('</div><button type="button" class="arr" data-act="dnext" aria-label="'+_('יום הבא')+'">')+ic(LANG==='en'?'chevR':'chevL')+'</button></div>'+dayProg(list,d)+(d===today?yesterdayBtn():'')+'<div class="tl" id="tl" style="height:'+yOfMin(1440)+'px"><div id="glines">'+linesHtml()+'</div>'+(d===today?'<div class="nowl" id="nowl" aria-hidden="true"></div>':'')+'<div class="lane" id="lane">'+blocks+'</div></div>'+nt+'</div>';
 }
 
@@ -1899,6 +1903,8 @@ function dragSrc(e){
   if(hd){const tk=hd.closest('.tk');return tk&&tk.dataset.id?{id:tk.dataset.id,kind:hd.dataset.h==='t'?'rt':'rb'}:null}
   const mvc=t.closest('.mvchip');
   if(mvc&&S.moving&&S.view==='month')return {id:S.moving.id,kind:'move',imm:true};
+  const hc=t.closest('[data-hdrag]');
+  if(hc&&S.view==='day'&&!t.closest('button'))return {id:'',kind:'move',chip:{hid:hc.dataset.hdrag}};
   const ch=t.closest('.gchip');
   if(ch&&ch.dataset.gid)return {id:'',kind:'move',chip:{gid:ch.dataset.gid,sub:ch.dataset.sub||''}};
   const ci=t.closest('.cell .t[data-tid]');
@@ -1909,7 +1915,7 @@ function dragSrc(e){
   const tk=b.closest('.tk');return tk&&tk.dataset.id&&tk.dataset.nodrag!=='1'?{id:tk.dataset.id,kind:'move'}:null;
 }
 /* שבב יעד מתנהג כמו משימה כללית שנגררת ליום או לשעה */
-function dragTask(){return DR.chip?{id:'',title:goalTaskTitle(DR.chip.gid,DR.chip.sub),general:true}:T(DR.id)}
+function dragTask(){if(DR.chip&&DR.chip.hid){const h=hbById(DR.chip.hid);return h?{id:'',title:h.title,general:true}:null}return DR.chip?{id:'',title:goalTaskTitle(DR.chip.gid,DR.chip.sub),general:true}:T(DR.id)}
 function minAt(y){const tl=$('#tl');if(!tl)return null;return minOfY(y-tl.getBoundingClientRect().top)}
 /* ציר קומפקטי: כשהמצביע נח מעל שעה ריקה (רבע שנייה בערך) היא מתרחבת לגובה מלא כדי לבחור זמן מדויק.
    עד אז עוברים מהר בין שעות ריקות בגובה המצומצם. מעגנים את הגלילה כך שהשעה נשארת מתחת למצביע */
@@ -2041,6 +2047,7 @@ function dropChip(prop){
   else if(prop.k==='none'||prop.k==='tl'){d=S.sel;if(prop.k==='tl')time=fromMin(prop.s)}
   else return;
   if(prop.bad)return;
+  if(DR.chip.hid){const hid=DR.chip.hid;withUndo(_('השעה של ההרגל שונתה'),()=>hbPlace(hid,d,time));return}
   /* יום שעבר: שואלים אם להוסיף כפעילות שכבר בוצעה */
   if(d<today){modal({type:'gpast',gid:DR.chip.gid,sub:DR.chip.sub,d,time});return}
   planGoalTask(DR.chip.gid,DR.chip.sub,d,time);
@@ -2537,6 +2544,52 @@ function hbStreak(h,today){
   }
   return {n,fz};
 }
+/* שעה (22/12, בקשת הלל): h.time = השעה הקבועה (לא חובה), h.times = שינוי ליום אחד ({תאריך: 'HH:MM' או '-' = בלי שעה ביום הזה}), h.reminders = כמו במשימה (לפני השעה) */
+const hbTimeOn=(h,d)=>{const o=(h.times||{})[d];return o!==undefined&&o!==null&&o!==''?(o==='-'?'':o):(h.time||'')};
+const hbOnDay=d=>hbList().filter(h=>!h.paused&&hbSched(h,d)&&d>=(h.start||d));
+const hbRemOk=h=>(Array.isArray(h.reminders)?h.reminders:[]).filter(r=>r&&r.t==='before'&&REM_BEFORE.includes(r.m));
+function hbPlace(hid,d,time){
+  const h=hbById(hid);if(!h)return;
+  const times={...(h.times||{})};
+  if((h.time||'')===(time||''))delete times[d];else times[d]=time||'-';
+  updHabit(hid,{times});
+  toast(time?_('«{t}» ב־{d} בשעה {h}',{t:h.title,d:dayName(d),h:time}):_('«{t}» ב־{d} בלי שעה',{t:h.title,d:dayName(d)}));
+}
+function hbChkHtml(h,d){
+  const n=hbN(h),v=hbVal(h,d),done=v>=n,fut=d>todayIL();
+  return '<button type="button" class="chk" data-act="'+(n>1?'h-inc':'h-tog')+'" data-id="'+esc(h.id)+'" data-d="'+d+'" role="checkbox" aria-checked="'+done+'" aria-label="'+esc(_('סימון')+' '+h.title)+'"'+(fut?' disabled':'')+'><i>'+(done?'✓':n>1&&v?'<small class="ltr">'+v+'</small>':'')+'</i></button>';
+}
+function hbMeta(h,d,inTl){
+  const n=hbN(h),v=hbVal(h,d),tm=hbTimeOn(h,d),st=hbStreak(h,todayIL()),m=[];
+  if(tm&&!inTl)m.push('<span class="ltr">'+esc(tm)+'</span>');
+  if(n>1)m.push('<span class="ltr">'+v+'/'+n+'</span>');
+  if(st.n)m.push('🔥 <span class="ltr">'+st.n+'</span>');
+  const r=remSort(hbRemOk(h));if(tm&&r.length)m.push('🔔 '+r.map(x=>x.m===0?esc(_('בזמן')):esc(remLabel(x))).join(' · '));
+  return m.length?'<div class="meta">'+m.join(' · ')+'</div>':'';
+}
+function hbBlockHtml(h,d,b){
+  const done=hbDone(h,d);
+  return '<div class="tk blk hbtk'+(done?' done':'')+(b.h<=HALF+1?' one':'')+(b.narrow?' narrow':'')+'" data-hdrag="'+esc(h.id)+'" data-s="'+b.s+'" data-e="'+b.e+'" style="top:'+b.top+'px;height:'+b.h+'px;inset-inline-start:'+b.r+'%;width:calc('+b.w+'% - 3px)">'+hbChkHtml(h,d)+'<div class="tkbody"><div class="tt">'+esc(h.title)+'</div>'+hbMeta(h,d,true)+'</div></div>';
+}
+function dayHabitsHtml(d,hbs){
+  if(!S.loaded.h||!(S.habits||[]).length)return '';
+  const n=hbs.filter(h=>!hbDone(h,d)).length;
+  const rows=hbs.map(h=>'<div class="tk hbtk'+(hbDone(h,d)?' done':'')+'" data-hdrag="'+esc(h.id)+'">'+hbChkHtml(h,d)+'<div class="tkbody"><div class="tt">'+esc(h.title)+'</div>'+hbMeta(h,d,false)+'</div></div>').join('');
+  return '<div class="ntgoals sec'+(secOpen('habits')?' open':'')+'" id="dhabits">'+secHead('habits','🔥 '+_('הרגלים'),n)+'<div class="secb"><div class="secin">'+(hbs.length?'<div class="ns">'+rows+'</div><div class="note">'+_('גרור הרגל לשעה כדי לשבץ אותו ביום הזה, או ל«ללא שעה» כדי להוריד ממנו את השעה.')+'</div>':'<div class="none">'+_('אין הרגלים ביום הזה.')+'</div>')+'</div></div></div>';
+}
+/* תזכורות של הרגלים: 14 ימים קדימה, לימים שבהם ההרגל מתוכנן, יש לו שעה, והוא עוד לא סומן */
+function hbJobsWanted(now){
+  const out={},today=ilAt(now).date;
+  for(const h of S.habits||[]){
+    const rs=hbRemOk(h);if(h.paused||!rs.length)continue;
+    for(let k=0;k<14;k++){
+      const d=addDays(today,k);if(!hbSched(h,d)||d<(h.start||d)||hbDone(h,d))continue;
+      const tm=hbTimeOn(h,d);if(!tm)continue;const base=ilEpoch(d,tm);if(base===null)continue;
+      for(const r of rs){const at=base-r.m*60000;if(at>now-PUSH_GRACE)out['hb_'+h.id+'_'+at]={kind:'rem',at,date:d,time:tm,title:String(h.title||'').slice(0,120),tid:'',sid:''}}
+    }
+  }
+  return out;
+}
 function updHabit(id,p){const h=hbById(id);if(h)Object.assign(h,p);dbUpd('cal_habits',id,p)}
 function hbSet(id,d,v){
   const h=hbById(id);if(!h)return;
@@ -2566,7 +2619,7 @@ function hbDaysTxt(h){
 }
 function hbRowHtml(h,today,dim){
   const n=hbN(h),v=hbVal(h,today),done=v>=n,st=hbStreak(h,today),pop=S.hbPop===h.id?' pop':'';
-  const sub=[hbDaysTxt(h),n>1?_('{n} ביום',{n}):''].filter(Boolean).map(esc).join(' · ');
+  const sub=[hbDaysTxt(h),n>1?_('{n} ביום',{n}):''].filter(Boolean).map(esc).concat(h.time?['<span class="ltr">'+esc(h.time)+'</span>'+(hbRemOk(h).length?' 🔔':'')]:[]).join(' · ');
   let ctl;
   if(dim)ctl='<span class="hbck off" aria-hidden="true"></span>';
   else if(n===1)ctl='<button type="button" class="hbck'+(done?' on':'')+pop+'" data-act="h-tog" data-id="'+esc(h.id)+'" aria-pressed="'+done+'" aria-label="'+esc(h.title)+'">'+ic('check')+'</button>';
@@ -2624,6 +2677,11 @@ function habitModalHtml(m){
   b+='<div class="frow col"><span class="fl">'+_('סוג')+'</span><div class="seg" role="group" aria-label="'+_('סוג')+'"><button type="button" data-act="h-kind" data-k="1" aria-pressed="'+(!v.count)+'">'+_('פעם ביום')+'</button><button type="button" data-act="h-kind" data-k="n" aria-pressed="'+!!v.count+'">'+_('כמות ביום')+'</button></div></div>';
   if(v.count)b+='<div class="frow"><span class="fl">'+_('כמה ביום')+'</span><div class="stepper"><button type="button" class="gbtn" data-act="h-nm" aria-label="'+_('פחות')+'">−</button><input type="text" id="h_n" inputmode="numeric" value="'+esc(String(v.n))+'" aria-label="'+_('כמה ביום')+'" autocomplete="off"><button type="button" class="gbtn" data-act="h-np" aria-label="'+_('יותר')+'">＋</button></div></div><p class="note">'+_('למשל 8 כוסות מים או 10 עמודים. כל הקשה מוסיפה אחד.')+'</p>';
   b+='<div class="frow col"><span class="fl">'+_('באילו ימים')+'</span><div class="wk hbdays" role="group" aria-label="'+_('באילו ימים')+'">'+DOWS.map((l,i)=>'<button type="button" data-act="h-wd" data-i="'+i+'" aria-pressed="'+v.days.includes(i)+'" aria-label="'+DOWN[i]+'">'+l+'</button>').join('')+'</div><p class="note">'+(v.days.length===7?_('כל יום'):_('רק בימים שנבחרו. ביום אחר ההרגל לא נספר ולא שובר רצף.'))+'</p></div>';
+  b+=timeRow(v.time,'h-time','h-time-clr','🕐 '+_('שעה'));
+  if(v.time){
+    const rb=(mm,l)=>'<button type="button" data-act="h-rem" data-m="'+mm+'" aria-pressed="'+v.rem.includes(mm)+'">'+l+'</button>';
+    b+='<div class="frow col"><span class="fl">🔔 '+_('תזכורת')+'</span><div class="seg" role="group" aria-label="'+_('תזכורת')+'"><button type="button" data-act="h-rem0" aria-pressed="'+!v.rem.length+'">'+_('ללא תזכורת')+'</button>'+rb(0,_('בזמן')+' <small class="ltr">('+esc(v.time)+')</small>')+rb(5,'5 '+_('דקות לפני'))+rb(15,'15 '+_('דקות לפני'))+rb(60,_('שעה לפני'))+'</div></div>'+remNote();
+  }else b+='<p class="note">'+_('עם שעה, ההרגל מופיע בציר השעות של מסך היום ואפשר לקבוע לו תזכורת. בלי שעה, הוא מופיע בחלק «הרגלים» במסך היום.')+'</p>';
   b+='<div class="err" id="f_err" role="alert"></div><div class="mfoot"><button type="button" class="gbtn" data-act="mclose">'+_('ביטול')+'</button><button type="submit" class="pbtn">'+_('שמירה')+'</button></div></form>';
   return sheet(edit?_('עריכת הרגל'):_('הרגל חדש'),b);
 }
@@ -2651,8 +2709,9 @@ function habitSubmit(){
   if(v.count){n=parseInt(String(v.n).trim(),10);if(!/^\d+$/.test(String(v.n).trim())||n<2||n>99){err.textContent=_('הכמות חייבת להיות מספר שלם בין 2 ל־99.');return}}
   if(!v.days.length){err.textContent=_('בחר לפחות יום אחד.');return}
   const days=v.days.length===7?[]:v.days.slice().sort(),id=m.id;closeModal();
-  if(id)updHabit(id,{title,n,days});
-  else{const nid=newId(),o={title,n,days,start:todayIL(),log:{},paused:false,createdAt:Date.now()};S.habits.push({id:nid,...o});dbSet('cal_habits',nid,o)}
+  const time=v.time||'',reminders=time?v.rem.slice().sort((x,y)=>y-x).map(mm=>({t:'before',m:mm})):[];
+  if(id)updHabit(id,{title,n,days,time,reminders});
+  else{const nid=newId(),o={title,n,days,time,reminders,times:{},start:todayIL(),log:{},paused:false,createdAt:Date.now()};S.habits.push({id:nid,...o});dbSet('cal_habits',nid,o)}
   render();toast(id?_('ההרגל עודכן'):_('ההרגל נוסף'));
 }
 function openHabitPop(id,btn){
@@ -2670,20 +2729,27 @@ function openHabitPop(id,btn){
 function habitClick(a,el,id){
   if(a.slice(0,2)!=='h-')return false;
   const today=todayIL(),m=S.modal;
-  if(a==='h-new'){modal({type:'habit',vals:{title:'',count:false,n:'8',days:[0,1,2,3,4,5,6]}});return true}
-  if(a==='h-edit'){closePop();const h=hbById(id);if(!h)return true;modal({type:'habit',id,vals:{title:h.title,count:hbN(h)>1,n:String(hbN(h)>1?hbN(h):8),days:h.days&&h.days.length?h.days.slice():[0,1,2,3,4,5,6]}});return true}
+  if(a==='h-new'){modal({type:'habit',vals:{title:'',count:false,n:'8',days:[0,1,2,3,4,5,6],time:'',rem:[]}});return true}
+  if(a==='h-edit'){closePop();const h=hbById(id);if(!h)return true;modal({type:'habit',id,vals:{title:h.title,count:hbN(h)>1,n:String(hbN(h)>1?hbN(h):8),days:h.days&&h.days.length?h.days.slice():[0,1,2,3,4,5,6],time:h.time||'',rem:hbRemOk(h).map(r=>r.m)}});return true}
   if(a==='h-menu'){if(S.pop&&S.pop.habit&&S.pop.id===id){closePop();return true}openHabitPop(id,el);return true}
   if(a==='h-pause'){closePop();const h=hbById(id);if(!h)return true;updHabit(id,{paused:!h.paused});render();toast(h.paused?_('ההרגל הושהה ולא יופיע בימים הקרובים.'):_('ההרגל חזר'));return true}
   if(a==='h-del'){closePop();const h=hbById(id);if(!h)return true;withUndo(_('ההרגל נמחק'),()=>{S.habits=S.habits.filter(x=>x.id!==id);dbDel('cal_habits',id);toast(_('ההרגל נמחק'))});render();return true}
   if(a==='h-conv'){if(S.series.find(x=>x.id===id))modal({type:'hconv',sid:id});return true}
   if(a==='h-conv-yes'){const sid=m&&m.sid;closeModal();if(sid)withUndo(_('הפכה להרגל'),()=>hbConvert(sid));render();return true}
   if(a==='h-off-toggle'){S.hbShowOff=!S.hbShowOff;render();return true}
-  if(a==='h-tog'){const h=hbById(id);if(!h)return true;hbSet(id,today,hbDone(h,today)?0:1);render();return true}
-  if(a==='h-inc'){const h=hbById(id);if(!h)return true;const v=hbVal(h,today);if(v>=hbN(h)&&hbN(h)<=12){hbSet(id,today,0)}else hbSet(id,today,v+1);render();return true}
+  if(a==='h-tog'||a==='h-inc'){
+    const h=hbById(id),d=isDate(el.dataset.d||'')?el.dataset.d:today;if(!h||d>today)return true;
+    const v=hbVal(h,d),n=hbN(h);
+    if(a==='h-tog')hbSet(id,d,v>=n?0:1);else if(v>=n&&(n<=12||S.view==='day'))hbSet(id,d,0);else hbSet(id,d,v+1);
+    render();return true}
   if(a==='h-dec'){const h=hbById(id);if(!h)return true;hbSet(id,today,Math.max(0,hbVal(h,today)-1));render();return true}
   if(a==='h-cup'){const h=hbById(id);if(!h)return true;const i=+el.dataset.c,v=hbVal(h,today);hbSet(id,today,v===i+1?i:i+1);render();return true}
   if(a==='h-day'){const h=hbById(id),d=el.dataset.d;if(!h||!isDate(d)||d>today)return true;hbSet(id,d,hbDone(h,d)?0:hbN(h));render();if(d!==today)toast(hbDone(h,d)?_('סומן כבוצע ב־')+dayName(d):_('הסימון הוסר מ־')+dayName(d));return true}
   if(!m||m.type!=='habit')return true;
+  if(a==='h-time'){collectHabitForm();openTimePicker(m.vals.time,v=>{m.vals.time=v||'';if(!v)m.vals.rem=[];else if(!m.vals.rem.length)m.vals.rem=[0];m.noFocus=true;renderModal()},{def:'08:00'});return true}
+  if(a==='h-time-clr'){collectHabitForm();m.vals.time='';m.vals.rem=[];m.noFocus=true;renderModal();return true}
+  if(a==='h-rem0'){collectHabitForm();m.vals.rem=[];m.noFocus=true;renderModal();return true}
+  if(a==='h-rem'){collectHabitForm();const mm=+el.dataset.m;m.vals.rem=m.vals.rem.includes(mm)?m.vals.rem.filter(x=>x!==mm):[...m.vals.rem,mm];m.noFocus=true;renderModal();return true}
   if(a==='h-kind'){collectHabitForm();m.vals.count=el.dataset.k==='n';m.noFocus=true;renderModal();return true}
   if(a==='h-nm'||a==='h-np'){collectHabitForm();const n=parseInt(m.vals.n,10)||8;m.vals.n=String(Math.max(2,Math.min(99,n+(a==='h-np'?1:-1))));m.noFocus=true;renderModal();return true}
   if(a==='h-wd'){collectHabitForm();const i=+el.dataset.i,ds=m.vals.days;m.vals.days=ds.includes(i)?ds.filter(x=>x!==i):[...ds,i];m.noFocus=true;renderModal();return true}
@@ -2710,7 +2776,7 @@ function dayGoalsHtml(){
 /* פתיחה וסגירה אוטומטית לפי הגלילה: מגיעים לסוף ציר השעות = נפתחים, חוזרים לשעות = חוזרים לקומפקטי.
    רק על גלילה של המשתמש, עם היסטרזיס ועם השהיה, ובלי רינדור מחדש (כדי שלא יהיו קפיצות). פתיחה ידנית מבטלת את האוטומט עד שמחליפים יום */
 function applyDayUI(){
-  [['gen','#gen'],['goals','#dgoals']].forEach(([k,sel])=>{
+  [['gen','#gen'],['goals','#dgoals'],['habits','#dhabits']].forEach(([k,sel])=>{
     const e=$(sel);if(!e)return;
     /* פתיחה וסגירה תמיד מונפשות (גם האוטומטיות בגלילה; החלטת הלל 14/12) */
     if(e.classList.contains('open')!==!!secOpen(k)){e.classList.add('anim');clearTimeout(e._at);e._at=setTimeout(()=>e.classList.remove('anim'),400)}
@@ -3654,7 +3720,7 @@ let pushSyncT=0;
 function pushJobsSchedule(){clearTimeout(pushSyncT);pushSyncT=setTimeout(pushJobsSync,1200)}
 function pushJobsSync(){
   if(!S.db||!S.loaded.t||!S.loaded.ps||!S.loaded.pj||!S.loaded.pp)return;
-  const d=pushJobsDiff(S.pushSubs.length?pushJobsWanted(S.tasks,Date.now(),S.pushPrefs,S.pushJobs):{},S.pushJobs);
+  const now=Date.now(),d=pushJobsDiff(S.pushSubs.length?{...pushJobsWanted(S.tasks,now,S.pushPrefs,S.pushJobs),...hbJobsWanted(now)}:{},S.pushJobs);
   d.set.forEach(([id,w])=>dbSet('push_jobs',id,w));
   d.upd.forEach(([id,w])=>dbUpd('push_jobs',id,w));
   d.del.forEach(id=>dbDel('push_jobs',id));
@@ -3910,7 +3976,7 @@ function start(db){
   db.collection('cal_series').onSnapshot(sn=>{S.series=sn.docs.map(d=>({id:d.id,...d.data()}));S.loaded.s=true;render();checkSeries();notifRun()},bad);
   /* יעדים: ההאזנה לא חוסמת את שאר האפליקציה, ושגיאה בה לא דורסת את המסך */
   db.collection('cal_goals').onSnapshot(sn=>{S.goals=sn.docs.map(d=>({id:d.id,...d.data()}));S.loaded.g=true;render()},e=>{console.error('goals',e);S.loaded.g=true;render()});
-  db.collection('cal_habits').onSnapshot(sn=>{S.habits=sn.docs.map(d=>({id:d.id,...d.data()}));S.loaded.h=true;if(S.view==='habits')render()},e=>{console.error('habits',e);S.loaded.h=true;if(S.view==='habits')render()});
+  db.collection('cal_habits').onSnapshot(sn=>{S.habits=sn.docs.map(d=>({id:d.id,...d.data()}));S.loaded.h=true;if(S.view==='habits'||S.view==='day')render();pushJobsSchedule()},e=>{console.error('habits',e);S.loaded.h=true;if(S.view==='habits')render()});
   db.collection('cal_goal_log').onSnapshot(sn=>{S.glog=sn.docs.map(d=>({id:d.id,...d.data()}));render()},e=>console.error('goal log',e));
   db.collection('cal_tasks').onSnapshot(sn=>{S.tasks=sn.docs.map(d=>({id:d.id,...d.data()}));S.loaded.t=true;render();checkSeries();setTimeout(maybeNews,900);pushJobsSchedule();notifRun()},bad);
   /* התראות: המכשירים הרשומים ורשימת זמני השליחה. שגיאה כאן לא חוסמת את האפליקציה */
