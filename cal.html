@@ -1302,7 +1302,8 @@ function render(){
   /* שגיאה בהצגה: מסך ברור עם כפתור רענון, במקום מסך ריק או תקוע */
   try{root.innerHTML=S.view==='day'?renderDay():S.view==='goal'?renderGoal():S.view==='goals'?renderGoals():S.view==='settings'?renderSettings():renderMonth()}
   catch(e){console.error('render',e);root.innerHTML=errBox(_('משהו השתבש בהצגת המסך. הנתונים שלך לא נפגעו.'));return}
-  if(S.autoScroll&&S.view==='day'){S.autoScroll=false;scrollToRelevant()}else if(S.autoScroll){S.autoScroll=false;window.scrollTo(0,0)}else window.scrollTo(0,y);
+  /* מסך היום נפתח מלמעלה, כדי שהתאריך והיום ייראו (בקשת הלל 22/12: "המסך נפתח למטה מדי") */
+  if(S.autoScroll){S.autoScroll=false;window.scrollTo(0,0)}else window.scrollTo(0,y);
   if(S.hl)hlApply(false);
   if(S.view==='day'){progAnim();nowLine();popDone()}
   renderSnz();
@@ -2481,8 +2482,10 @@ function applyDayUI(){
   /* כששני החלקים פתוחים, התיבה התחתונה מוצגת במלואה (בלי הגבלת הגובה) והדף עצמו נגלל */
   const nt=$('#nt');if(nt)nt.classList.toggle('full',secOpen('gen')&&secOpen('goals'));
 }
+/* פתיחה וסגירה אוטומטית בגלילה בוטלה (22/12, באג "המשימות הכלליות והיעדים קופצים למעלה"): פותחים רק בלחיצה */
+const AUTO_SECS=false;
 function dayScrollCheck(){
-  if(S.view!=='day')return;
+  if(!AUTO_SECS||S.view!=='day')return;
   const u=S.dayUI,sy=window.scrollY,prev=u.ly==null?sy:u.ly;u.ly=sy;
   const vh=innerHeight,max=document.documentElement.scrollHeight-vh,open=!!(u.gen&&u.goals);
   /* השיא נמדד עד תחתית הדף בלבד, כדי שקפיצת הקצה של iOS לא תיחשב גלילה למעלה */
@@ -2501,7 +2504,7 @@ function dayScrollCheck(){
 function dayOpenSecs(){const u=S.dayUI;u.gen=true;u.goals=true;u.peak=Math.min(window.scrollY,document.documentElement.scrollHeight-innerHeight);u.openT=performance.now();applyDayUI()}
 /* כשהדף כבר בתחתית אין אירוע גלילה, לכן ניסיון לגלול למטה (גלגלת או החלקה באצבע) בתחתית פותח את החלקים */
 function dayPushDown(){
-  if(S.view!=='day')return;const u=S.dayUI;
+  if(!AUTO_SECS||S.view!=='day')return;const u=S.dayUI;
   if((u.gen&&u.goals)||S.dragging||u.manual||S.modal||S.pick||performance.now()<(S.noAutoUntil||0))return;
   const tl=$('#tl');if(!tl)return;
   const vh=innerHeight,max=document.documentElement.scrollHeight-vh;
@@ -2689,7 +2692,7 @@ function goalClick(a,el,id,e){
   if(a==='g-arch-toggle'){S.showArch=!S.showArch;render();return true}
   if(a==='g-menu'){if(S.pop&&S.pop.goal&&S.pop.id===id){closePop();return true}openGoalPop(id,el);return true}
   if(a==='g-tog'){if(S.gOpen.has(id))S.gOpen.delete(id);else S.gOpen.add(id);render();return true}
-  if(a==='sec-tog'){const k=el.dataset.k;S.dayUI[k]=!S.dayUI[k];S.dayUI.manual=true;applyDayUI();return true}
+  if(a==='sec-tog'){const k=el.dataset.k,t0=el.getBoundingClientRect().top;S.dayUI[k]=!S.dayUI[k];S.dayUI.manual=true;applyDayUI();const t1=el.getBoundingClientRect().top;if(Math.abs(t1-t0)>1)window.scrollBy(0,t1-t0);return true}
   if(a==='g-past-yes'){const x=m;closeModal();if(x&&gById(x.gid)){withUndo(_('הפעילות נוספה'),()=>{planGoalTask(x.gid,x.sub,x.d,x.time,true);toast(_('נוספה פעילות שבוצעה ל־')+dayName(x.d))});render()}return true}
   if(a==='g-del'){closePop();if(gById(id))modal({type:'gkill',id});return true}
   if(a==='g-del-yes'){const gid=m&&m.id;closeModal();if(gid)withUndo(_('היעד נמחק'),()=>deleteGoal(gid));return true}
