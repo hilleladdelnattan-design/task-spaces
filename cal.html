@@ -808,7 +808,7 @@ html.bgpause .bgfx i{animation-play-state:paused}
 .mtitle{font-weight:500;letter-spacing:-.03em}
 .mtop .arr{border-radius:50%;background:var(--glass);border:1px solid var(--glass-line)}
 .mbar .tlink{background:var(--glass);border:1px solid var(--glass-line);border-radius:999px;padding:6px 12px;color:var(--ink);text-decoration:none;white-space:nowrap}
-.mbar .tlink::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-inline-end:6px;vertical-align:middle}
+
 .cal .dow{font-weight:600;color:var(--faint);padding-bottom:6px;border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
 .cal .grid{gap:0}
 .cell{min-height:70px;border-radius:0;background:none;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent);padding:6px 0 4px;align-items:center;gap:4px;text-align:center;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -1278,12 +1278,12 @@ function renderMonth(){
     cells+='<button type="button" class="cell'+(ds===today?' today':'')+(PREFS.hol&&holidaysOn(ds).some(x=>x.chag)?' chag':'')+(ds===S.sel?' sel':'')+(ds<today?' past':'')+mvc+'" data-act="day" data-d="'+ds+'" aria-label="'+esc(longDay(ds))+', '+(cnt.length?_('{d} מתוך {n} בוצעו',{d:dn,n:cnt.length}):_('אין משימות'))+('"><span class="nrow"><span class="n">')+d+'</span>'+(PREFS.hdate?'<span class="hdn">'+hebDayStr(ds)+'</span>':'')+holCell(ds)+'</span>'+items+'</button>';
   }
   const panel='';const _oldPanel=()=>'<div class="dpanel" id="dpanel"><h2>'+esc(longDay(S.sel))+(S.sel===today?('<span class="tag">'+_('היום')+'</span>'):'')+'</h2>'+hebDayLine(S.sel)+'<div class="dsum">'+summary(sl)+'</div>'+(S.sel===today?yesterdayBtn():'')+('<div class="btns"><button type="button" class="pbtn" data-act="add">＋ '+_('הוסף משימה')+'</button><button type="button" class="gbtn" data-act="open-day">'+_('פתח את היום')+'</button></div></div>');
-  const gen=('<div class="gsec" id="gen" data-drop="general"><div class="gh"><b>📌 '+_('משימות כלליות')+'</b><button type="button" class="gbtn sm" data-act="addgen">＋ '+_('משימה כללית')+'</button></div><div class="gl2">')+genHtml(today)+'</div></div>';
+  const gen=('<div class="gsec" id="gen" data-drop="general"><div class="gh"><b>'+_('משימות כלליות')+'</b><button type="button" class="gbtn sm" data-act="addgen">＋ '+_('משימה כללית')+'</button></div><div class="gl2">')+genHtml(today)+'</div></div>';
   /* יום מורחב: העמודה שלו מתרחבת והאחרות מצטמצמות (אותה תבנית עמודות לכותרות הימים ולרשת, כך שהיישור נשמר) */
   let cols='';
   if(false){const c=dowOf(xd);cols=' style="grid-template-columns:'+Array.from({length:7},(_,i)=>i===c?'minmax(0,3.4fr)':'minmax(0,.7fr)').join(' ')+'"'}
   const mvbar=mvT?('<div class="mvbar" id="mvbar" role="status"><div class="mvl">'+(S.moving.complete?_('גרור את המשימה ליום שבו היא בוצעה (או הקש על היום):'):_('גרור את המשימה לתאריך חדש (או הקש על תאריך):'))+'</div><div class="mvrow"><div class="mvchip" data-mv="1">')+esc(mvT.title)+('</div><button type="button" class="gbtn sm" data-act="mv-cancel">'+_('ביטול')+'</button></div></div>'):'';
-  return '<div class="wrap'+(mvT?' withmv':'')+('"><div class="mtop"><button type="button" class="arr" data-act="prev" aria-label="'+_('חודש קודם')+'">')+ARR_PREV()+'</button><h1 class="mtitle">'+MONTHS[m-1]+' '+y+(PREFS.hmonth?'<small class="hmon">'+hebMonthRange(S.month)+'</small>':'')+('</h1><button type="button" class="arr" data-act="next" aria-label="'+_('חודש הבא')+'">')+ARR_NEXT()+('</button></div><div class="mbar"><button type="button" class="tlink" data-act="today">'+_('היום')+'</button>'+(S.month<=todayIL().slice(0,7)?'<button type="button" class="tlink wrapb" data-act="wrap-open">✦ '+_('{m} שלך',{m:MONTHS[+S.month.slice(5)-1]})+'</button>':'')+gearBtn()+'</div><div class="cal"><div class="dow"')+cols+' aria-hidden="true">'+DOWS.map(x=>'<div>'+x+'</div>').join('')+'</div><div class="grid"'+cols+'>'+cells+'</div></div>'+panel+goalsHtml()+gen+('<div class="foot"><div class="ver">'+_('גרסה')+' ')+VERSION+'</div></div>'+mvbar+'</div>';
+  return '<div class="wrap'+(mvT?' withmv':'')+('"><div class="mtop"><button type="button" class="arr" data-act="prev" aria-label="'+_('חודש קודם')+'">')+ARR_PREV()+'</button><h1 class="mtitle">'+MONTHS[m-1]+' '+y+(PREFS.hmonth?'<small class="hmon">'+hebMonthRange(S.month)+'</small>':'')+('</h1><button type="button" class="arr" data-act="next" aria-label="'+_('חודש הבא')+'">')+ARR_NEXT()+('</button></div><div class="mbar"><button type="button" class="tlink" data-act="today">'+_('היום')+'</button>'+(S.month<=todayIL().slice(0,7)?'<button type="button" class="tlink wrapb" data-act="wrap-open">'+_('{m} שלך',{m:MONTHS[+S.month.slice(5)-1]})+'</button>':'')+gearBtn()+'</div><div class="cal"><div class="dow"')+cols+' aria-hidden="true">'+DOWS.map(x=>'<div>'+x+'</div>').join('')+'</div><div class="grid"'+cols+'>'+cells+'</div></div>'+panel+goalsHtml()+gen+('<div class="foot"><div class="ver">'+_('גרסה')+' ')+VERSION+'</div></div>'+mvbar+'</div>';
 }
 const ARR_PREV=()=>LANG==='en'?'←':'→';
 const ARR_NEXT=()=>LANG==='en'?'→':'←';
@@ -2391,7 +2391,7 @@ function moveYesterdayMissed(){
 }
 function yesterdayBtn(){
   const n=yesterdayMissed().length;if(!n)return '';
-  return '<button type="button" class="gbtn ydbtn" data-act="mv-yday">⬅️ '+(n===1?_('העבר להיום משימה אחת שהוחמצה אתמול'):_('העבר להיום {n} משימות שהוחמצו אתמול',{n}))+'</button>';
+  return '<button type="button" class="gbtn ydbtn" data-act="mv-yday">'+(n===1?_('העבר להיום משימה אחת שהוחמצה אתמול'):_('העבר להיום {n} משימות שהוחמצו אתמול',{n}))+'</button>';
 }
 /* הקשה על מקום ריק בציר השעות: משימה חדשה בשעה הזו, או שיבוץ משימה קיימת (ללא שעה / כללית) */
 function slotTap(e){
@@ -2511,7 +2511,7 @@ function chipsHtml(g,withDay){
 function goalRowHtml(g,ctx){
   const today=todayIL(),act=gIsActive(g),open=S.gOpen.has(g.id)&&true;
   const st=goalStats(g,pStart(g.period,today),today);
-  let h='<div class="grow'+(open?' open':'')+(act?'':' off')+'" data-gid="'+esc(g.id)+'"><div class="gline1"><button type="button" class="gmain" data-act="g-tog" data-id="'+esc(g.id)+'" aria-expanded="'+open+'"><span class="gn">🎯 '+esc(g.title)+(act?'':'<small class="gbadge">'+(g.archived?_('בארכיון'):_('הוסר'))+'</small>')+'</span><span class="gp"><span class="ltr">'+st.done+'/'+st.target+('</span> '+_('הושלמו')+'</span><span class="garr" aria-hidden="true">⌄</span></button><button type="button" class="gmenu" data-act="g-menu" data-id="')+g.id+('" aria-label="'+_('תפריט יעד')+'" aria-haspopup="menu">⋮</button></div>');
+  let h='<div class="grow'+(open?' open':'')+(act?'':' off')+'" data-gid="'+esc(g.id)+'"><div class="gline1"><button type="button" class="gmain" data-act="g-tog" data-id="'+esc(g.id)+'" aria-expanded="'+open+'"><span class="gn">'+esc(g.title)+(act?'':'<small class="gbadge">'+(g.archived?_('בארכיון'):_('הוסר'))+'</small>')+'</span><span class="gp"><span class="ltr">'+st.done+'/'+st.target+('</span> '+_('הושלמו')+'</span><span class="garr" aria-hidden="true">⌄</span></button><button type="button" class="gmenu" data-act="g-menu" data-id="')+g.id+('" aria-label="'+_('תפריט יעד')+'" aria-haspopup="menu">⋮</button></div>');
   if(open){
     h+='<div class="gdet"><div class="gbar'+(st.done>=st.target?' full':'')+'"><i style="width:'+pct(st)+'%"></i></div><div class="gmeta"><b>'+doneText(st)+'</b> · '+plannedText(st.planned)+'</div><div class="gsub2">'+_('יעד {p}',{p:perName(g.period)})+' · '+st.target+' '+perUnit(g.period)+'</div>';
     if(g.desc)h+='<div class="gdesc">'+esc(g.desc)+'</div>';
@@ -2530,7 +2530,7 @@ function goalRowHtml(g,ctx){
 function goalsHtml(ctx){
   try{
     const act=gActive(),off=gInactive(),own=ctx==='goals';
-    let h='<div class="gsec goals" id="goals">'+(own?'':('<div class="gh"><b>🎯 '+_('יעדים')+'</b><button type="button" class="gbtn sm" data-act="g-new">＋ '+_('יעד חדש')+'</button></div>'));
+    let h='<div class="gsec goals" id="goals">'+(own?'':('<div class="gh"><b>'+_('יעדים')+'</b><button type="button" class="gbtn sm" data-act="g-new">＋ '+_('יעד חדש')+'</button></div>'));
     if(!act.length)h+=('<div class="none">'+_('אין יעדים עדיין. יעד הוא למשל «4 אימונים בשבוע».')+'</div>');
     h+=act.map(g=>goalRowHtml(g,'month')).join('');
     if(act.length)h+='<div class="note">'+(own?_('פתח יעד כדי לתכנן פעילות: הקש על שבב לבחירת תאריך.'):_('פתח יעד כדי לתכנן פעילות: גרור שבב ליום בלוח, או הקש עליו לבחירת תאריך.'))+'</div>';
@@ -2793,7 +2793,7 @@ function habitClick(a,el,id){
   return true;
 }
 function renderGoals(){
-  return '<div class="wrap gls"><div class="dtop"><h1 class="vh1">'+_('יעדים')+'</h1><button type="button" class="gbtn sm" data-act="ask-open">✦ '+_('שאל')+'<i class="adot" id="askDot"'+(S.ask&&S.ask.unread?'':' hidden')+'></i></button><button type="button" class="pbtn sm" data-act="g-new">＋ '+_('יעד חדש')+'</button>'+gearBtn()+'</div>'+(S.loaded.g?goalsScreenHtml():('<div class="loading">'+_('טוען…')+'</div>'))+'</div>';
+  return '<div class="wrap gls"><div class="dtop"><h1 class="vh1">'+_('יעדים')+'</h1><button type="button" class="gbtn sm" data-act="ask-open">'+_('שאל')+'<i class="adot" id="askDot"'+(S.ask&&S.ask.unread?'':' hidden')+'></i></button><button type="button" class="pbtn sm" data-act="g-new">＋ '+_('יעד חדש')+'</button>'+gearBtn()+'</div>'+(S.loaded.g?goalsScreenHtml():('<div class="loading">'+_('טוען…')+'</div>'))+'</div>';
 }
 /* מסך יום: שני החלקים התחתונים (משימות כלליות ויעדים) נפתחים וסוגרים בכותרת, בנפרד */
 const secOpen=k=>!!S.dayUI[k];
@@ -3560,13 +3560,13 @@ function renderSettings(){
   const ser=[...new Set(NEWS.map(i=>i.series))].reverse();
   const news=ser.map(s=>'<h3 class="nver">'+_('גרסה')+' '+esc(s)+'</h3>'+NEWS.filter(i=>i.series===s).map(i=>'<div class="nitem"><span class="nic" aria-hidden="true">'+i.ic+'</span><div><b>'+esc(_(i.t))+'</b><span>'+esc(_(i.x))+'</span></div></div>').join('')).join('');
   void n;
-  return '<div class="wrap sset"><div class="dtop">'+backBtn()+'</div><h1 class="gtitle">⚙️ '+_('הגדרות')+'</h1>'
+  return '<div class="wrap sset"><div class="dtop">'+backBtn()+'</div><h1 class="gtitle">'+_('הגדרות')+'</h1>'
    +'<section class="sgrp" aria-labelledby="sg1"><h2 id="sg1">'+_('חשבון')+'</h2>'+acc+'</section>'
-   +'<section class="sgrp" aria-labelledby="sg2"><h2 id="sg2">'+_('מראה')+'</h2>'+seg('set-theme',PREFS.theme,[['light','☀️ '+_('בהיר')],['dark','🌙 '+_('כהה')],['auto','🖥️ '+_('אוטומטי')]])+'</section>'
-   +'<section class="sgrp" aria-labelledby="sg3"><h2 id="sg3">'+_('שפה')+'</h2>'+seg('set-lang',PREFS.lang,[['he','עברית 🇮🇱'],['en','English 🇬🇧']])+'</section>'
+   +'<section class="sgrp" aria-labelledby="sg2"><h2 id="sg2">'+_('מראה')+'</h2>'+seg('set-theme',PREFS.theme,[['light',_('בהיר')],['dark',_('כהה')],['auto',_('אוטומטי')]])+'</section>'
+   +'<section class="sgrp" aria-labelledby="sg3"><h2 id="sg3">'+_('שפה')+'</h2>'+seg('set-lang',PREFS.lang,[['he','עברית'],['en','English']])+'</section>'
    +'<section class="sgrp" aria-labelledby="sg7"><h2 id="sg7">'+_('לוח עברי')+'</h2>'+[['hol',_('חגים ומועדים')],['hdate',_('תאריך עברי בכל יום')],['hmonth',_('חודש עברי בכותרת')]].map(([k,l])=>'<button type="button" class="tgl" role="switch" aria-checked="'+!!PREFS[k]+'" data-act="set-tgl" data-k="'+k+'"><span>'+l+'</span><i aria-hidden="true"></i></button>').join('')+'</section>'
-   +'<section class="sgrp" aria-labelledby="sg8"><h2 id="sg8">🔔 '+_('התראות')+'</h2>'+pushSettingsHtml()+'</section>'
-   +'<section class="sgrp" aria-labelledby="sg9"><h2 id="sg9">🤖 '+_('סוכן המשימות')+'</h2>'+agentSettingsHtml()+'</section>'
+   +'<section class="sgrp" aria-labelledby="sg8"><h2 id="sg8">'+_('התראות')+'</h2>'+pushSettingsHtml()+'</section>'
+   +'<section class="sgrp" aria-labelledby="sg9"><h2 id="sg9">'+_('סוכן המשימות')+'</h2>'+agentSettingsHtml()+'</section>'
    +'<section class="sgrp" aria-labelledby="sg6"><h2 id="sg6">'+_('גיבוי')+'</h2><button type="button" class="gbtn wide" data-act="export">💾 '+_('ייצוא כל הנתונים לקובץ')+'</button><div class="note">'+_('נשמר קובץ עם כל המשימות, המשימות החוזרות, היעדים והעדכונים. מומלץ לשמור אותו מדי פעם במקום בטוח.')+'</div></section>'
    +'<section class="sgrp" aria-labelledby="sg4"><h2 id="sg4">'+_('התנתקות')+'</h2><button type="button" class="dbtn wide" data-act="logout">'+_('התנתק')+'</button><div class="note">'+_('ההתנתקות לא מוחקת משימות, יעדים או היסטוריה.')+'</div></section>'
    +'<section class="sgrp" aria-labelledby="sg5"><h2 id="sg5">'+_('מה חדש?')+'</h2>'+news+'</section>'
