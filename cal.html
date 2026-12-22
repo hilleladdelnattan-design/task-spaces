@@ -737,6 +737,9 @@ html.bgpause .bgfx i{animation-play-state:paused}
 .hbstr.z{color:var(--faint);font-weight:400}
 .hbfz{color:var(--ice)}
 .hbnote{margin:14px 4px 0}
+.hbcv{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.hbcv+.hbcv{border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.hbcv .gbtn{flex:none}
 .hbempty{padding:22px 18px;text-align:center}
 .hbempty b{font-size:18px}
 .hbempty p{color:var(--muted);font-size:14px;line-height:1.5;margin:8px 0 14px}
@@ -841,6 +844,8 @@ body.dragging #mlRoot{visibility:hidden}
 'use strict';
 /* תרגום לאנגלית. המפתח הוא הטקסט בעברית כפי שהוא מופיע בקוד. טקסט שהמשתמש כתב (משימות, פרטים, יעדים, סוגים) לעולם לא עובר תרגום */
 const EN={
+'הפעם שכבר בוצעה עוברת לרצף.':'The time already done carries over to the streak.',
+'«{t}» הפכה להרגל':'“{t}” is now a habit','משימות חוזרות שאפשר להפוך להרגל':'Recurring tasks you can turn into habits','הפוך להרגל':'Make it a habit','לא יהיה יותר «להמשיך?». ההרגל ממשיך עד שמשהים או מוחקים אותו.':'No more “continue?”. The habit goes on until you pause or delete it.','{n} הפעמים שכבר בוצעו עוברות לרצף.':'The {n} times already done carry over to the streak.','{n} מופעים שעוד לא בוצעו (מהיום והלאה) יימחקו מהיומן.':'{n} upcoming occurrences not yet done (from today on) will be removed from the calendar.','להרגל אין שעה ותזכורת, אז השעה והתזכורת של המשימה לא עוברות.':'Habits have no time or reminder, so the task’s time and reminder don’t carry over.','ימים שכבר עברו נשארים ביומן. אפשר לבטל מיד אחרי.':'Past days stay in the calendar. You can undo right after.','להפוך להרגל?':'Turn into a habit?','הפכה להרגל':'Turned into a habit',
 'בוצע':'Done','הקפאה, הרצף נשמר':'Freeze, streak kept','לא ביום הזה':'Not on this day','לא בוצע':'Not done','בלי רצף עדיין':'No streak yet','יום ברצף':'day streak','ימים ברצף':'day streak','הקפאה שמרה על הרצף':'A freeze kept the streak','{n} ביום':'{n} a day','הוסף אחד':'add one','אפשרויות':'Options','עוד אין הרגלים':'No habits yet','הרגל הוא משהו שחוזר כל יום או בימים קבועים, כמו מתיחות, תפילין או 8 כוסות מים. אין לו סוף ואין «להמשיך?», ויש לו רצף.':'A habit repeats every day or on set days, like stretching or 8 glasses of water. It has no end date and no “continue?”, and it has a streak.','הרגל ראשון':'First habit','אין הרגלים להיום':'No habits today','יום מושלם':'Perfect day','יותר מחצי הדרך':'More than halfway','התחלה טובה':'Good start','בוא נתחיל':'Let’s start','תיהנה מהמנוחה':'Enjoy the rest','כל ההרגלים של היום סומנו':'All of today’s habits are done','נשארו {n} להיום':'{n} left for today','לא היום':'Not today','הרגלים מושהים':'paused habits','יום אחד בשבוע שפספסת לא שובר את הרצף. אפשר גם להקיש על יום בפס כדי לסמן יום ששכחת.':'One missed day a week doesn’t break your streak. You can also tap a day in the strip to mark a day you forgot.','הרגלים':'Habits','הרגל':'Habit','שם ההרגל (למשל: מתיחות)':'Habit name (e.g. stretching)','שם ההרגל':'Habit name','פעם ביום':'Once a day','כמות ביום':'Amount per day','כמה ביום':'How many a day','למשל 8 כוסות מים או 10 עמודים. כל הקשה מוסיפה אחד.':'For example 8 glasses of water or 10 pages. Each tap adds one.','באילו ימים':'Which days','רק בימים שנבחרו. ביום אחר ההרגל לא נספר ולא שובר רצף.':'Only on the selected days. On other days the habit doesn’t count and doesn’t break the streak.','עריכת הרגל':'Edit habit','הרגל חדש':'New habit','כתוב שם להרגל.':'Write a name for the habit.','הכמות חייבת להיות מספר שלם בין 2 ל־99.':'The amount must be a whole number from 2 to 99.','בחר לפחות יום אחד.':'Choose at least one day.','ההרגל עודכן':'Habit updated','ההרגל נוסף':'Habit added','המשך את ההרגל':'Resume habit','השהיה':'Pause','ההרגל הושהה ולא יופיע בימים הקרובים.':'The habit is paused and won’t show for now.','ההרגל חזר':'Habit resumed','ההרגל נמחק':'Habit deleted','סומן כבוצע ב־':'Marked done on ','הסימון הוסר מ־':'Unmarked on ',
 'ניווט ראשי':'Main navigation','חודש':'Month','חזרה¦back':'Back','פתח יעד כדי לתכנן פעילות: הקש על שבב לבחירת תאריך.':'Open a goal to plan an activity: tap a chip to choose a date.',
 'העתק למשימות הכלליות':'Copy to general tasks','נוצר עותק פתוח במשימות הכלליות. המשימה שבוצעה נשארה ביום שלה.':'An open copy was added to general tasks. The completed task stays on its day.',
@@ -1830,6 +1835,8 @@ function renderModal(){
     h=goalModalHtml(m);
   }else if(m.type==='habit'){
     h=habitModalHtml(m);
+  }else if(m.type==='hconv'){
+    h=hbConvModalHtml(m);if(!h){closeModal();return}
   }
   const was=!!root.querySelector('.mback:not(.leave)');root.innerHTML=h;mEnter(root,was);lockSync();
   const f=$('#f_title');if(f&&(m.type==='form'||m.type==='quick')&&!m.noFocus)f.focus();
@@ -2569,9 +2576,30 @@ function hbRowHtml(h,today,dim){
   else if(!dim&&n>12)cups='<div class="hbcups"><button type="button" class="gbtn sm" data-act="h-dec" data-id="'+esc(h.id)+'" aria-label="'+esc(_('פחות'))+'"'+(v?'':' disabled')+'>−</button><span class="ltr hbcn">'+v+'/'+n+'</span><button type="button" class="gbtn sm" data-act="h-inc" data-id="'+esc(h.id)+'" aria-label="'+esc(_('יותר'))+'">＋</button></div>';
   return '<div class="hbrow'+(done?' done':'')+(dim?' dim':'')+'" data-id="'+esc(h.id)+'">'+ctl+'<div class="hbtx"><b>'+esc(h.title)+'</b><small>'+hbStreakTxt(st)+(sub?' · '+sub:'')+'</small>'+cups+hbWeekHtml(h,today,st)+'</div><button type="button" class="kebab" data-act="h-menu" data-id="'+esc(h.id)+'" aria-label="'+esc(_('אפשרויות'))+'">⋮</button></div>';
 }
+/* הפיכת משימה חוזרת להרגל (בקשת הלל 22/12): הימים עוברים, הפעמים שבוצעו עוברות לרצף, המופעים שעוד לא בוצעו (מהיום והלאה) נמחקים והסדרה מסתיימת. אפשר לבטל */
+const hbConvList=()=>S.series.filter(sr=>!sr.ended&&!(S.habits||[]).some(h=>h.fromSeries===sr.id)).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+function hbSeriesDays(sr){const ds=sr.type==='weekdays'?(sr.days||[]).slice():sr.type==='monthdays'?mdWeekdays(sr):[];return ds.length>=7?[]:ds.sort()}
+function hbConvInfo(sr){
+  const today=todayIL(),inst=S.tasks.filter(t=>t.seriesId===sr.id);
+  return {done:inst.filter(t=>t.done&&t.date<=today).length,future:inst.filter(t=>!t.done&&!t.movedTo&&t.date>=today)};
+}
+function hbConvert(sid){
+  const sr=S.series.find(x=>x.id===sid);if(!sr)return;
+  const today=todayIL(),log={},info=hbConvInfo(sr);
+  S.tasks.filter(t=>t.seriesId===sid&&t.done&&t.date&&t.date<=today).forEach(t=>{log[t.date]=1});
+  const nid=newId(),o={title:sr.title,n:1,days:hbSeriesDays(sr),start:sr.start||today,log,paused:false,fromSeries:sid,createdAt:Date.now()};
+  S.habits.push({id:nid,...o});dbSet('cal_habits',nid,o);
+  const ids=new Set(info.future.map(t=>t.id));S.tasks=S.tasks.filter(t=>!ids.has(t.id));info.future.forEach(t=>dbDel('cal_tasks',t.id));
+  updSeries(sid,{ended:true});
+  toast(_('«{t}» הפכה להרגל',{t:sr.title}));
+}
+function hbConvHtml(){
+  const list=hbConvList();if(!list.length)return '';
+  return '<div class="glbl">'+_('משימות חוזרות שאפשר להפוך להרגל')+'</div><div class="gcard">'+list.map(sr=>{const ds=hbSeriesDays(sr),d=ds.length?hbDaysTxt({days:ds}):_('כל יום');return '<div class="hbcv"><span class="hbtx"><b>'+esc(sr.title)+'</b><small>🔁 '+esc(d)+(sr.time?' · <span class="ltr">'+esc(sr.time)+'</span>':'')+'</small></span><button type="button" class="gbtn sm" data-act="h-conv" data-id="'+esc(sr.id)+'">'+_('הפוך להרגל')+'</button></div>'}).join('')+'</div>';
+}
 function habitsScreenHtml(){
   const today=todayIL(),all=hbList(),act=all.filter(h=>!h.paused),now=act.filter(h=>hbSched(h,today)),later=act.filter(h=>!hbSched(h,today)),off=all.filter(h=>h.paused);
-  if(!all.length)return '<div class="gcard hbempty"><b>'+_('עוד אין הרגלים')+'</b><p>'+_('הרגל הוא משהו שחוזר כל יום או בימים קבועים, כמו מתיחות, תפילין או 8 כוסות מים. אין לו סוף ואין «להמשיך?», ויש לו רצף.')+'</p><button type="button" class="pbtn" data-act="h-new">＋ '+_('הרגל ראשון')+'</button></div>';
+  if(!all.length)return '<div class="gcard hbempty"><b>'+_('עוד אין הרגלים')+'</b><p>'+_('הרגל הוא משהו שחוזר כל יום או בימים קבועים, כמו מתיחות, תפילין או 8 כוסות מים. אין לו סוף ואין «להמשיך?», ויש לו רצף.')+'</p><button type="button" class="pbtn" data-act="h-new">＋ '+_('הרגל ראשון')+'</button></div>'+hbConvHtml();
   const d=now.filter(h=>hbDone(h,today)).length,tot=now.length;
   const tt=!tot?_('אין הרגלים להיום'):d===tot?_('יום מושלם'):d>=tot/2?_('יותר מחצי הדרך'):d?_('התחלה טובה'):_('בוא נתחיל');
   const ts=!tot?_('תיהנה מהמנוחה'):d===tot?_('כל ההרגלים של היום סומנו'):_('נשארו {n} להיום',{n:tot-d});
@@ -2582,6 +2610,7 @@ function habitsScreenHtml(){
     h+='<button type="button" class="tlink" data-act="h-off-toggle">'+(S.hbShowOff?_('הסתר'):_('הצג'))+' '+_('הרגלים מושהים')+' (<span class="ltr">'+off.length+'</span>)</button>';
     if(S.hbShowOff)h+='<div class="gcard">'+off.map(x=>hbRowHtml(x,today,true)).join('')+'</div>';
   }
+  h+=hbConvHtml();
   h+='<p class="note hbnote">❄ '+_('יום אחד בשבוע שפספסת לא שובר את הרצף. אפשר גם להקיש על יום בפס כדי לסמן יום ששכחת.')+'</p>';
   S.hbPop=null;
   return h;
@@ -2597,6 +2626,17 @@ function habitModalHtml(m){
   b+='<div class="frow col"><span class="fl">'+_('באילו ימים')+'</span><div class="wk hbdays" role="group" aria-label="'+_('באילו ימים')+'">'+DOWS.map((l,i)=>'<button type="button" data-act="h-wd" data-i="'+i+'" aria-pressed="'+v.days.includes(i)+'" aria-label="'+DOWN[i]+'">'+l+'</button>').join('')+'</div><p class="note">'+(v.days.length===7?_('כל יום'):_('רק בימים שנבחרו. ביום אחר ההרגל לא נספר ולא שובר רצף.'))+'</p></div>';
   b+='<div class="err" id="f_err" role="alert"></div><div class="mfoot"><button type="button" class="gbtn" data-act="mclose">'+_('ביטול')+'</button><button type="submit" class="pbtn">'+_('שמירה')+'</button></div></form>';
   return sheet(edit?_('עריכת הרגל'):_('הרגל חדש'),b);
+}
+function hbConvModalHtml(m){
+  const sr=S.series.find(x=>x.id===m.sid);if(!sr)return '';
+  const info=hbConvInfo(sr),ds=hbSeriesDays(sr);
+  let b='<p class="note">«'+esc(sr.title)+'» · '+esc(ds.length?hbDaysTxt({days:ds}):_('כל יום'))+'</p><ul class="clist">';
+  b+='<li>'+_('לא יהיה יותר «להמשיך?». ההרגל ממשיך עד שמשהים או מוחקים אותו.')+'</li>';
+  if(info.done)b+='<li>'+(info.done===1?_('הפעם שכבר בוצעה עוברת לרצף.'):_('{n} הפעמים שכבר בוצעו עוברות לרצף.',{n:info.done}))+'</li>';
+  if(info.future.length)b+='<li>'+_('{n} מופעים שעוד לא בוצעו (מהיום והלאה) יימחקו מהיומן.',{n:info.future.length})+'</li>';
+  if(sr.time||(sr.reminders||[]).length)b+='<li>'+_('להרגל אין שעה ותזכורת, אז השעה והתזכורת של המשימה לא עוברות.')+'</li>';
+  b+='</ul><p class="note">'+_('ימים שכבר עברו נשארים ביומן. אפשר לבטל מיד אחרי.')+'</p><div class="mfoot"><button type="button" class="gbtn" data-act="mclose">'+_('ביטול')+'</button><button type="button" class="pbtn" data-act="h-conv-yes">'+_('הפוך להרגל')+'</button></div>';
+  return sheet(_('להפוך להרגל?'),b);
 }
 function collectHabitForm(){
   const m=S.modal;if(!m||m.type!=='habit')return;
@@ -2635,6 +2675,8 @@ function habitClick(a,el,id){
   if(a==='h-menu'){if(S.pop&&S.pop.habit&&S.pop.id===id){closePop();return true}openHabitPop(id,el);return true}
   if(a==='h-pause'){closePop();const h=hbById(id);if(!h)return true;updHabit(id,{paused:!h.paused});render();toast(h.paused?_('ההרגל הושהה ולא יופיע בימים הקרובים.'):_('ההרגל חזר'));return true}
   if(a==='h-del'){closePop();const h=hbById(id);if(!h)return true;withUndo(_('ההרגל נמחק'),()=>{S.habits=S.habits.filter(x=>x.id!==id);dbDel('cal_habits',id);toast(_('ההרגל נמחק'))});render();return true}
+  if(a==='h-conv'){if(S.series.find(x=>x.id===id))modal({type:'hconv',sid:id});return true}
+  if(a==='h-conv-yes'){const sid=m&&m.sid;closeModal();if(sid)withUndo(_('הפכה להרגל'),()=>hbConvert(sid));render();return true}
   if(a==='h-off-toggle'){S.hbShowOff=!S.hbShowOff;render();return true}
   if(a==='h-tog'){const h=hbById(id);if(!h)return true;hbSet(id,today,hbDone(h,today)?0:1);render();return true}
   if(a==='h-inc'){const h=hbById(id);if(!h)return true;const v=hbVal(h,today);if(v>=hbN(h)&&hbN(h)<=12){hbSet(id,today,0)}else hbSet(id,today,v+1);render();return true}
