@@ -575,6 +575,7 @@ input:focus-visible,textarea:focus-visible{outline-offset:0}
 .ni[aria-current=page] .nic{background:none}
 .ni[aria-current=page]{background:var(--accent-soft)}
 #app{margin-inline-start:var(--side-w)}
+@media(max-width:899px){#app{touch-action:pan-y}}
 .gear.hdr{display:none}
 }
 @media(min-width:900px) and (hover:hover) and (pointer:fine){.ni:not([aria-current=page]):hover{background:var(--tint);color:var(--ink)}}
@@ -768,6 +769,11 @@ html.bgpause .bgfx i{animation-play-state:paused}
 .wbC{background:radial-gradient(120% 70% at 50% 20%,color-mix(in srgb,var(--orange) 28%,transparent),transparent 60%),var(--bg)}
 .wbD{background:radial-gradient(120% 70% at 80% 80%,color-mix(in srgb,var(--ice) 30%,transparent),transparent 60%),var(--bg)}
 @media(prefers-reduced-motion:reduce){.wbody>*{animation:none}.wbars i.c b{animation:none;width:100%}.wst{transition:none}}
+.chk.hpop,[data-act="h-cup"].hpop{animation:hpop 320ms cubic-bezier(0.2,0,0,1)}
+@keyframes hpop{40%{transform:scale(1.14)}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:160ms;animation-timing-function:cubic-bezier(0.2,0,0,1)}
+@media(prefers-reduced-motion:reduce){.chk.hpop,[data-act="h-cup"].hpop{animation:none}}
+.seg.wrap{flex-wrap:wrap}
 .tk.hbtk{border-inline-start-color:var(--orange)}
 .tk.hbtk .chk i small{font-size:11px;font-weight:700}
 .hbcv{display:flex;align-items:center;gap:12px;padding:12px 14px}
@@ -877,6 +883,7 @@ body.dragging #mlRoot{visibility:hidden}
 'use strict';
 /* תרגום לאנגלית. המפתח הוא הטקסט בעברית כפי שהוא מופיע בקוד. טקסט שהמשתמש כתב (משימות, פרטים, יעדים, סוגים) לעולם לא עובר תרגום */
 const EN={
+'שעה מסוימת':'Specific time','הסר תזכורת':'Remove reminder','השעה {t} והתזכורות של המשימה עוברות להרגל.':'The time {t} and the task reminders move to the habit.','עם שעה, ההרגל מופיע בציר השעות של מסך היום. בלי שעה, הוא מופיע בחלק «הרגלים» במסך היום.':'With a time, the habit shows on the Today timeline. Without one, it shows in the Habits section of Today.',
 '{n} משימות שבוצעו':'{n} tasks done',
 'בוצעו':'done',
 '{m} שלך':'Your {m}','בוצעו מתוך {n}.':'done out of {n}.','יותר מהחודש הקודם ({p}%)':'more than last month ({p}%)','בחודש הקודם היה {p}%':'last month was {p}%','בדיוק כמו בחודש הקודם':'same as last month','היום הכי חזק':'Your strongest day','יום שכדאי לזכור איך עשית אותו.':'Worth remembering how you did it.','ההרגל של החודש':'Habit of the month','{c} מתוך {s} ימים':'{c} of {s} days','פעולות':'actions','הכי הרבה ל{t}: {n}.':'Most for {t}: {n}.','זה היה {m} שלך':'That was your {m}','{n} משימות':'{n} tasks','{c} ימים':'{c} days','{n} פעולות ליעדים':'{n} goal actions','ממשיכים מכאן.':'On to the next one.','אין עדיין משימות בחודש הזה.':'No tasks in this month yet.','הקש בצד השני כדי להמשיך':'Tap the far side to continue',
@@ -2584,7 +2591,7 @@ function hbStreak(h,today){
 /* שעה (22/12, בקשת הלל): h.time = השעה הקבועה (לא חובה), h.times = שינוי ליום אחד ({תאריך: 'HH:MM' או '-' = בלי שעה ביום הזה}), h.reminders = כמו במשימה (לפני השעה) */
 const hbTimeOn=(h,d)=>{const o=(h.times||{})[d];return o!==undefined&&o!==null&&o!==''?(o==='-'?'':o):(h.time||'')};
 const hbOnDay=d=>hbList().filter(h=>!h.paused&&hbSched(h,d)&&d>=(h.start||d));
-const hbRemOk=h=>(Array.isArray(h.reminders)?h.reminders:[]).filter(r=>r&&r.t==='before'&&REM_BEFORE.includes(r.m));
+const hbRemOk=h=>(Array.isArray(h.reminders)?h.reminders:[]).filter(r=>r&&((r.t==='before'&&REM_BEFORE.includes(r.m))||(r.t==='at'&&/^\d{2}:\d{2}$/.test(r.time||''))));
 function hbPlace(hid,d,time){
   const h=hbById(hid);if(!h)return;
   const times={...(h.times||{})};
@@ -2601,17 +2608,17 @@ function hbMeta(h,d,inTl){
   if(tm&&!inTl)m.push('<span class="ltr">'+esc(tm)+'</span>');
   if(n>1)m.push('<span class="ltr">'+v+'/'+n+'</span>');
   if(st.n)m.push('🔥 <span class="ltr">'+st.n+'</span>');
-  const r=remSort(hbRemOk(h));if(tm&&r.length)m.push('🔔 '+r.map(x=>x.m===0?esc(_('בזמן')):esc(remLabel(x))).join(' · '));
+  const r=remSort(hbRemOk(h)).filter(x=>x.t==='at'||tm);if(r.length)m.push('🔔 '+r.map(x=>x.t==='at'?'<span class="ltr">'+esc(x.time)+'</span>':x.m===0?esc(_('בזמן')):esc(remLabel(x))).join(' · '));
   return m.length?'<div class="meta">'+m.join(' · ')+'</div>':'';
 }
 function hbBlockHtml(h,d,b){
   const done=hbDone(h,d);
-  return '<div class="tk blk hbtk'+(done?' done':'')+(b.h<=HALF+1?' one':'')+(b.narrow?' narrow':'')+'" data-hdrag="'+esc(h.id)+'" data-s="'+b.s+'" data-e="'+b.e+'" style="top:'+b.top+'px;height:'+b.h+'px;inset-inline-start:'+b.r+'%;width:calc('+b.w+'% - 3px)">'+hbChkHtml(h,d)+'<div class="tkbody"><div class="tt">'+esc(h.title)+'</div>'+hbMeta(h,d,true)+'</div></div>';
+  return '<div class="tk blk hbtk'+(done?' done':'')+(b.h<=HALF+1?' one':'')+(b.narrow?' narrow':'')+'" data-hdrag="'+esc(h.id)+'" data-s="'+b.s+'" data-e="'+b.e+'" style="top:'+b.top+'px;height:'+b.h+'px;inset-inline-start:'+b.r+'%;width:calc('+b.w+'% - 3px)">'+hbChkHtml(h,d)+'<div class="tkbody" data-act="h-edit" data-id="'+esc(h.id)+'"><div class="tt">'+esc(h.title)+'</div>'+hbMeta(h,d,true)+'</div></div>';
 }
 function dayHabitsHtml(d,hbs){
   if(!S.loaded.h||!(S.habits||[]).length)return '';
   const n=hbs.filter(h=>!hbDone(h,d)).length;
-  const rows=hbs.map(h=>'<div class="tk hbtk'+(hbDone(h,d)?' done':'')+'" data-hdrag="'+esc(h.id)+'">'+hbChkHtml(h,d)+'<div class="tkbody"><div class="tt">'+esc(h.title)+'</div>'+hbMeta(h,d,false)+'</div></div>').join('');
+  const rows=hbs.map(h=>'<div class="tk hbtk'+(hbDone(h,d)?' done':'')+'" data-hdrag="'+esc(h.id)+'">'+hbChkHtml(h,d)+'<div class="tkbody" data-act="h-edit" data-id="'+esc(h.id)+'"><div class="tt">'+esc(h.title)+'</div>'+hbMeta(h,d,false)+'</div></div>').join('');
   return '<div class="ntgoals sec'+(secOpen('habits')?' open':'')+'" id="dhabits">'+secHead('habits','🔥 '+_('הרגלים'),n)+'<div class="secb"><div class="secin">'+(hbs.length?'<div class="ns">'+rows+'</div><div class="note">'+_('גרור הרגל לשעה כדי לשבץ אותו ביום הזה, או ל«ללא שעה» כדי להוריד ממנו את השעה.')+'</div>':'<div class="none">'+_('אין הרגלים ביום הזה.')+'</div>')+'</div></div></div>';
 }
 /* תזכורות של הרגלים: 14 ימים קדימה, לימים שבהם ההרגל מתוכנן, יש לו שעה, והוא עוד לא סומן */
@@ -2621,13 +2628,19 @@ function hbJobsWanted(now){
     const rs=hbRemOk(h);if(h.paused||!rs.length)continue;
     for(let k=0;k<14;k++){
       const d=addDays(today,k);if(!hbSched(h,d)||d<(h.start||d)||hbDone(h,d))continue;
-      const tm=hbTimeOn(h,d);if(!tm)continue;const base=ilEpoch(d,tm);if(base===null)continue;
-      for(const r of rs){const at=base-r.m*60000;if(at>now-PUSH_GRACE)out['hb_'+h.id+'_'+at]={kind:'rem',at,date:d,time:tm,title:String(h.title||'').slice(0,120),tid:'',sid:''}}
+      const tm=hbTimeOn(h,d),base=tm?ilEpoch(d,tm):null;
+      for(const r of rs){const at=r.t==='at'?ilEpoch(d,r.time):base===null?null:base-r.m*60000;if(at===null)continue;if(at>now-PUSH_GRACE)out['hb_'+h.id+'_'+at]={kind:'rem',at,date:d,time:tm||(r.t==='at'?r.time:''),title:String(h.title||'').slice(0,120),tid:'',sid:''}}
     }
   }
   return out;
 }
 function updHabit(id,p){const h=hbById(id);if(h)Object.assign(h,p);dbUpd('cal_habits',id,p)}
+/* מעבר במקום קפיצה (בקשת הלל 23/12): הצגה מחדש כמעבר רך (View Transitions כשנתמך), ובסימון: הכפתור קופץ קלות */
+function hbRender(id){
+  const go=()=>{render();if(id&&!RMQ())document.querySelectorAll('.chk[data-id="'+cssId(id)+'"],[data-act="h-cup"][data-id="'+cssId(id)+'"]').forEach(e=>{e.classList.remove('hpop');void e.offsetWidth;e.classList.add('hpop')})};
+  if(document.startViewTransition&&!RMQ()){try{document.startViewTransition(go);return}catch(e){}}
+  go();
+}
 function hbSet(id,d,v){
   const h=hbById(id);if(!h)return;
   const log={...(h.log||{})};if(v>0)log[d]=v;else delete log[d];
@@ -2677,7 +2690,8 @@ function hbConvert(sid){
   const sr=S.series.find(x=>x.id===sid);if(!sr)return;
   const today=todayIL(),log={},info=hbConvInfo(sr);
   S.tasks.filter(t=>t.seriesId===sid&&t.done&&t.date&&t.date<=today).forEach(t=>{log[t.date]=1});
-  const nid=newId(),o={title:sr.title,n:1,days:hbSeriesDays(sr),start:sr.start||today,log,paused:false,fromSeries:sid,createdAt:Date.now()};
+  const tm=/^\d{2}:\d{2}$/.test(sr.time||'')?sr.time:'',rems=(Array.isArray(sr.reminders)?sr.reminders:[]).filter(r=>r&&((r.t==='before'&&tm&&REM_BEFORE.includes(r.m))||(r.t==='at'&&/^\d{2}:\d{2}$/.test(r.time||''))));
+  const nid=newId(),o={title:sr.title,n:1,days:hbSeriesDays(sr),start:sr.start||today,log,paused:false,fromSeries:sid,time:tm,reminders:rems,times:{},createdAt:Date.now()};
   S.habits.push({id:nid,...o});dbSet('cal_habits',nid,o);
   const ids=new Set(info.future.map(t=>t.id));S.tasks=S.tasks.filter(t=>!ids.has(t.id));info.future.forEach(t=>dbDel('cal_tasks',t.id));
   updSeries(sid,{ended:true});
@@ -2715,10 +2729,12 @@ function habitModalHtml(m){
   if(v.count)b+='<div class="frow"><span class="fl">'+_('כמה ביום')+'</span><div class="stepper"><button type="button" class="gbtn" data-act="h-nm" aria-label="'+_('פחות')+'">−</button><input type="text" id="h_n" inputmode="numeric" value="'+esc(String(v.n))+'" aria-label="'+_('כמה ביום')+'" autocomplete="off"><button type="button" class="gbtn" data-act="h-np" aria-label="'+_('יותר')+'">＋</button></div></div><p class="note">'+_('למשל 8 כוסות מים או 10 עמודים. כל הקשה מוסיפה אחד.')+'</p>';
   b+='<div class="frow col"><span class="fl">'+_('באילו ימים')+'</span><div class="wk hbdays" role="group" aria-label="'+_('באילו ימים')+'">'+DOWS.map((l,i)=>'<button type="button" data-act="h-wd" data-i="'+i+'" aria-pressed="'+v.days.includes(i)+'" aria-label="'+DOWN[i]+'">'+l+'</button>').join('')+'</div><p class="note">'+(v.days.length===7?_('כל יום'):_('רק בימים שנבחרו. ביום אחר ההרגל לא נספר ולא שובר רצף.'))+'</p></div>';
   b+=timeRow(v.time,'h-time','h-time-clr','🕐 '+_('שעה'));
-  if(v.time){
+  {
     const rb=(mm,l)=>'<button type="button" data-act="h-rem" data-m="'+mm+'" aria-pressed="'+v.rem.includes(mm)+'">'+l+'</button>';
-    b+='<div class="frow col"><span class="fl">🔔 '+_('תזכורת')+'</span><div class="seg" role="group" aria-label="'+_('תזכורת')+'"><button type="button" data-act="h-rem0" aria-pressed="'+!v.rem.length+'">'+_('ללא תזכורת')+'</button>'+rb(0,_('בזמן')+' <small class="ltr">('+esc(v.time)+')</small>')+rb(5,'5 '+_('דקות לפני'))+rb(15,'15 '+_('דקות לפני'))+rb(60,_('שעה לפני'))+'</div></div>'+remNote();
-  }else b+='<p class="note">'+_('עם שעה, ההרגל מופיע בציר השעות של מסך היום ואפשר לקבוע לו תזכורת. בלי שעה, הוא מופיע בחלק «הרגלים» במסך היום.')+'</p>';
+    const none=!v.rem.length&&!v.at.length;
+    b+='<div class="frow col"><span class="fl">'+_('תזכורת')+'</span><div class="seg wrap" role="group" aria-label="'+_('תזכורת')+'"><button type="button" data-act="h-rem0" aria-pressed="'+none+'">'+_('ללא תזכורת')+'</button>'+(v.time?rb(0,_('בזמן')+' <small class="ltr">('+esc(v.time)+')</small>')+rb(5,'5 '+_('דקות לפני'))+rb(15,'15 '+_('דקות לפני'))+rb(60,_('שעה לפני')):'')+v.at.map(t=>'<button type="button" data-act="h-rem-at-del" data-time="'+esc(t)+'" aria-pressed="true" aria-label="'+esc(_('הסר תזכורת')+' '+t)+'"><span class="ltr">'+esc(t)+'</span> ✕</button>').join('')+'<button type="button" data-act="h-rem-at">＋ '+_('שעה מסוימת')+'</button></div></div>'+(none?'':remNote());
+    if(!v.time)b+='<p class="note">'+_('עם שעה, ההרגל מופיע בציר השעות של מסך היום. בלי שעה, הוא מופיע בחלק «הרגלים» במסך היום.')+'</p>';
+  }
   b+='<div class="err" id="f_err" role="alert"></div><div class="mfoot"><button type="button" class="gbtn" data-act="mclose">'+_('ביטול')+'</button><button type="submit" class="pbtn">'+_('שמירה')+'</button></div></form>';
   return sheet(edit?_('עריכת הרגל'):_('הרגל חדש'),b);
 }
@@ -2729,7 +2745,7 @@ function hbConvModalHtml(m){
   b+='<li>'+_('לא יהיה יותר «להמשיך?». ההרגל ממשיך עד שמשהים או מוחקים אותו.')+'</li>';
   if(info.done)b+='<li>'+(info.done===1?_('הפעם שכבר בוצעה עוברת לרצף.'):_('{n} הפעמים שכבר בוצעו עוברות לרצף.',{n:info.done}))+'</li>';
   if(info.future.length)b+='<li>'+_('{n} מופעים שעוד לא בוצעו (מהיום והלאה) יימחקו מהיומן.',{n:info.future.length})+'</li>';
-  if(sr.time||(sr.reminders||[]).length)b+='<li>'+_('להרגל אין שעה ותזכורת, אז השעה והתזכורת של המשימה לא עוברות.')+'</li>';
+  if(sr.time)b+='<li>'+_('השעה {t} והתזכורות של המשימה עוברות להרגל.',{t:'<span class="ltr">'+esc(sr.time)+'</span>'})+'</li>';
   b+='</ul><p class="note">'+_('ימים שכבר עברו נשארים ביומן. אפשר לבטל מיד אחרי.')+'</p><div class="mfoot"><button type="button" class="gbtn" data-act="mclose">'+_('ביטול')+'</button><button type="button" class="pbtn" data-act="h-conv-yes">'+_('הפוך להרגל')+'</button></div>';
   return sheet(_('להפוך להרגל?'),b);
 }
@@ -2746,7 +2762,7 @@ function habitSubmit(){
   if(v.count){n=parseInt(String(v.n).trim(),10);if(!/^\d+$/.test(String(v.n).trim())||n<2||n>99){err.textContent=_('הכמות חייבת להיות מספר שלם בין 2 ל־99.');return}}
   if(!v.days.length){err.textContent=_('בחר לפחות יום אחד.');return}
   const days=v.days.length===7?[]:v.days.slice().sort(),id=m.id;closeModal();
-  const time=v.time||'',reminders=time?v.rem.slice().sort((x,y)=>y-x).map(mm=>({t:'before',m:mm})):[];
+  const time=v.time||'',reminders=(time?v.rem.slice().sort((x,y)=>y-x).map(mm=>({t:'before',m:mm})):[]).concat(v.at.slice().sort().map(t=>({t:'at',time:t})));
   if(id)updHabit(id,{title,n,days,time,reminders});
   else{const nid=newId(),o={title,n,days,time,reminders,times:{},start:todayIL(),log:{},paused:false,createdAt:Date.now()};S.habits.push({id:nid,...o});dbSet('cal_habits',nid,o)}
   render();toast(id?_('ההרגל עודכן'):_('ההרגל נוסף'));
@@ -2766,8 +2782,8 @@ function openHabitPop(id,btn){
 function habitClick(a,el,id){
   if(a.slice(0,2)!=='h-')return false;
   const today=todayIL(),m=S.modal;
-  if(a==='h-new'){modal({type:'habit',vals:{title:'',count:false,n:'8',days:[0,1,2,3,4,5,6],time:'',rem:[]}});return true}
-  if(a==='h-edit'){closePop();const h=hbById(id);if(!h)return true;modal({type:'habit',id,vals:{title:h.title,count:hbN(h)>1,n:String(hbN(h)>1?hbN(h):8),days:h.days&&h.days.length?h.days.slice():[0,1,2,3,4,5,6],time:h.time||'',rem:hbRemOk(h).map(r=>r.m)}});return true}
+  if(a==='h-new'){modal({type:'habit',vals:{title:'',count:false,n:'8',days:[0,1,2,3,4,5,6],time:'',rem:[],at:[]}});return true}
+  if(a==='h-edit'){closePop();const h=hbById(id);if(!h)return true;modal({type:'habit',id,vals:{title:h.title,count:hbN(h)>1,n:String(hbN(h)>1?hbN(h):8),days:h.days&&h.days.length?h.days.slice():[0,1,2,3,4,5,6],time:h.time||'',rem:hbRemOk(h).filter(r=>r.t==='before').map(r=>r.m),at:hbRemOk(h).filter(r=>r.t==='at').map(r=>r.time)}});return true}
   if(a==='h-menu'){if(S.pop&&S.pop.habit&&S.pop.id===id){closePop();return true}openHabitPop(id,el);return true}
   if(a==='h-pause'){closePop();const h=hbById(id);if(!h)return true;updHabit(id,{paused:!h.paused});render();toast(h.paused?_('ההרגל הושהה ולא יופיע בימים הקרובים.'):_('ההרגל חזר'));return true}
   if(a==='h-del'){closePop();const h=hbById(id);if(!h)return true;withUndo(_('ההרגל נמחק'),()=>{S.habits=S.habits.filter(x=>x.id!==id);dbDel('cal_habits',id);toast(_('ההרגל נמחק'))});render();return true}
@@ -2778,14 +2794,16 @@ function habitClick(a,el,id){
     const h=hbById(id),d=isDate(el.dataset.d||'')?el.dataset.d:today;if(!h||d>today)return true;
     const v=hbVal(h,d),n=hbN(h);
     if(a==='h-tog')hbSet(id,d,v>=n?0:1);else if(v>=n&&(n<=12||S.view==='day'))hbSet(id,d,0);else hbSet(id,d,v+1);
-    render();return true}
-  if(a==='h-dec'){const h=hbById(id);if(!h)return true;hbSet(id,today,Math.max(0,hbVal(h,today)-1));render();return true}
-  if(a==='h-cup'){const h=hbById(id);if(!h)return true;const i=+el.dataset.c,v=hbVal(h,today);hbSet(id,today,v===i+1?i:i+1);render();return true}
-  if(a==='h-day'){const h=hbById(id),d=el.dataset.d;if(!h||!isDate(d)||d>today)return true;hbSet(id,d,hbDone(h,d)?0:hbN(h));render();if(d!==today)toast(hbDone(h,d)?_('סומן כבוצע ב־')+dayName(d):_('הסימון הוסר מ־')+dayName(d));return true}
+    hbRender(id);return true}
+  if(a==='h-dec'){const h=hbById(id);if(!h)return true;hbSet(id,today,Math.max(0,hbVal(h,today)-1));hbRender(id);return true}
+  if(a==='h-cup'){const h=hbById(id);if(!h)return true;const i=+el.dataset.c,v=hbVal(h,today);hbSet(id,today,v===i+1?i:i+1);hbRender(id);return true}
+  if(a==='h-day'){const h=hbById(id),d=el.dataset.d;if(!h||!isDate(d)||d>today)return true;hbSet(id,d,hbDone(h,d)?0:hbN(h));hbRender(id);if(d!==today)toast(hbDone(h,d)?_('סומן כבוצע ב־')+dayName(d):_('הסימון הוסר מ־')+dayName(d));return true}
   if(!m||m.type!=='habit')return true;
   if(a==='h-time'){collectHabitForm();openTimePicker(m.vals.time,v=>{m.vals.time=v||'';if(!v)m.vals.rem=[];else if(!m.vals.rem.length)m.vals.rem=[0];m.noFocus=true;renderModal()},{def:'08:00'});return true}
   if(a==='h-time-clr'){collectHabitForm();m.vals.time='';m.vals.rem=[];m.noFocus=true;renderModal();return true}
-  if(a==='h-rem0'){collectHabitForm();m.vals.rem=[];m.noFocus=true;renderModal();return true}
+  if(a==='h-rem0'){collectHabitForm();m.vals.rem=[];m.vals.at=[];m.noFocus=true;renderModal();return true}
+  if(a==='h-rem-at'){collectHabitForm();openTimePicker('',v=>{if(v&&S.modal===m&&!m.vals.at.includes(v)){m.vals.at=[...m.vals.at,v];m.noFocus=true;renderModal()}},{clear:null,title:_('שעת תזכורת'),def:m.vals.time||'08:00'});return true}
+  if(a==='h-rem-at-del'){collectHabitForm();m.vals.at=m.vals.at.filter(t=>t!==el.dataset.time);m.noFocus=true;renderModal();return true}
   if(a==='h-rem'){collectHabitForm();const mm=+el.dataset.m;m.vals.rem=m.vals.rem.includes(mm)?m.vals.rem.filter(x=>x!==mm):[...m.vals.rem,mm];m.noFocus=true;renderModal();return true}
   if(a==='h-kind'){collectHabitForm();m.vals.count=el.dataset.k==='n';m.noFocus=true;renderModal();return true}
   if(a==='h-nm'||a==='h-np'){collectHabitForm();const n=parseInt(m.vals.n,10)||8;m.vals.n=String(Math.max(2,Math.min(99,n+(a==='h-np'?1:-1))));m.noFocus=true;renderModal();return true}
@@ -3376,7 +3394,7 @@ function pgNeighbors(){
   const i=bs.findIndex(b=>b.v===cur);if(i<0)return null;
   return {left:bs[i-1]&&bs[i-1].v,right:bs[i+1]&&bs[i+1].v};
 }
-function pgScrollsX(el){for(let n=el;n&&n!==document.body;n=n.parentElement){if(n.scrollWidth>n.clientWidth+2){const o=getComputedStyle(n).overflowX;if(o==='auto'||o==='scroll')return true}}return false}
+function pgScrollsX(el){for(let n=el;n&&n!==document.body;n=n.parentElement){if(n.scrollWidth>n.clientWidth+8){const o=getComputedStyle(n).overflowX;if(o==='auto'||o==='scroll')return true}}return false}
 document.addEventListener('touchstart',e=>{
   PG=null;
   if(e.touches.length!==1||innerWidth>=900||S.modal||S.pick||S.pop||S.moving||S.dragging)return;
