@@ -771,8 +771,10 @@ html.bgpause .bgfx i{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.wbody>*{animation:none}.wbars i.c b{animation:none;width:100%}.wst{transition:none}}
 .chk.hpop,[data-act="h-cup"].hpop{animation:hpop 320ms cubic-bezier(0.2,0,0,1)}
 @keyframes hpop{40%{transform:scale(1.14)}}
-::view-transition-old(root),::view-transition-new(root){animation-duration:160ms;animation-timing-function:cubic-bezier(0.2,0,0,1)}
-@media(prefers-reduced-motion:reduce){.chk.hpop,[data-act="h-cup"].hpop{animation:none}}
+.hbck.hpop{animation:hpop 320ms cubic-bezier(0.2,0,0,1)}
+.chk.hpop i{animation:hfill 220ms cubic-bezier(0.2,0,0,1)}.hbck.hpop .ic{animation:hfill 220ms cubic-bezier(0.2,0,0,1)}
+@keyframes hfill{from{opacity:.2;transform:scale(.6)}}
+@media(prefers-reduced-motion:reduce){.chk.hpop,.hbck.hpop,[data-act="h-cup"].hpop,.chk.hpop i,.hbck.hpop .ic{animation:none}}
 .seg.wrap{flex-wrap:wrap}
 .tk.hbtk{border-inline-start-color:var(--orange)}
 .tk.hbtk .chk i small{font-size:11px;font-weight:700}
@@ -921,7 +923,7 @@ const EN={
 'בסוף התקופה תישאל אם להמשיך לחודש הבא.':'At the end of the period you will be asked whether to continue into next month.',
 'המשימה תיווצר בימים שנבחרו עד סוף השבוע. בסוף השבוע תישאל אם להמשיך לשבוע הבא.':'The task will be created on the chosen days until the end of the week. At the end of the week you will be asked whether to continue into next week.',
 'המשימה תיווצר בימים שנבחרו עד סוף החודש. בסוף החודש תישאל אם להמשיך לחודש הבא.':'The task will be created on the chosen days until the end of the month. At the end of the month you will be asked whether to continue into next month.',
-'תזכורת':'Reminder','ללא תזכורת':'No reminder','דקות לפני':'minutes before','שעה לפני':'1 hour before','זמן מותאם אישית':'Custom time','הסרת תזכורת':'Remove reminder',
+'תזכורת':'Reminder','ללא תזכורת':'No reminder','דקות לפני':'minutes before','רבע שעה לפני':'15 minutes before','חצי שעה לפני':'30 minutes before','שעה לפני':'1 hour before','זמן מותאם אישית':'Custom time','הסרת תזכורת':'Remove reminder',
 'התזכורות נשמרות עם המשימה. התראה בפועל תתווסף בגרסת האפליקציה (בהמשך).':'Reminders are saved with the task. Actual notifications will be added in a later version of the app.',
 'עריכת משימה חוזרת':'Edit recurring task','מחיקת משימה חוזרת':'Delete recurring task',
 'רק את היום הזה':'Only this day','מהיום והלאה':'From today onward','ימים שכבר עברו לא ישתנו.':'Days that have already passed will not change.',
@@ -1116,7 +1118,9 @@ function parseTimeText(s){
    מבנה שמור במשימה: reminders=[{t:'before',m:0|5|15|60},{t:'at',time:'HH:MM'}]
    'before' = לפני שעת המשימה (רק למשימה עם שעה; m=0 = "בזמן המשימה", מגרסה 2.0). 'at' = שעה מוחלטת באותו יום.
    reminderTimes מחזירה את הזמנים המחושבים. השליחה עצמה בשרת ("סוכן המשימות"), לפי הרשימה push_jobs שהאפליקציה מחשבת */
-const REM_BEFORE=[0,5,15,60];
+const REM_BEFORE=[0,5,10,15,30,60];
+/* אפשרויות «לפני» (29/12, בקשת הלל: גם רבע שעה וחצי שעה, כמו ב«להזכיר שוב בעוד»). אחת לכל המקומות: משימה, הוספה מהירה, הרגל וחלון התזכורות */
+const remOpts=()=>[[5,'5 '+_('דקות לפני')],[10,'10 '+_('דקות לפני')],[15,_('רבע שעה לפני')],[30,_('חצי שעה לפני')],[60,_('שעה לפני')]];
 function remList(t){
   const a=Array.isArray(t.reminders)?t.reminders:[];
   return a.filter(r=>r&&((r.t==='before'&&t.time&&REM_BEFORE.includes(r.m))||(r.t==='at'&&/^\d{2}:\d{2}$/.test(r.time||''))));
@@ -1511,8 +1515,9 @@ addEventListener('hashchange',()=>{if(/^#n=/.test(location.hash))route()});
 
 /* ===== פעולות על נתונים ===== */
 const mkInst=(s,d,i,now)=>({title:s.title,details:s.details||'',time:s.time||'',endTime:s.endTime||'',date:d,done:false,seriesId:s.id,reminders:s.reminders||[],createdAt:now+i});
-function createQuick(title,time,date){
-  dbSet('cal_tasks',newId(),{title,time:time||'',endTime:'',date,done:false,reminders:[],createdAt:Date.now()});
+function createQuick(title,time,date,end,rem){
+  time=time||'';const endTime=time&&end&&toMin(end)>toMin(time)?end:'';
+  dbSet('cal_tasks',newId(),{title,time,endTime,date,done:false,reminders:remList({time,reminders:rem||[]}),createdAt:Date.now()});
 }
 function createGeneral(title,details,o){
   o=o||{};
@@ -1790,7 +1795,7 @@ function remHtml(m){
   const has=mm=>list.some(r=>r.t==='before'&&r.m===mm);
   const b=(act,attrs,l,on)=>'<button type="button" data-act="'+act+'" '+attrs+' aria-pressed="'+!!on+'">'+l+'</button>';
   let h=('<div class="frow col"><span class="fl">🔔 '+_('תזכורת')+'</span><div class="seg" role="group" aria-label="'+_('תזכורת')+'">')+b('rm0','',_('ללא תזכורת'),!list.length);
-  if(hasT)h+=b('rm','data-m="5"',('5 '+_('דקות לפני')),has(5))+b('rm','data-m="15"',('15 '+_('דקות לפני')),has(15))+b('rm','data-m="60"',_('שעה לפני'),has(60))+b('rm','data-m="0"',_('בזמן המשימה')+' <small class="ltr">('+esc(v.time)+')</small>',has(0));
+  if(hasT)h+=remOpts().map(([mm,l])=>b('rm','data-m="'+mm+'"',l,has(mm))).join('')+b('rm','data-m="0"',_('בזמן המשימה')+' <small class="ltr">('+esc(v.time)+')</small>',has(0));
   h+=b('rat','',_('זמן מותאם אישית'),false)+'</div></div>';
   const ats=list.filter(r=>r.t==='at').sort((x,y)=>x.time<y.time?-1:1);
   if(ats.length)h+='<div class="rchips">'+ats.map(r=>'<span class="chip"><span class="ltr">'+esc(r.time)+'</span><button type="button" data-act="rdel" data-time="'+esc(r.time)+('" aria-label="'+_('הסרת תזכורת')+' ')+esc(r.time)+'">✕</button></span>').join('')+'</div>';
@@ -1845,7 +1850,7 @@ function renderModal(){
   }else if(m.type==='quick'){
     const v=m.vals;
     let b=('<form id="q_form" novalidate><input type="text" class="big" id="f_title" placeholder="'+_('שם המשימה')+'" value="')+esc(v.title)+('" maxlength="120" autocomplete="off" enterkeyhint="done" aria-label="'+_('שם המשימה')+'">');
-    if(!m.general)b+=('<div class="note">'+_('ל'))+esc(longDay(v.date))+'</div>'+timeRow(v.time,'q-time','q-clr',('🕐 '+_('שעה')));
+    if(!m.general){b+=('<div class="note">'+_('ל'))+esc(longDay(v.date))+'</div>'+timeRow(v.time,'q-time','q-clr',('🕐 '+_('שעה')));if(v.time)b+=timeRow(v.end,'open-end','clr-end',('⏱ '+_('עד שעה')));b+=remHtml(m)}
     b+=('<div class="err" id="f_err" role="alert"></div><div class="mfoot"><button type="button" class="tlink" data-act="q-more">'+_('אפשרויות נוספות')+'</button><button type="button" class="tlink" data-act="q-more">☑ '+_('תתי־משימות')+'</button><span style="flex:1"></span><button type="submit" class="pbtn">'+_('הוסף')+'</button></div></form>');
     h=sheet(m.general?_('משימה כללית'):_('משימה חדשה'),b);
   }else if(m.type==='form'){
@@ -1895,7 +1900,7 @@ function rerenderForm(){collectForm();S.modal.noFocus=true;renderModal()}
 function openForm(mode,o){
   modal({type:'form',mode,id:o.id,scope:o.scope||'one',general:!!o.general,series:!!o.series,vals:{title:o.title||'',details:o.details||'',date:o.date||S.sel,time:o.time||'',end:o.end||'',rem:(o.rem||[]).map(r=>({...r})),subs:(o.subs||[]).map(x=>({...x})),subin:'',exp:o.exp||''},rec:{type:'none',wd:[],md:[]}});
 }
-function openQuick(o){modal({type:'quick',general:!!o.general,vals:{title:o.title||'',date:o.date||S.sel,time:o.time||''}})}
+function openQuick(o){modal({type:'quick',general:!!o.general,vals:{title:o.title||'',date:o.date||S.sel,time:o.time||'',end:'',rem:[]}})}
 function editFormOf(t,scope){openForm('edit',{id:t.id,scope,general:!!t.general,series:!!t.seriesId,title:t.title,details:t.details||'',date:t.date,time:t.time,end:endMin(t)!==null?t.endTime:'',rem:remList(t),subs:t.subs||[],exp:t.exp||''})}
 
 /* ===== בוחר תאריך ובוחר שעה (אותם בוחרים בכל האפליקציה) ===== */
@@ -2306,9 +2311,10 @@ document.addEventListener('click',e=>{
   if(a==='ra-one'||a==='ra-from'||a==='ra-all'){const id=m.id,o=m.orig,n=m.rem;closeModal();remApply(id,a==='ra-one'?'one':a==='ra-from'?'from':'all',o,n);return}
   if(a==='del-yes'){const i=m.id;closeModal();withUndo(_('המשימה נמחקה'),()=>deleteTask(i,'one'));render();return}
   /* הוספה מהירה */
-  if(a==='q-time'){collectForm();openTimePicker(m.vals.time,v=>{m.vals.time=v;rerenderForm()});return}
-  if(a==='q-clr'){collectForm();m.vals.time='';rerenderForm();return}
-  if(a==='q-more'){collectForm();const v=m.vals;openForm('create',{title:v.title,date:v.date,time:v.time,general:m.general});return}
+  const qTime=v=>{const x=m.vals;x.time=v||'';if(!v){x.end='';x.rem=(x.rem||[]).filter(r=>r.t==='at')}else if(x.end&&toMin(x.end)<=toMin(v))x.end='';rerenderForm()};
+  if(a==='q-time'){collectForm();openTimePicker(m.vals.time,qTime);return}
+  if(a==='q-clr'){collectForm();qTime('');return}
+  if(a==='q-more'){collectForm();const v=m.vals;openForm('create',{title:v.title,date:v.date,time:v.time,end:v.end||'',rem:v.rem||[],general:m.general});return}
   /* טופס מלא */
   if(a==='rt'){collectForm();m.rec.type=el.dataset.k;rerenderForm();return}
   if(a==='wd'){collectForm();const i=+el.dataset.i,d=m.rec.wd;m.rec.wd=d.includes(i)?d.filter(x=>x!==i):[...d,i].sort();rerenderForm();return}
@@ -2345,7 +2351,7 @@ document.addEventListener('submit',e=>{
   if(fid==='q_form'){
     const title=v.title.trim(),vv={...v};closeModal();
     if(m.general)createGeneral(title);
-    else{createQuick(title,vv.time,vv.date);if(S.view==='month'){S.sel=vv.date;S.month=vv.date.slice(0,7)}}
+    else{createQuick(title,vv.time,vv.date,vv.end,vv.rem);if(S.view==='month'){S.sel=vv.date;S.month=vv.date.slice(0,7)}}
     render();return;
   }
   const r=m.rec,create=m.mode==='create',recurring=create&&r.type!=='none';
@@ -2637,9 +2643,8 @@ function hbJobsWanted(now){
 function updHabit(id,p){const h=hbById(id);if(h)Object.assign(h,p);dbUpd('cal_habits',id,p)}
 /* מעבר במקום קפיצה (בקשת הלל 23/12): הצגה מחדש כמעבר רך (View Transitions כשנתמך), ובסימון: הכפתור קופץ קלות */
 function hbRender(id){
-  const go=()=>{render();if(id&&!RMQ())document.querySelectorAll('.chk[data-id="'+cssId(id)+'"],[data-act="h-cup"][data-id="'+cssId(id)+'"]').forEach(e=>{e.classList.remove('hpop');void e.offsetWidth;e.classList.add('hpop')})};
-  if(document.startViewTransition&&!RMQ()){try{document.startViewTransition(go);return}catch(e){}}
-  go();
+  /* 29/12: בלי View Transition של כל הדף. בזמן המעבר הדפדפן לא מעביר הקשות, ולכן הקשה מהירה שנייה הלכה לאיבוד. מנפישים רק את הכפתור שסומן */
+  render();if(id&&!RMQ())document.querySelectorAll('.chk[data-id="'+cssId(id)+'"],.hbck[data-id="'+cssId(id)+'"],[data-act="h-cup"][data-id="'+cssId(id)+'"]').forEach(e=>{e.classList.remove('hpop');void e.offsetWidth;e.classList.add('hpop')});
 }
 function hbSet(id,d,v){
   const h=hbById(id);if(!h)return;
@@ -2732,7 +2737,7 @@ function habitModalHtml(m){
   {
     const rb=(mm,l)=>'<button type="button" data-act="h-rem" data-m="'+mm+'" aria-pressed="'+v.rem.includes(mm)+'">'+l+'</button>';
     const none=!v.rem.length&&!v.at.length;
-    b+='<div class="frow col"><span class="fl">'+_('תזכורת')+'</span><div class="seg wrap" role="group" aria-label="'+_('תזכורת')+'"><button type="button" data-act="h-rem0" aria-pressed="'+none+'">'+_('ללא תזכורת')+'</button>'+(v.time?rb(0,_('בזמן')+' <small class="ltr">('+esc(v.time)+')</small>')+rb(5,'5 '+_('דקות לפני'))+rb(15,'15 '+_('דקות לפני'))+rb(60,_('שעה לפני')):'')+v.at.map(t=>'<button type="button" data-act="h-rem-at-del" data-time="'+esc(t)+'" aria-pressed="true" aria-label="'+esc(_('הסר תזכורת')+' '+t)+'"><span class="ltr">'+esc(t)+'</span> ✕</button>').join('')+'<button type="button" data-act="h-rem-at">＋ '+_('שעה מסוימת')+'</button></div></div>'+(none?'':remNote());
+    b+='<div class="frow col"><span class="fl">'+_('תזכורת')+'</span><div class="seg wrap" role="group" aria-label="'+_('תזכורת')+'"><button type="button" data-act="h-rem0" aria-pressed="'+none+'">'+_('ללא תזכורת')+'</button>'+(v.time?rb(0,_('בזמן')+' <small class="ltr">('+esc(v.time)+')</small>')+remOpts().map(([mm,l])=>rb(mm,l)).join(''):'')+v.at.map(t=>'<button type="button" data-act="h-rem-at-del" data-time="'+esc(t)+'" aria-pressed="true" aria-label="'+esc(_('הסר תזכורת')+' '+t)+'"><span class="ltr">'+esc(t)+'</span> ✕</button>').join('')+'<button type="button" data-act="h-rem-at">＋ '+_('שעה מסוימת')+'</button></div></div>'+(none?'':remNote());
     if(!v.time)b+='<p class="note">'+_('עם שעה, ההרגל מופיע בציר השעות של מסך היום. בלי שעה, הוא מופיע בחלק «הרגלים» במסך היום.')+'</p>';
   }
   b+='<div class="err" id="f_err" role="alert"></div><div class="mfoot"><button type="button" class="gbtn" data-act="mclose">'+_('ביטול')+'</button><button type="submit" class="pbtn">'+_('שמירה')+'</button></div></form>';
@@ -3881,7 +3886,7 @@ function remAddHtml(t,m){
   const on=r=>m.rem.some(x=>remSame(x,r));
   const bt=(mm,l)=>{const p=on({t:'before',m:mm});return '<button type="button" data-act="ra-b" data-m="'+mm+'" aria-pressed="'+p+'">'+(p?'✓ ':'')+l+'</button>'};
   b+='<div class="remopts" role="group" aria-label="'+_('תזכורת')+'">';
-  if(t.time)b+=bt(5,'5 '+_('דקות לפני'))+bt(15,'15 '+_('דקות לפני'))+bt(60,_('שעה לפני'))+bt(0,_('בזמן המשימה')+' <small class="ltr">('+esc(t.time)+')</small>');
+  if(t.time)b+=remOpts().map(([mm,l])=>bt(mm,l)).join('')+bt(0,_('בזמן המשימה')+' <small class="ltr">('+esc(t.time)+')</small>');
   b+='<button type="button" data-act="ra-at">🕐 '+_('זמן מותאם אישית')+'</button></div>';
   const ats=m.rem.filter(r=>r.t==='at');
   if(ats.length)b+='<div class="rchips">'+ats.map(r=>'<span class="chip"><span class="ltr">'+esc(r.time)+'</span><button type="button" data-act="ra-del" data-time="'+esc(r.time)+'" aria-label="'+_('הסרת תזכורת')+' '+esc(r.time)+'">✕</button></span>').join('')+'</div>';
