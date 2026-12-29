@@ -584,8 +584,8 @@ input:focus-visible,textarea:focus-visible{outline-offset:0}
 #app.vin>.wrap{animation:viewIn var(--m-card) var(--ease-out)}
 @keyframes chkPop{0%{transform:scale(.82)}60%{transform:scale(1.06)}100%{transform:none}}
 @keyframes ttDone{from{color:var(--ink)}}
-.tk.pop .chk i{animation:chkPop var(--m-card) var(--ease-out)}
-.tk.pop .tt{animation:ttDone var(--m-card) var(--ease)}
+.tk.tkpop .chk i{animation:chkPop var(--m-card) var(--ease-out)}
+.tk.tkpop .tt{animation:ttDone var(--m-card) var(--ease)}
 @keyframes dayIn{from{opacity:0;transform:translateX(var(--dx))}to{opacity:1;transform:none}}
 #app.dnx>.wrap{--dx:-14px;animation:dayIn var(--m-card) var(--ease-out)}
 #app.dpv>.wrap{--dx:14px;animation:dayIn var(--m-card) var(--ease-out)}
@@ -595,7 +595,7 @@ input:focus-visible,textarea:focus-visible{outline-offset:0}
 .pbtn,.gbtn,.dbtn,.nbtn,.tlink,.arr,.gear,.xbtn,.kebab,.fbtn,.pop button,.ni,.ni .nic{transition:none}
 .pbtn:active,.gbtn:active,.dbtn:active,.nbtn:active,.ni:active .nic{transform:none}
 #app.vin>.wrap{animation:none}
-#app.dnx>.wrap,#app.dpv>.wrap,.tk.pop .chk i,.tk.pop .tt{animation:none}
+#app.dnx>.wrap,#app.dpv>.wrap,.tk.tkpop .chk i,.tk.tkpop .tt{animation:none}
 .pbar i,.chk i,.dpick,.sec.anim .secb,.sec .sechb .garr{transition:none}
 .chk:active i{transform:none}
 }
@@ -712,7 +712,7 @@ html.bgpause .bgfx i{animation-play-state:paused}
 .hbck.cnt.on::before{background:var(--green)}
 .hbck.cnt.on>span{color:var(--on-accent)}
 .hbck.cnt .ic{opacity:1;transform:none;width:22px;height:22px}
-.hbck.pop{animation:hbPop 380ms var(--ease-out)}
+.hbck.hbpop{animation:hbPop 380ms var(--ease-out)}
 @keyframes hbPop{0%{transform:scale(.85)}55%{transform:scale(1.1)}100%{transform:scale(1)}}
 .hbtx{flex:1;min-width:0}
 .hbtx b{display:block;font-size:16.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -731,7 +731,9 @@ html.bgpause .bgfx i{animation-play-state:paused}
 .hbd.fz span{background:color-mix(in srgb,var(--ice) 30%,transparent);color:var(--ice)}
 .hbd.off span{background:none;border:1px dashed color-mix(in srgb,var(--ink) 16%,transparent)}
 .hbd.t i{color:var(--ink);font-weight:700}
-.hbd.t span{box-shadow:0 0 0 2px var(--surface-2),0 0 0 3.5px color-mix(in srgb,var(--ink) 35%,transparent)}
+.hbd i{height:19px;display:grid;place-items:center}.hbd.t i{width:19px;border-radius:50%;box-shadow:0 0 0 1.5px var(--ink)}
+.hbd.fut span{background:color-mix(in srgb,var(--ink) 5%,transparent)}.hbd.fut{opacity:.4}
+.hbwknav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 10px;color:var(--faint);font-size:13px}
 .hbd:disabled{opacity:.35}
 .hbrow>.kebab{height:40px;margin-top:4px}
 .hbstr{font-size:12.5px;display:inline;font-weight:600;color:var(--orange);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -785,7 +787,7 @@ html.bgpause .bgfx i{animation-play-state:paused}
 .hbempty b{font-size:18px}
 .hbempty p{color:var(--muted);font-size:14px;line-height:1.5;margin:8px 0 14px}
 .hbdays button{min-width:40px}
-@media(prefers-reduced-motion:reduce){.hbck,.hbck .ic,.hbcup,.hbd span{transition:none}.hbck.pop{animation:none}}
+@media(prefers-reduced-motion:reduce){.hbck,.hbck .ic,.hbcup,.hbd span{transition:none}.hbck.hbpop{animation:none}}
 /* מסך יעד */
 .gscr .gcur,.gscr .gsecn{background:var(--glass);border:1px solid var(--glass-line);border-radius:18px}
 .ghero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 14px}
@@ -923,7 +925,7 @@ const EN={
 'בסוף התקופה תישאל אם להמשיך לחודש הבא.':'At the end of the period you will be asked whether to continue into next month.',
 'המשימה תיווצר בימים שנבחרו עד סוף השבוע. בסוף השבוע תישאל אם להמשיך לשבוע הבא.':'The task will be created on the chosen days until the end of the week. At the end of the week you will be asked whether to continue into next week.',
 'המשימה תיווצר בימים שנבחרו עד סוף החודש. בסוף החודש תישאל אם להמשיך לחודש הבא.':'The task will be created on the chosen days until the end of the month. At the end of the month you will be asked whether to continue into next month.',
-'תזכורת':'Reminder','ללא תזכורת':'No reminder','דקות לפני':'minutes before','רבע שעה לפני':'15 minutes before','חצי שעה לפני':'30 minutes before','שעה לפני':'1 hour before','זמן מותאם אישית':'Custom time','הסרת תזכורת':'Remove reminder',
+'תזכורת':'Reminder','ללא תזכורת':'No reminder','דקות לפני':'minutes before','שבוע קודם':'Previous week','השבוע¦w':'This week','רבע שעה לפני':'15 minutes before','חצי שעה לפני':'30 minutes before','שעה לפני':'1 hour before','זמן מותאם אישית':'Custom time','הסרת תזכורת':'Remove reminder',
 'התזכורות נשמרות עם המשימה. התראה בפועל תתווסף בגרסת האפליקציה (בהמשך).':'Reminders are saved with the task. Actual notifications will be added in a later version of the app.',
 'עריכת משימה חוזרת':'Edit recurring task','מחיקת משימה חוזרת':'Delete recurring task',
 'רק את היום הזה':'Only this day','מהיום והלאה':'From today onward','ימים שכבר עברו לא ישתנו.':'Days that have already passed will not change.',
@@ -1417,7 +1419,7 @@ function render(){
 function popDone(){
   const id=S.justDone;S.justDone=null;if(!id)return;
   const el=document.querySelector('.tk[data-id="'+cssId(id)+'"]');if(!el)return;
-  el.classList.add('pop');setTimeout(()=>el.classList.remove('pop'),400);
+  el.classList.add('tkpop');setTimeout(()=>el.classList.remove('tkpop'),400);
 }
 function scrollToRelevant(){
   const first=S.tasks.filter(t=>!t.general&&t.date===S.sel&&t.time).sort(cmpT)[0];
@@ -2653,12 +2655,13 @@ function hbSet(id,d,v){
   if(!was&&hbDone(h,d))S.hbPop=id;
 }
 function hbWeekHtml(h,today,st){
-  let c='';
-  for(let i=6;i>=0;i--){
-    const d=addDays(today,-i),on=hbSched(h,d),y=hbDone(h,d),f=st.fz.has(d),pre=d<(h.start||today);
-    const cl=(y?' y':f?' fz':!on||pre?' off':'')+(d===today?' t':'');
+  /* 29/12 (בקשת הלל): שבוע קבוע, ראשון עד שבת כמו בלוח שנה. S.hbWk=-1 = השבוע הקודם. ימים עתידיים באפור ולא ניתנים לסימון */
+  let c='';const w0=addDays(today,-dowOf(today)+7*(S.hbWk||0));
+  for(let i=0;i<7;i++){
+    const d=addDays(w0,i),fut=d>today,on=hbSched(h,d),y=hbDone(h,d),f=st.fz.has(d),pre=d<(h.start||today)||fut;
+    const cl=(fut?' fut':y?' y':f?' fz':!on||pre?' off':'')+(d===today?' t':'');
     const lbl=DOWN[dowOf(d)]+' '+dm(d)+': '+(y?_('בוצע'):f?_('הקפאה, הרצף נשמר'):!on?_('לא ביום הזה'):_('לא בוצע'));
-    c+='<button type="button" class="hbd'+cl+'" data-act="h-day" data-id="'+esc(h.id)+'" data-d="'+d+'" aria-label="'+esc(lbl)+'"'+(pre?' disabled':'')+'><i>'+DOWS[dowOf(d)]+'</i><span>'+(f&&!y?'❄':'')+'</span></button>';
+    c+='<button type="button" class="hbd'+cl+'" data-act="h-day" data-id="'+esc(h.id)+'" data-d="'+d+'" aria-label="'+esc(fut?DOWN[dowOf(d)]+' '+dm(d):lbl)+'"'+(pre?' disabled':'')+'><i>'+DOWS[dowOf(d)]+'</i><span>'+(f&&!y?'❄':'')+'</span></button>';
   }
   return '<div class="hbwk">'+c+'</div>';
 }
@@ -2673,7 +2676,7 @@ function hbDaysTxt(h){
   return ds.map(g).join(' ');
 }
 function hbRowHtml(h,today,dim){
-  const n=hbN(h),v=hbVal(h,today),done=v>=n,st=hbStreak(h,today),pop=S.hbPop===h.id?' pop':'';
+  const n=hbN(h),v=hbVal(h,today),done=v>=n,st=hbStreak(h,today),pop=S.hbPop===h.id?' hbpop':'';
   const sub=[hbDaysTxt(h),n>1?_('{n} ביום',{n}):''].filter(Boolean).map(esc).concat(h.time?['<span class="ltr">'+esc(h.time)+'</span>'+(hbRemOk(h).length?' 🔔':'')]:[]).join(' · ');
   let ctl;
   if(dim)ctl='<span class="hbck off" aria-hidden="true"></span>';
@@ -2724,8 +2727,12 @@ function habitsScreenHtml(){
   S.hbPop=null;
   return h;
 }
+function hbWkNav(){
+  const t=todayIL(),p=(S.hbWk||0)<0,w0=addDays(t,-dowOf(t)+(p?-7:0));
+  return '<div class="hbwknav"><button type="button" class="gbtn sm" data-act="h-wk" data-w="-1"'+(p?' disabled':'')+'>'+_('שבוע קודם')+'</button><span class="ltr">'+dm(w0)+' – '+dm(addDays(w0,6))+'</span><button type="button" class="gbtn sm" data-act="h-wk" data-w="0"'+(p?'':' disabled')+'>'+_('השבוע¦w')+' ›</button></div>';
+}
 function renderHabits(){
-  return '<div class="wrap gls hbs"><div class="dtop"><h1 class="vh1">'+_('הרגלים')+'</h1><button type="button" class="pbtn sm" data-act="h-new">＋ '+_('הרגל')+'</button>'+gearBtn()+'</div>'+(S.loaded.h?habitsScreenHtml():('<div class="loading">'+_('טוען…')+'</div>'))+'</div>';
+  return '<div class="wrap gls hbs"><div class="dtop"><h1 class="vh1">'+_('הרגלים')+'</h1><button type="button" class="pbtn sm" data-act="h-new">＋ '+_('הרגל')+'</button>'+gearBtn()+'</div>'+(S.loaded.h&&(S.habits||[]).length?hbWkNav():'')+(S.loaded.h?habitsScreenHtml():('<div class="loading">'+_('טוען…')+'</div>'))+'</div>';
 }
 function habitModalHtml(m){
   const v=m.vals,edit=!!m.id;
@@ -2802,6 +2809,7 @@ function habitClick(a,el,id){
     hbRender(id);return true}
   if(a==='h-dec'){const h=hbById(id);if(!h)return true;hbSet(id,today,Math.max(0,hbVal(h,today)-1));hbRender(id);return true}
   if(a==='h-cup'){const h=hbById(id);if(!h)return true;const i=+el.dataset.c,v=hbVal(h,today);hbSet(id,today,v===i+1?i:i+1);hbRender(id);return true}
+  if(a==='h-wk'){S.hbWk=+el.dataset.w<0?-1:0;render();return true}
   if(a==='h-day'){const h=hbById(id),d=el.dataset.d;if(!h||!isDate(d)||d>today)return true;hbSet(id,d,hbDone(h,d)?0:hbN(h));hbRender(id);if(d!==today)toast(hbDone(h,d)?_('סומן כבוצע ב־')+dayName(d):_('הסימון הוסר מ־')+dayName(d));return true}
   if(!m||m.type!=='habit')return true;
   if(a==='h-time'){collectHabitForm();openTimePicker(m.vals.time,v=>{m.vals.time=v||'';if(!v)m.vals.rem=[];else if(!m.vals.rem.length)m.vals.rem=[0];m.noFocus=true;renderModal()},{def:'08:00'});return true}
